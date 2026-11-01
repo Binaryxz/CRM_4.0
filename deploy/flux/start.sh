@@ -9,6 +9,14 @@ if [ -n "${TWENTY_REDIS_URL:-}" ]; then
   export REDIS_URL="$TWENTY_REDIS_URL"
 fi
 
+case "${REDIS_URL:-}" in
+  redis://*|rediss://*) ;;
+  *)
+    echo "REDIS_URL must start with redis:// or rediss:// (set TWENTY_REDIS_URL to the full Redis Cloud URL)" >&2
+    exit 1
+    ;;
+esac
+
 for variable in PG_DATABASE_URL REDIS_URL SERVER_URL ENCRYPTION_KEY; do
   if [ -z "${!variable:-}" ]; then
     echo "Missing required environment variable: $variable" >&2
@@ -24,12 +32,13 @@ if [ "${DISABLE_DB_MIGRATIONS:-false}" != "true" ]; then
     const { Client } = require('pg');
     const client = new Client({ connectionString: process.env.PG_DATABASE_URL });
     client.connect()
-      .then(() => client.query(\"SELECT EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'core') AS exists\"))
+      .then(() => client.query(\"SELECT to_regclass('core.workspace') IS NOT NULL AS exists\"))
       .then((result) => { console.log(result.rows[0].exists ? 't' : 'f'); return client.end(); })
       .catch((error) => { console.error(error.message); process.exit(1); });
   ")
   if [ "$has_schema" = "f" ]; then
-    echo "Empty database, running initial setup"
+    # Checks a core table, not just the schema, so a first run interrupted mid-setup is retried.
+    echo "Database not initialized, running initial setup"
     yarn database:init:prod
   fi
   yarn command:prod cache:flush || echo "Warning: cache flush failed"

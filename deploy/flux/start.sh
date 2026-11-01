@@ -4,6 +4,21 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../packages/twenty-server"
 
+# Optional overrides written on the node itself (Flux Shell), for when the app
+# spec cannot be updated (Flux rate-limits spec updates). One KEY=value per line,
+# no quotes; values are taken literally, so URLs with & or ? are safe.
+OVERRIDE_FILE="${OVERRIDE_FILE:-/app/vendas-soberana.env}"
+if [ -f "$OVERRIDE_FILE" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    case "$line" in ''|'#'*) continue ;; esac
+    key="${line%%=*}"
+    value="${line#*=}"
+    export "$key=$value"
+  done < "$OVERRIDE_FILE"
+  echo "Loaded overrides from $OVERRIDE_FILE"
+fi
+
 # Flux reserves REDIS_URL for its own managed Redis, so our own Redis comes in as TWENTY_REDIS_URL.
 if [ -n "${TWENTY_REDIS_URL:-}" ]; then
   export REDIS_URL="$TWENTY_REDIS_URL"

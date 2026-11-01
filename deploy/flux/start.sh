@@ -4,6 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../packages/twenty-server"
 
+# Flux reserves REDIS_URL for its own managed Redis, so our own Redis comes in as TWENTY_REDIS_URL.
+if [ -n "${TWENTY_REDIS_URL:-}" ]; then
+  export REDIS_URL="$TWENTY_REDIS_URL"
+fi
+
 for variable in PG_DATABASE_URL REDIS_URL SERVER_URL ENCRYPTION_KEY; do
   if [ -z "${!variable:-}" ]; then
     echo "Missing required environment variable: $variable" >&2

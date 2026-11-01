@@ -29,6 +29,13 @@ for variable in PG_DATABASE_URL REDIS_URL SERVER_URL ENCRYPTION_KEY; do
 done
 
 export NODE_ENV=production
+
+# The database (Neon) is far from the Flux node, so each query pays ~100+ ms of
+# network latency. Twenty's defaults (10 connections, 10 s query timeout) let a
+# bulk action exhaust the pool and fail health checks; give it more headroom.
+export PG_POOL_MAX_CONNECTIONS="${PG_POOL_MAX_CONNECTIONS:-20}"
+export PG_DATABASE_PRIMARY_TIMEOUT_MS="${PG_DATABASE_PRIMARY_TIMEOUT_MS:-60000}"
+export PG_DATABASE_REPLICA_TIMEOUT_MS="${PG_DATABASE_REPLICA_TIMEOUT_MS:-60000}"
 export NODE_PORT="${APP_PORT:-3000}"
 
 if [ "${DISABLE_DB_MIGRATIONS:-false}" != "true" ]; then

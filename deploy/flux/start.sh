@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Starts Twenty (API + front) and the background worker in the same container.
+# Same steps as packages/twenty-docker/twenty/entrypoint.sh, without needing psql.
+set -euo pipefail
+cd "$(dirname "$0")/../../packages/twenty-server"
+
+for variable in PG_DATABASE_URL REDIS_URL SERVER_URL ENCRYPTION_KEY; do
+  if [ -z "${!variable:-}" ]; then
+    echo "Missing required environment variable: $variable" >&2
+    exit 1
+  fi
+done
+
+export NODE_ENV=production
+export NODE_PORT="${APP_PORT:-3000}"
+
+if [ "${DISABLE_DB_MIGRATIONS:-false}" != "true" ]; then
+  has_schema=$(node -e "
+    const { Client } = require('pg');
+    const client = new Client({ connectionString: process.env.PG_DATABASE_URL });
+    client.connect()
+      .then(() => client.query(\"SELECT EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'core') AS exists\"))
+      .then((result) => { console.log(result.rows[0].exists ? 't' : 'f'); return client.end(); })
+      .catch((error) => { console.error(error.message); process.exit(1); });
+  ")
+  if [ "$has_schema" = "f" ]; then
+    echo "Empty database, running initial setup"
+    yarn database:init:prod
+  fi
+  yarn command:prod cache:flush || echo "Warning: cache flush failed"
+  yarn command:prod upgrade || echo "Warning: upgrade finished with errors"
+  yarn command:prod cache:flush || echo "Warning: cache flush failed"
+fi
+
+if [ "${DISABLE_CRON_JOBS_REGISTRATION:-false}" != "true" ]; then
+  yarn command:prod cron:register:all || echo "Warning: cron registration failed"
+fi
+
+# Worker runs in background; if it dies the container restarts with the server.
+node dist/queue-worker/queue-worker &
+worker_pid=$!
+trap 'kill $worker_pid 2>/dev/null || true' EXIT
+
+node dist/main &
+server_pid=$!
+wait -n $worker_pid $server_pid
+exit 1

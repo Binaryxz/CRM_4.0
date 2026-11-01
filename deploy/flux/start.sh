@@ -9,10 +9,14 @@ if [ -n "${TWENTY_REDIS_URL:-}" ]; then
   export REDIS_URL="$TWENTY_REDIS_URL"
 fi
 
+# Tolerate a value pasted straight from Redis Cloud's "redis-cli -u <url>" snippet, quotes or spaces.
+REDIS_URL="$(printf '%s' "${REDIS_URL:-}" | sed -E 's/^[[:space:]]*(redis-cli[[:space:]]+)?(-u[[:space:]]+)?//; s/[[:space:]]+$//; s/^["'"'"']//; s/["'"'"']$//')"
+export REDIS_URL
+
 case "${REDIS_URL:-}" in
   redis://*|rediss://*) ;;
   *)
-    echo "REDIS_URL must start with redis:// or rediss:// (set TWENTY_REDIS_URL to the full Redis Cloud URL)" >&2
+    echo "REDIS_URL must start with redis:// or rediss:// (set TWENTY_REDIS_URL to the full Redis Cloud URL); got a value starting with: ${REDIS_URL:0:10}" >&2
     exit 1
     ;;
 esac

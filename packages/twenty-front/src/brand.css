@@ -1,0 +1,75 @@
+/* Vendas Soberana (Binary XZ) brand layer.
+   Loaded after the generated twenty-ui themes so these values win without
+   editing the generated theme files, which keeps upstream merges clean.
+   Palette from the Binary XZ 2026 brand manual:
+   Everglade #27473D, Wintermint #99D0C2, Black Pearl #172C26. */
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/brand/fonts/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/brand/fonts/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+.light {
+  --t-font-family: Montserrat, Inter, sans-serif;
+
+  --t-accent-accent1: #f7fbfa;
+  --t-accent-accent2: #eef7f4;
+  --t-accent-accent3: #e0f1ec;
+  --t-accent-accent4: #cdeae2;
+  --t-accent-accent5: #b6dfd4;
+  --t-accent-accent6: #99d0c2;
+  --t-accent-accent7: #7bb8a8;
+  --t-accent-accent8: #5a9a89;
+  --t-accent-accent9: #27473d;
+  --t-accent-accent10: #1f3d34;
+  --t-accent-accent11: #2f5a4d;
+  --t-accent-accent12: #172c26;
+  --t-accent-primary: #b6dfd4;
+  --t-accent-secondary: #b6dfd4;
+  --t-accent-tertiary: #e0f1ec;
+  --t-accent-quaternary: #eef7f4;
+  --t-accent-accent3570: #5a9a89;
+  --t-accent-accent4060: #5a9a89;
+
+  --t-color-blue: #27473d;
+  --t-border-color-blue: #7bb8a8;
+}
+
+.dark {
+  --t-font-family: Montserrat, Inter, sans-serif;
+
+  --t-accent-accent1: #0e1a16;
+  --t-accent-accent2: #122420;
+  --t-accent-accent3: #16302a;
+  --t-accent-accent4: #1b3b33;
+  --t-accent-accent5: #20473d;
+  --t-accent-accent6: #275447;
+  --t-accent-accent7: #2f6353;
+  --t-accent-accent8: #3a7764;
+  --t-accent-accent9: #3f8f78;
+  --t-accent-accent10: #4ba088;
+  --t-accent-accent11: #99d0c2;
+  --t-accent-accent12: #d6eee7;
+  --t-accent-primary: #20473d;
+  --t-accent-secondary: #20473d;
+  --t-accent-tertiary: #16302a;
+  --t-accent-quaternary: #122420;
+  --t-accent-accent3570: #3a7764;
+  --t-accent-accent4060: #3a7764;
+
+  --t-color-blue: #3f8f78;
+  --t-border-color-blue: #2f6353;
+}
+
+body {
+  font-family: Montserrat, Inter, sans-serif;
+}

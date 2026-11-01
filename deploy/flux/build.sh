@@ -13,7 +13,9 @@ npx nx run twenty-emails:lingui:extract
 npx nx run twenty-emails:lingui:compile
 npx nx run twenty-server:build
 
-npx nx run twenty-front:lingui:extract
+# No twenty-front lingui:extract here: it runs with --overwrite and would reset the
+# Vendas Soberana branding we keep in the en.po translations. The catalogs in the
+# repo are already extracted, so compiling them is enough.
 npx nx run twenty-front:lingui:compile
 NODE_OPTIONS="--max-old-space-size=8192" npx nx build twenty-front
 

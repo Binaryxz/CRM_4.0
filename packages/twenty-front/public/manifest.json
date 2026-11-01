@@ -1,9 +1,9 @@
 {
-  "short_name": "Twenty",
-  "name": "Twenty",
+  "short_name": "Vendas Soberana",
+  "name": "Vendas Soberana",
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#27473D",
   "background_color": "#ffffff",
   "icons": [
     {

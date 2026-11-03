@@ -1,0 +1,388 @@
+{
+ "1607446427": {
+  "workflowId": "30aac7c4-5f82-40a6-b944-87a0ce2e0937",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Lead\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "6d8e00b1-53b3-4796-b987-0370e55eca03"
+ },
+ "1607862445": {
+  "workflowId": "55a9d6d8-10aa-47c6-9639-70bdefd39130",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Negocia\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "16f9c55d-a69c-4760-b818-7cd9f828af12"
+ },
+ "1607864954": {
+  "workflowId": "001d95cb-1448-4621-80b2-7c604f008533",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Pr\u00e9-proposta enviada\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "be3f2a6a-92b0-4310-9fd2-e1def489dcb9"
+ },
+ "1607868559": {
+  "workflowId": "1ae4a576-265f-4bc6-b2e6-14cb3e7a2bfd",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Elabora\u00e7\u00e3o de proposta\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "9a36a456-4364-45d7-bfdf-133d3889cad2"
+ },
+ "1607886599": {
+  "workflowId": "e46eeeda-6769-4ff9-b81c-7c4e825bdc4e",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Apresenta\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "d3e3f942-c80b-4499-8415-c8c3d8b83e6c"
+ },
+ "1607886636": {
+  "workflowId": "7f3d9445-c755-440b-a44a-07f83a8626a8",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Conex\u00e3o\"",
+  "hubspotEnabled": false,
+  "active": false,
+  "versionId": "4d2acbb5-275c-4baf-8331-a8a93c8a895a"
+ },
+ "1607886644": {
+  "workflowId": "efb06103-d47c-4b88-839c-4013eb7c934d",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Definindo escopo\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "f00ea317-2ed9-4139-9fb1-e1b7361850e7"
+ },
+ "1607887148": {
+  "workflowId": "74d0da25-fd23-42ef-b093-199db345722e",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Target Outbound\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "e52b5d94-e100-47b7-8b59-7cba6545aec1"
+ },
+ "1608951687": {
+  "workflowId": "3d282427-6c3d-40fc-9fdf-553ada6eea39",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Agendar reuni\u00e3o\"",
+  "hubspotEnabled": false,
+  "active": false,
+  "versionId": "a666ce76-41d4-4385-9e19-167ae3ef41d0"
+ },
+ "1613013554": {
+  "workflowId": "25e20473-25fc-4e80-88d4-00ede29daa52",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Mapeamento\"",
+  "hubspotEnabled": false,
+  "active": false,
+  "versionId": "9d51dc61-7cb6-439a-b447-fc6105c1ff7f"
+ },
+ "1629728103": {
+  "workflowId": "826dd87f-e83d-4a1d-b2c2-02b2e9a30dcb",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Contrato\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "ef438da5-7c83-4741-9b9c-eef02aa5870d"
+ },
+ "1690990462": {
+  "workflowId": "a57b6025-0d8b-461e-a1c1-d74740e1101c",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Target Outbound\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "49231aee-8cbd-4086-9ab7-ad26f308151a"
+ },
+ "1690990463": {
+  "workflowId": "5d998188-7b40-489f-b46f-fbb70389d386",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Lead\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "bfd0d3f8-1480-41b0-a0b9-c77bcbf21a6e"
+ },
+ "1690990470": {
+  "workflowId": "dd156f4b-bb53-4e42-af42-6d8f4e039cef",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Negocia\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "66d5f2d1-fc4e-4aae-b04a-6ec61638eff3"
+ },
+ "1691008618": {
+  "workflowId": "6f2e747b-85bc-4c81-a8ac-227f9e91930a",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Conex\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "6a8f4f98-f54c-4902-946d-99f2e712bbaa"
+ },
+ "1691008622": {
+  "workflowId": "c0cedcfe-a7be-4a50-bc9b-2a30457fc9c9",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Apresenta\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "e706eaa9-580a-48d5-98e7-c68b5386a871"
+ },
+ "1691010172": {
+  "workflowId": "f3a41b08-0420-4409-a2ef-36641d7eb0cc",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Mapeamento\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "4b35008c-2622-46a3-98e6-aa4105441dbc"
+ },
+ "1691010180": {
+  "workflowId": "9bbd7960-8ace-4ccb-9475-593bbf1ee96e",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Altera\u00e7\u00e3o do Escopo\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "8ffb5b2c-663a-44ac-9be0-c8a2768926b2"
+ },
+ "1691015353": {
+  "workflowId": "0a1c0b46-b6db-4aea-9317-bae1a8f49b6e",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Agendar Reuni\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "27a00fca-5921-4555-a279-c079efc10f89"
+ },
+ "1691015424": {
+  "workflowId": "80a4ebbc-ce39-476b-96d7-893ea639a395",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Definindo Escopo\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "bdc59f11-d294-4544-a418-8ff1c801f83b"
+ },
+ "1691015426": {
+  "workflowId": "e10b8a6d-4f8b-4b2a-984b-22f0de5d7fa6",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Contrato\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "1f87abcb-c5ce-4d0e-a966-23520bc53628"
+ },
+ "1691034530": {
+  "workflowId": "31d4914f-78fa-4b9c-b0ed-5d981515198e",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Pr\u00e9-proposta Enviada\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "9bcb8d84-2056-4309-ab9d-b824e9aa98b0"
+ },
+ "1631777417": {
+  "workflowId": "d3809c22-f730-4861-8051-ebe985c01709",
+  "versionId": "e4209700-454a-4e82-a069-06da169aae6a",
+  "name": "[HubSpot] Operacional - Etapa Conex\u00e3o -  Tarefa obrigat\u00f3ria + FUP 6 dias + Mover para Inativo",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 49
+ },
+ "1631813888": {
+  "workflowId": "c54be6dc-1bc5-497e-8d84-a5e27d9616e2",
+  "versionId": "fdb044b6-ae03-4251-9f3f-dbad0afc2bd2",
+  "name": "[HubSpot] Operacional - Etapa Mapeamento -  Etapa Conex\u00e3o -  Tarefa obrigat\u00f3ria + FUP 6 dias + Mover para Inativo",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 49
+ },
+ "1631814680": {
+  "workflowId": "c4fb47c2-8ae1-4d79-9531-961997d9b8e8",
+  "versionId": "c9401362-d573-47c7-8327-b463da0e71d8",
+  "name": "[HubSpot] Operacional - Etapa Agendar reuni\u00e3o - Tarefa obrigat\u00f3ria + FUP 6 dias + Mover para Inativo",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 49
+ },
+ "1612455002": {
+  "workflowId": "947eb97d-4bf5-4db5-a1c7-974cf984ec6a",
+  "versionId": "a29ad7ff-ffb7-4472-af63-080b342b40bc",
+  "name": "[HubSpot] Sustenta\u00e7\u00e3o | Definir etapa do lead (neg\u00f3cios)",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 3
+ },
+ "1612663125": {
+  "workflowId": "f5090432-5ced-48aa-9572-6292eba16e54",
+  "versionId": "8cc6f23a-7e6e-4fd8-9e43-90ddf2d52e96",
+  "name": "[HubSpot] Sustenta\u00e7\u00e3o - Definir valor  temperatura (%) n\u00famero",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 3
+ },
+ "1612463939": {
+  "workflowId": "ef64757e-8964-4170-a0cf-478a6fec1fd0",
+  "versionId": "c6a18320-2c68-49ab-851f-eced5a2de52b",
+  "name": "[HubSpot] Sustenta\u00e7\u00e3o | Definir etapa do lead para MQL (contatos)",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 5
+ },
+ "1612463948": {
+  "workflowId": "7a30bc52-f353-4268-b5f4-93e94df6b7fb",
+  "versionId": "3b6e72de-d77d-4bc2-97af-3d9e7adefe23",
+  "name": "[HubSpot] Sustenta\u00e7\u00e3o | Definir etapa do lead para SQL (contatos)",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 5
+ },
+ "1612855463": {
+  "workflowId": "8b3b2c3d-3a25-4979-9a5f-c85f9b16f7cf",
+  "versionId": "0de64baf-e988-4ac1-afed-61056c840bad",
+  "name": "[HubSpot] Operacional - Tarefas de lembretes para mais de 48 horas",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 8
+ },
+ "1612861303": {
+  "workflowId": "45b2ffc9-790e-40dd-a9ae-ab1054582ca0",
+  "versionId": "eef16849-f3b8-47f5-b800-bdf75f30e816",
+  "name": "[HubSpot] Operacional - Tarefas de lembretes de leads parados a mais de 5 dias",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 8
+ },
+ "X1668638015": {
+  "workflowId": "daa8080f-5f1e-4d8f-9107-0d84274b7d41",
+  "versionId": "3a0028b0-59ae-40e3-86c8-8b241422ee72",
+  "name": "[HubSpot] Oficial - Lead para MQL (revisar: 14 dias em Lead \u2192 MQL Inativo)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 5
+ },
+ "1718264368": {
+  "workflowId": "56c9118e-f02e-43d2-bd27-0c6b50f4d409",
+  "versionId": "cd399bbe-1260-4056-9709-25d771c3439a",
+  "name": "[HubSpot] Vendas - Disparo Mensal (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1720279931": {
+  "workflowId": "31dbeabc-214e-457f-83a5-ac643def1be5",
+  "versionId": "6edf5594-aef7-452e-b94d-aee55f5c508f",
+  "name": "[HubSpot] Vendas - Disparo Trimestral (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1720279935": {
+  "workflowId": "35ccec45-84f2-4c18-947a-10d13308e48d",
+  "versionId": "0b06e4bd-7ff4-4741-adb6-956268124d70",
+  "name": "[HubSpot] Vendas - Disparo Semestral (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1720279936": {
+  "workflowId": "d758034e-8fd3-4b5d-b9b6-4f080343037a",
+  "versionId": "a79ea676-d7e9-4ea4-9316-a5b73ee20058",
+  "name": "[HubSpot] Vendas - Disparo Anual (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1788182394": {
+  "workflowId": "ef3cf87b-a5ca-453e-a069-ccbc5c46eba7",
+  "versionId": "546aaf5e-b27b-4170-b9e7-8d32fe431544",
+  "name": "[HubSpot] Vendas - Disparo M\u00eas 03 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1818579303": {
+  "workflowId": "dcb07739-fca6-4f93-bbe3-1c5b6f02c023",
+  "versionId": "c3234f1a-72ba-4044-88fb-b63db0a17d66",
+  "name": "[HubSpot] Vendas - Disparo 1 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1822348377": {
+  "workflowId": "3c8892e8-cbea-4e09-ad70-03f0b3c5c09d",
+  "versionId": "7a14ffd1-e442-4ab7-89b9-80f6bedf58b5",
+  "name": "[HubSpot] Vendas - Disparo 2 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1825645401": {
+  "workflowId": "b1b5a78b-09f6-45a1-814b-f206edf5a1f4",
+  "versionId": "85921054-0d42-4bda-9564-9eb03a019c42",
+  "name": "[HubSpot] Vendas - Disparo 3 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1827333417": {
+  "workflowId": "e2ba8764-3fd4-475e-a516-95e76968ea9e",
+  "versionId": "3faacc3d-c271-4d04-a32c-49040041e41e",
+  "name": "[HubSpot] Vendas - Disparo 4 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1865193307": {
+  "workflowId": "813544e8-abf9-4c72-bc45-e7cbe6514564",
+  "versionId": "d4839f01-be5c-45c6-aada-ef055e6c1eb3",
+  "name": "[HubSpot] Vendas - Disparo 13.08.2026 - MQLs (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1865193393": {
+  "workflowId": "fa1a7a9f-5ad9-4e38-aacf-9114c2a8d30e",
+  "versionId": "3d099abb-0a91-4a89-98a9-c8a41182259c",
+  "name": "[HubSpot] Vendas - Perdidos (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1757370277": {
+  "workflowId": "8699fd21-404b-49bb-9481-8280237e542b",
+  "versionId": "ccd7accd-163b-41d4-a34c-990660501a2f",
+  "name": "[HubSpot] Vendas - Disparo - Inicio do ano (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 1
+ },
+ "1664923490": {
+  "workflowId": "7876ac2b-da99-4858-9b64-c8745a223cad",
+  "versionId": "3a339348-be1c-410c-bebe-1989cb44b3b0",
+  "name": "[HubSpot] Vendas - Disparo Lite - Tech Operations Lite (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 7
+ },
+ "1668917632": {
+  "workflowId": "dc0eaa74-c6a1-4bc5-89bb-f558294acaa2",
+  "versionId": "7f28f3df-093d-4ca0-b757-c01851aac0a3",
+  "name": "[HubSpot] Vendas - Disparo - Ebooks (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 7
+ },
+ "1655301981": {
+  "workflowId": "5e182109-0452-427b-a210-402ec8eaf0a7",
+  "versionId": "58d43220-5999-473d-a8b4-462df86250d3",
+  "name": "[HubSpot] Nutri\u00e7\u00e3o MQLs - Etapa 1 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 10
+ },
+ "1657287345": {
+  "workflowId": "404a2a15-0a09-4f53-8816-c44181a16b5c",
+  "versionId": "bdd02ba5-8556-40e0-a3cc-1f167860bef0",
+  "name": "[HubSpot] Nutri\u00e7\u00e3o MQLs - Etapa 2 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 4
+ },
+ "1657658551": {
+  "workflowId": "c189a33f-4cef-47b4-888b-0660f305472b",
+  "versionId": "0d7990e3-0b3b-45ba-9491-b9f840ee7cb7",
+  "name": "[HubSpot] Nutri\u00e7\u00e3o Perdidos - Educacional (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 7
+ },
+ "1668637994": {
+  "workflowId": "21113d3c-40c8-420f-acb6-6fc7fc462eda",
+  "versionId": "06af36a6-8a35-4490-b826-599f51b70ef6",
+  "name": "[HubSpot] Follow-up - Ciclo de vendas - M\u00e9dio Prazo (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1662198850": {
+  "workflowId": "a9af95c4-c6f5-47bb-a5b8-f59b035e2cbf",
+  "versionId": "e8a5b01b-857f-47a0-a00a-967d14f7d5c2",
+  "name": "[HubSpot] Lead_back_up_to_mql 2 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 1
+ }
+}

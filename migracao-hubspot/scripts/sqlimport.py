@@ -81,7 +81,7 @@ def r_deal(r,i):
     try: amt=int(float(p['amount'])*1e6) if p.get('amount') else None
     except ValueError: pass
     row.update({"name":clean(p.get('dealname')) or 'Negócio sem nome',"hubspotDealId":r['id'],"stage":stagekey.get(p.get('dealstage'),'LEAD'),"pipeline":pipekey.get(p.get('pipeline')),
-                "amountAmountMicros":amt,"amountCurrencyCode":'BRL' if amt is not None else None,"closeDate":p.get('closedate'),"hubspotOwnerId":clean(p.get('hubspot_owner_id')),
+                "amountAmountMicros":amt,"amountCurrencyCode":'BRL' if amt is not None else None,"closeDate":p.get('closedate') or None,"hubspotOwnerId":clean(p.get('hubspot_owner_id')),
                 "origemDoLead":clean(p.get('origem_do_lead'))})
     c=a1(r,'companies'); ct=a1(r,'contacts')
     row["companyId"]=st['companies'].get(c) if c else None

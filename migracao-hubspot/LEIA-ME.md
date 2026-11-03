@@ -26,17 +26,35 @@ arquivos a partir das variáveis (`.twenty_key`, `.neon_url`, `.export_path` etc
   valores no Environment do Flux assim que o limite de atualizações permitir.
 - Chave `ENCRYPTION_KEY` e senhas do Neon/Redis apareceram em chat: **trocar**.
 
-## Importação
-- Feito: estrutura (23 etapas, 5 pipelines, 95 atributos, Responsável com 22 donos),
-  15.726 empresas, ~3.500 contatos, 100 negócios.
-- **Não importar pela API REST**: cada registro gera jobs pesados no Redis e derrubou o login.
-- Usar `scripts/sqlimport.py`: lê o HubSpot pelo webhook temporário do n8n
-  ("[Vendas Soberana] Exportação HubSpot") e grava direto no Neon (sem fila).
-  `dados/state.json` guarda o mapa ID HubSpot → ID do CRM e o ponto de retomada.
-- Falta: contatos, negócios, tarefas (30.269), ligações (3.506), reuniões (1.822),
-  notas (1.474), e-mails (251), metas; recriar os 63 workflows (`docs/migracao-hubspot/`);
-  limpar ~89 empresas duplicadas e os registros "Teste A/B"; ligar o espelho
-  `[Vendas Soberana] Espelho HubSpot → CRM` (n8n, id Ek8Ottrbk1ECdy8s).
+## Importação (concluída em 03/11/2026)
+| Item | No CRM |
+|---|---|
+| Empresas / contatos / negócios | 15.727 / 37.828 / 15.928 |
+| Tarefas / notas | 30.275 / 1.474 (com vínculos a contatos, empresas e negócios) |
+| Ligações / reuniões / e-mails / mensagens | 3.506 / 1.824 / 251 / 2.694 (objetos Ligação, Reunião, E-mail (HubSpot), Mensagem) |
+| Propriedades | 432 campos `hs*` (99 empresa, 147 contato, 186 negócio) + todas as propriedades cruas em **Dados HubSpot** |
+
+Scripts: `sqlimport.py` (registros), `actimport.py` (atividades), `propsdump.py` + `propsclone.py` (propriedades).
+Todos gravam direto no Neon e são idempotentes (rodar de novo atualiza, não duplica).
+Não importar pela API REST (enche o Redis e derruba o login).
+
+## Workflows
+- 22 "etapa → tarefa" (`wfbuild.py`): 19 ativos, 3 rascunho (desligados no HubSpot).
+- 3 "Operacional" FUP 6 dias (`wfgen.py --guard`): ativos, com trava (só move para MQL Inativo se o negócio ainda estiver na etapa).
+- Status do lead, temperatura, ciclo MQL/SQL do contato, lembretes 48 h / 5 dias (`wfcustom.py`): ativos.
+- "Oficial - Lead para MQL": rascunho (o critério do HubSpot nunca se cumpria; revisar).
+- 19 campanhas de WhatsApp (`wfdisparo.py`): rascunho manual; detalhes em `docs/migracao-hubspot/campanhas-whatsapp.md`.
+- Webhooks n8n de apoio: prazo em dias úteis, tabela de conversão, envio WhatsApp (DESLIGADO).
+- Code steps estão desligados no servidor (falta `LOGIC_FUNCTION_TYPE=LOCAL` no Environment do Flux).
+- Workflow da instalação "Create company when adding a new person": desativado (gerava empresas falsas).
+
+## Falta
+- Limpar ~89 empresas duplicadas e os registros "Teste A/B".
+- Ligar o espelho `[Vendas Soberana] Espelho HubSpot → CRM` (n8n Ek8Ottrbk1ECdy8s) até o desligamento do HubSpot
+  (cuidado: ele grava pela API, então dispara os workflows do CRM).
+- Apagar o fluxo temporário de exportação (n8n WxIy9bJMVzgjcDz7) ao final.
+- Traduzir os rótulos dos campos `hs*` (vieram em inglês do HubSpot).
+- Metas (goal_targets) do HubSpot.
 
 ## FUP caixa new (Chatwoot conta 2, inbox 59)
 - Fila `n8n_fup_new` (banco chatwoot do pgvector). Placar: 169 enviados, 174 pendentes.

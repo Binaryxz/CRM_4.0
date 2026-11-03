@@ -1,0 +1,2463 @@
+[
+{
+"hs": "adequacao_de_manual_deal_score_03_08_2025",
+"name": "hsAdequacaoDeManualDealScore03082025",
+"type": "NUMBER",
+"label": "Adequação de Manual deal score (03/08/2025)",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "days_to_close",
+"name": "hsDaysToClose",
+"type": "NUMBER",
+"label": "Days to close",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "engajamento_de_manual_deal_score_03_08_2025",
+"name": "hsEngajamentoDeManualDealScore03082025",
+"type": "NUMBER",
+"label": "Engajamento de Manual deal score (03/08/2025)",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_closed_won_count",
+"name": "hsClosedWonCount",
+"type": "NUMBER",
+"label": "Closed won count",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_createdate",
+"name": "hsCreatedate",
+"type": "DATE_TIME",
+"label": "HubSpot Create Date",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_days_to_close_raw",
+"name": "hsDaysToCloseRaw",
+"type": "NUMBER",
+"label": "Days to close (without rounding)",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_deal_stage_probability",
+"name": "hsDealStageProbability",
+"type": "NUMBER",
+"label": "Deal probability",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_deal_stage_probability_shadow",
+"name": "hsDealStageProbabilityShadow",
+"type": "NUMBER",
+"label": "Deal stage probability shadow",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_closed",
+"name": "hsIsClosed",
+"type": "BOOLEAN",
+"label": "Is Deal Closed?",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_closed_count",
+"name": "hsIsClosedCount",
+"type": "NUMBER",
+"label": "Is Closed (numeric)",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_closed_lost",
+"name": "hsIsClosedLost",
+"type": "BOOLEAN",
+"label": "Is closed lost",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_closed_won",
+"name": "hsIsClosedWon",
+"type": "BOOLEAN",
+"label": "Is Closed Won",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_deal_split",
+"name": "hsIsDealSplit",
+"type": "BOOLEAN",
+"label": "Deal Split Added",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_in_first_deal_stage",
+"name": "hsIsInFirstDealStage",
+"type": "BOOLEAN",
+"label": "Is In First Deal Stage",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_is_open_count",
+"name": "hsIsOpenCount",
+"type": "NUMBER",
+"label": "Is Open (numeric)",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_num_associated_active_deal_registrations",
+"name": "hsNumAssociatedActiveDealRegistrations",
+"type": "NUMBER",
+"label": "Number of Active Deal Registrations",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_num_associated_deal_registrations",
+"name": "hsNumAssociatedDealRegistrations",
+"type": "NUMBER",
+"label": "Number of Deal Registrations",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_num_associated_deal_splits",
+"name": "hsNumAssociatedDealSplits",
+"type": "NUMBER",
+"label": "Number of Deal Splits",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_num_of_associated_line_items",
+"name": "hsNumOfAssociatedLineItems",
+"type": "NUMBER",
+"label": "Number of Associated Line Items",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_num_target_accounts",
+"name": "hsNumTargetAccounts",
+"type": "NUMBER",
+"label": "Number of target accounts",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_number_of_call_engagements",
+"name": "hsNumberOfCallEngagements",
+"type": "NUMBER",
+"label": "Number of call engagements",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_number_of_inbound_calls",
+"name": "hsNumberOfInboundCalls",
+"type": "NUMBER",
+"label": "Number of inbound calls",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_number_of_outbound_calls",
+"name": "hsNumberOfOutboundCalls",
+"type": "NUMBER",
+"label": "Number of outbound calls",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_number_of_overdue_tasks",
+"name": "hsNumberOfOverdueTasks",
+"type": "NUMBER",
+"label": "Number of overdue tasks",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_open_deal_create_date",
+"name": "hsOpenDealCreateDate",
+"type": "NUMBER",
+"label": "Open deal create date",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_current_stage",
+"name": "hsV2DateEnteredCurrentStage",
+"type": "DATE_TIME",
+"label": "Date entered current stage",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_v2_time_in_current_stage",
+"name": "hsV2TimeInCurrentStage",
+"type": "DATE_TIME",
+"label": "Time in current stage",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "limite_de_manual_deal_score_03_08_2025",
+"name": "hsLimiteDeManualDealScore03082025",
+"type": "SELECT",
+"label": "Limite de Manual deal score (03/08/2025)",
+"options": [
+{
+"label": "A1",
+"value": "A1",
+"color": "gray",
+"position": 0
+},
+{
+"label": "A2",
+"value": "A2",
+"color": "sky",
+"position": 1
+},
+{
+"label": "A3",
+"value": "A3",
+"color": "blue",
+"position": 2
+},
+{
+"label": "B1",
+"value": "B1",
+"color": "green",
+"position": 3
+},
+{
+"label": "B2",
+"value": "B2",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "B3",
+"value": "B3",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "C1",
+"value": "C1",
+"color": "orange",
+"position": 6
+},
+{
+"label": "C2",
+"value": "C2",
+"color": "red",
+"position": 7
+},
+{
+"label": "C3",
+"value": "C3",
+"color": "pink",
+"position": 8
+}
+],
+"vmap": {
+"A1": "A1",
+"A2": "A2",
+"A3": "A3",
+"B1": "B1",
+"B2": "B2",
+"B3": "B3",
+"C1": "C1",
+"C2": "C2",
+"C3": "C3"
+},
+"count": 15930,
+"exists": false
+},
+{
+"hs": "manual_deal_score_03_08_2025",
+"name": "hsManualDealScore03082025",
+"type": "NUMBER",
+"label": "Manual deal score (03/08/2025)",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "num_associated_contacts",
+"name": "hsNumAssociatedContacts",
+"type": "NUMBER",
+"label": "Number of Associated Contacts",
+"options": null,
+"vmap": null,
+"count": 15930,
+"exists": false
+},
+{
+"hs": "hs_closed_deal_close_date",
+"name": "hsClosedDealCloseDate",
+"type": "NUMBER",
+"label": "Closed Deal Close Date",
+"options": null,
+"vmap": null,
+"count": 15928,
+"exists": false
+},
+{
+"hs": "hs_closed_deal_create_date",
+"name": "hsClosedDealCreateDate",
+"type": "NUMBER",
+"label": "Closed Deal Create Date",
+"options": null,
+"vmap": null,
+"count": 15928,
+"exists": false
+},
+{
+"hs": "hs_closed_amount",
+"name": "hsClosedAmount",
+"type": "NUMBER",
+"label": "Closed Deal Amount",
+"options": null,
+"vmap": null,
+"count": 15918,
+"exists": false
+},
+{
+"hs": "hs_closed_amount_in_home_currency",
+"name": "hsClosedAmountInHomeCurrency",
+"type": "NUMBER",
+"label": "Closed deal amount in home currency",
+"options": null,
+"vmap": null,
+"count": 15918,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source",
+"name": "hsAnalyticsLatestSource",
+"type": "SELECT",
+"label": "Latest Traffic Source",
+"options": [
+{
+"label": "Organic Search",
+"value": "ORGANIC_SEARCH",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Paid Search",
+"value": "PAID_SEARCH",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Marketing",
+"value": "EMAIL_MARKETING",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Organic Social",
+"value": "ORGANIC_SOCIAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Referrals",
+"value": "REFERRALS",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Other Campaigns",
+"value": "OTHER_CAMPAIGNS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Direct Traffic",
+"value": "DIRECT_TRAFFIC",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Offline Sources",
+"value": "OFFLINE_SOURCES",
+"color": "red",
+"position": 7
+},
+{
+"label": "Paid Social",
+"value": "PAID_SOCIAL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "AI Referrals",
+"value": "AI_REFERRALS",
+"color": "purple",
+"position": 9
+}
+],
+"vmap": {
+"ORGANIC_SEARCH": "ORGANIC_SEARCH",
+"PAID_SEARCH": "PAID_SEARCH",
+"EMAIL_MARKETING": "EMAIL_MARKETING",
+"SOCIAL_MEDIA": "ORGANIC_SOCIAL",
+"REFERRALS": "REFERRALS",
+"OTHER_CAMPAIGNS": "OTHER_CAMPAIGNS",
+"DIRECT_TRAFFIC": "DIRECT_TRAFFIC",
+"OFFLINE": "OFFLINE_SOURCES",
+"PAID_SOCIAL": "PAID_SOCIAL",
+"AI_REFERRALS": "AI_REFERRALS"
+},
+"count": 15498,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_data_1",
+"name": "hsAnalyticsLatestSourceData1",
+"type": "TEXT",
+"label": "Latest Traffic Source Data 1",
+"options": null,
+"vmap": null,
+"count": 15498,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_timestamp",
+"name": "hsAnalyticsLatestSourceTimestamp",
+"type": "DATE_TIME",
+"label": "Latest Traffic Source Timestamp",
+"options": null,
+"vmap": null,
+"count": 15498,
+"exists": false
+},
+{
+"hs": "hs_analytics_source",
+"name": "hsAnalyticsSource",
+"type": "SELECT",
+"label": "Original Traffic Source",
+"options": [
+{
+"label": "Organic Search",
+"value": "ORGANIC_SEARCH",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Paid Search",
+"value": "PAID_SEARCH",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Marketing",
+"value": "EMAIL_MARKETING",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Organic Social",
+"value": "ORGANIC_SOCIAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Referrals",
+"value": "REFERRALS",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Other Campaigns",
+"value": "OTHER_CAMPAIGNS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Direct Traffic",
+"value": "DIRECT_TRAFFIC",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Offline Sources",
+"value": "OFFLINE_SOURCES",
+"color": "red",
+"position": 7
+},
+{
+"label": "Paid Social",
+"value": "PAID_SOCIAL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "AI Referrals",
+"value": "AI_REFERRALS",
+"color": "purple",
+"position": 9
+}
+],
+"vmap": {
+"ORGANIC_SEARCH": "ORGANIC_SEARCH",
+"PAID_SEARCH": "PAID_SEARCH",
+"EMAIL_MARKETING": "EMAIL_MARKETING",
+"SOCIAL_MEDIA": "ORGANIC_SOCIAL",
+"REFERRALS": "REFERRALS",
+"OTHER_CAMPAIGNS": "OTHER_CAMPAIGNS",
+"DIRECT_TRAFFIC": "DIRECT_TRAFFIC",
+"OFFLINE": "OFFLINE_SOURCES",
+"PAID_SOCIAL": "PAID_SOCIAL",
+"AI_REFERRALS": "AI_REFERRALS"
+},
+"count": 15498,
+"exists": false
+},
+{
+"hs": "hs_analytics_source_data_1",
+"name": "hsAnalyticsSourceData1",
+"type": "TEXT",
+"label": "Original Traffic Source Drill-Down 1",
+"options": null,
+"vmap": null,
+"count": 15498,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_contact",
+"name": "hsAnalyticsLatestSourceContact",
+"type": "SELECT",
+"label": "Latest Traffic Source Contact",
+"options": [
+{
+"label": "Organic Search",
+"value": "ORGANIC_SEARCH",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Paid Search",
+"value": "PAID_SEARCH",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Marketing",
+"value": "EMAIL_MARKETING",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Organic Social",
+"value": "ORGANIC_SOCIAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Referrals",
+"value": "REFERRALS",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Other Campaigns",
+"value": "OTHER_CAMPAIGNS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Direct Traffic",
+"value": "DIRECT_TRAFFIC",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Offline Sources",
+"value": "OFFLINE_SOURCES",
+"color": "red",
+"position": 7
+},
+{
+"label": "Paid Social",
+"value": "PAID_SOCIAL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "AI Referrals",
+"value": "AI_REFERRALS",
+"color": "purple",
+"position": 9
+}
+],
+"vmap": {
+"ORGANIC_SEARCH": "ORGANIC_SEARCH",
+"PAID_SEARCH": "PAID_SEARCH",
+"EMAIL_MARKETING": "EMAIL_MARKETING",
+"SOCIAL_MEDIA": "ORGANIC_SOCIAL",
+"REFERRALS": "REFERRALS",
+"OTHER_CAMPAIGNS": "OTHER_CAMPAIGNS",
+"DIRECT_TRAFFIC": "DIRECT_TRAFFIC",
+"OFFLINE": "OFFLINE_SOURCES",
+"PAID_SOCIAL": "PAID_SOCIAL",
+"AI_REFERRALS": "AI_REFERRALS"
+},
+"count": 15492,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_data_1_contact",
+"name": "hsAnalyticsLatestSourceData1Contact",
+"type": "TEXT",
+"label": "Latest Traffic Source Data 1 Contact",
+"options": null,
+"vmap": null,
+"count": 15492,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_timestamp_contact",
+"name": "hsAnalyticsLatestSourceTimestampContact",
+"type": "DATE_TIME",
+"label": "Latest Traffic Source Timestamp Contact",
+"options": null,
+"vmap": null,
+"count": 15492,
+"exists": false
+},
+{
+"hs": "hs_analytics_source_data_2",
+"name": "hsAnalyticsSourceData2",
+"type": "TEXT",
+"label": "Original Traffic Source Drill-Down 2",
+"options": null,
+"vmap": null,
+"count": 15492,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_data_2",
+"name": "hsAnalyticsLatestSourceData2",
+"type": "TEXT",
+"label": "Latest Traffic Source Data 2",
+"options": null,
+"vmap": null,
+"count": 15487,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_data_2_contact",
+"name": "hsAnalyticsLatestSourceData2Contact",
+"type": "TEXT",
+"label": "Latest Traffic Source Data 2 Contact",
+"options": null,
+"vmap": null,
+"count": 15485,
+"exists": false
+},
+{
+"hs": "hubspot_owner_assigneddate",
+"name": "hsHubspotOwnerAssigneddate",
+"type": "DATE_TIME",
+"label": "Owner assigned date",
+"options": null,
+"vmap": null,
+"count": 14703,
+"exists": false
+},
+{
+"hs": "hs_owning_teams",
+"name": "hsOwningTeams",
+"type": "TEXT",
+"label": "Owning Teams",
+"options": null,
+"vmap": null,
+"count": 13776,
+"exists": false
+},
+{
+"hs": "dealtype",
+"name": "hsDealtype",
+"type": "SELECT",
+"label": "Deal Type",
+"options": [
+{
+"label": "New Business",
+"value": "NEW_BUSINESS",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Existing Business",
+"value": "EXISTING_BUSINESS",
+"color": "sky",
+"position": 1
+}
+],
+"vmap": {
+"newbusiness": "NEW_BUSINESS",
+"existingbusiness": "EXISTING_BUSINESS"
+},
+"count": 13550,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_qualifiedtobuy",
+"name": "hsV2DateEnteredQualifiedtobuy",
+"type": "DATE_TIME",
+"label": "Date entered \"Lead (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 13340,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_qualifiedtobuy",
+"name": "hsV2CumulativeTimeInQualifiedtobuy",
+"type": "NUMBER",
+"label": "Cumulative time in \"Lead (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 13236,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_qualifiedtobuy",
+"name": "hsV2DateExitedQualifiedtobuy",
+"type": "DATE_TIME",
+"label": "Date exited \"Lead (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 13236,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_qualifiedtobuy",
+"name": "hsV2LatestTimeInQualifiedtobuy",
+"type": "NUMBER",
+"label": "Latest time in \"Lead (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 13236,
+"exists": false
+},
+{
+"hs": "num_notes",
+"name": "hsNumNotes",
+"type": "NUMBER",
+"label": "Number of Sales Activities",
+"options": null,
+"vmap": null,
+"count": 11264,
+"exists": false
+},
+{
+"hs": "notes_last_updated",
+"name": "hsNotesLastUpdated",
+"type": "DATE_TIME",
+"label": "Last Activity Date",
+"options": null,
+"vmap": null,
+"count": 11215,
+"exists": false
+},
+{
+"hs": "description",
+"name": "hsDescription",
+"type": "TEXT",
+"label": "Deal Description",
+"options": null,
+"vmap": null,
+"count": 10921,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1010563861",
+"name": "hsV2DateEntered1010563861",
+"type": "DATE_TIME",
+"label": "Date entered \"MQL (Inativo) (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 10823,
+"exists": false
+},
+{
+"hs": "hs_tag_ids",
+"name": "hsTagIds",
+"type": "TEXT",
+"label": "Deal Tags",
+"options": null,
+"vmap": null,
+"count": 10710,
+"exists": false
+},
+{
+"hs": "hs_deal_score",
+"name": "hsDealScore",
+"type": "NUMBER",
+"label": "Deal Score",
+"options": null,
+"vmap": null,
+"count": 10477,
+"exists": false
+},
+{
+"hs": "hs_attributed_team_ids",
+"name": "hsAttributedTeamIds",
+"type": "TEXT",
+"label": "Attributed reporting team",
+"options": null,
+"vmap": null,
+"count": 8117,
+"exists": false
+},
+{
+"hs": "hs_is_stalled",
+"name": "hsIsStalled",
+"type": "BOOLEAN",
+"label": "Is Stalled",
+"options": null,
+"vmap": null,
+"count": 6069,
+"exists": false
+},
+{
+"hs": "deal_currency_code",
+"name": "hsDealCurrencyCode",
+"type": "TEXT",
+"label": "Currency",
+"options": null,
+"vmap": null,
+"count": 5527,
+"exists": false
+},
+{
+"hs": "hs_actual_duration",
+"name": "hsActualDuration",
+"type": "NUMBER",
+"label": "Actual duration",
+"options": null,
+"vmap": null,
+"count": 5442,
+"exists": false
+},
+{
+"hs": "hs_open_amount_in_home_currency",
+"name": "hsOpenAmountInHomeCurrency",
+"type": "NUMBER",
+"label": "Open amount in home currency",
+"options": null,
+"vmap": null,
+"count": 5401,
+"exists": false
+},
+{
+"hs": "hs_weighted_pipeline_in_company_currency",
+"name": "hsWeightedPipelineInCompanyCurrency",
+"type": "NUMBER",
+"label": "Weighted open pipeline in company currency",
+"options": null,
+"vmap": null,
+"count": 5395,
+"exists": false
+},
+{
+"hs": "hs_has_last_meeting_followups",
+"name": "hsHasLastMeetingFollowups",
+"type": "BOOLEAN",
+"label": "Has Last Meeting Follow Ups",
+"options": null,
+"vmap": null,
+"count": 5318,
+"exists": false
+},
+{
+"hs": "hs_exchange_rate",
+"name": "hsExchangeRate",
+"type": "NUMBER",
+"label": "Exchange rate",
+"options": null,
+"vmap": null,
+"count": 5295,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_closedlost",
+"name": "hsV2DateEnteredClosedlost",
+"type": "DATE_TIME",
+"label": "Date entered \"Negócio perdido (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 5106,
+"exists": false
+},
+{
+"hs": "closed_lost_reason",
+"name": "hsClosedLostReason",
+"type": "SELECT",
+"label": "Closed Lost Reason",
+"options": [
+{
+"label": "Não respondeu",
+"value": "NAO_RESPONDEU",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Perdeu o interesse",
+"value": "PERDEU_O_INTERESSE",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Achou caro",
+"value": "ACHOU_CARO",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Não pretende avançar",
+"value": "NAO_PRETENDE_AVANCAR",
+"color": "green",
+"position": 3
+},
+{
+"label": "Fechou com outra empresa",
+"value": "FECHOU_COM_OUTRA_EMPRESA",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Mudou planos",
+"value": "MUDOU_PLANOS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Timing Incorreto",
+"value": "TIMING_INCORRETO",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Busca ferramenta (não entendeu a proposta da empresa)",
+"value": "BUSCA_FERRAMENTA_NAO_ENTENDEU_A_PROPOSTA_DA_EMPRESA",
+"color": "red",
+"position": 7
+},
+{
+"label": "Buscando investimento",
+"value": "BUSCANDO_INVESTIMENTO",
+"color": "pink",
+"position": 8
+},
+{
+"label": "Duplicado",
+"value": "DUPLICADO",
+"color": "purple",
+"position": 9
+},
+{
+"label": "Lead desqualificado",
+"value": "LEAD_DESQUALIFICADO",
+"color": "gray",
+"position": 10
+}
+],
+"vmap": {
+"Parou de responder": "NAO_RESPONDEU",
+"Perdeu o interesse": "PERDEU_O_INTERESSE",
+"Achou caro": "ACHOU_CARO",
+"Não pretende avançar": "NAO_PRETENDE_AVANCAR",
+"Fechou com outra empresa": "FECHOU_COM_OUTRA_EMPRESA",
+"Mudou planos": "MUDOU_PLANOS",
+"Timing Incorreto": "TIMING_INCORRETO",
+"Lead Desqualificado": "BUSCA_FERRAMENTA_NAO_ENTENDEU_A_PROPOSTA_DA_EMPRESA",
+"Não entendeu a proposta": "BUSCANDO_INVESTIMENTO",
+"Duplicado": "DUPLICADO",
+"Desq": "LEAD_DESQUALIFICADO"
+},
+"count": 5039,
+"exists": false
+},
+{
+"hs": "num_contacted_notes",
+"name": "hsNumContactedNotes",
+"type": "NUMBER",
+"label": "Number of times contacted",
+"options": null,
+"vmap": null,
+"count": 4605,
+"exists": false
+},
+{
+"hs": "hs_has_last_conversation_follow_ups",
+"name": "hsHasLastConversationFollowUps",
+"type": "BOOLEAN",
+"label": "Has Last Conversation Follow Ups",
+"options": null,
+"vmap": null,
+"count": 3491,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1010563861",
+"name": "hsV2CumulativeTimeIn1010563861",
+"type": "NUMBER",
+"label": "Cumulative time in \"MQL (Inativo) (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 2653,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1010563861",
+"name": "hsV2DateExited1010563861",
+"type": "DATE_TIME",
+"label": "Date exited \"MQL (Inativo) (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 2653,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1010563861",
+"name": "hsV2LatestTimeIn1010563861",
+"type": "NUMBER",
+"label": "Latest time in \"MQL (Inativo) (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 2653,
+"exists": false
+},
+{
+"hs": "notes_last_contacted",
+"name": "hsNotesLastContacted",
+"type": "DATE_TIME",
+"label": "Last Contacted",
+"options": null,
+"vmap": null,
+"count": 2169,
+"exists": false
+},
+{
+"hs": "hs_manual_forecast_category",
+"name": "hsManualForecastCategory",
+"type": "SELECT",
+"label": "Forecast category",
+"options": [
+{
+"label": "Not forecasted",
+"value": "NOT_FORECASTED",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Pipeline",
+"value": "PIPELINE",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Best case",
+"value": "BEST_CASE",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Commit",
+"value": "COMMIT",
+"color": "green",
+"position": 3
+},
+{
+"label": "Closed won",
+"value": "CLOSED_WON",
+"color": "turquoise",
+"position": 4
+}
+],
+"vmap": {
+"OMIT": "NOT_FORECASTED",
+"PIPELINE": "PIPELINE",
+"BEST_CASE": "BEST_CASE",
+"COMMIT": "COMMIT",
+"CLOSED": "CLOSED_WON"
+},
+"count": 2135,
+"exists": false
+},
+{
+"hs": "hs_primary_associated_company",
+"name": "hsPrimaryAssociatedCompany",
+"type": "NUMBER",
+"label": "Primary Associated Company",
+"options": null,
+"vmap": null,
+"count": 2043,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_company",
+"name": "hsAnalyticsLatestSourceCompany",
+"type": "SELECT",
+"label": "Latest Traffic Source Company",
+"options": [
+{
+"label": "Organic Search",
+"value": "ORGANIC_SEARCH",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Paid Search",
+"value": "PAID_SEARCH",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Marketing",
+"value": "EMAIL_MARKETING",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Organic Social",
+"value": "ORGANIC_SOCIAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Referrals",
+"value": "REFERRALS",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Other Campaigns",
+"value": "OTHER_CAMPAIGNS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Direct Traffic",
+"value": "DIRECT_TRAFFIC",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Offline Sources",
+"value": "OFFLINE_SOURCES",
+"color": "red",
+"position": 7
+},
+{
+"label": "Paid Social",
+"value": "PAID_SOCIAL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "AI Referrals",
+"value": "AI_REFERRALS",
+"color": "purple",
+"position": 9
+}
+],
+"vmap": {
+"ORGANIC_SEARCH": "ORGANIC_SEARCH",
+"PAID_SEARCH": "PAID_SEARCH",
+"EMAIL_MARKETING": "EMAIL_MARKETING",
+"SOCIAL_MEDIA": "ORGANIC_SOCIAL",
+"REFERRALS": "REFERRALS",
+"OTHER_CAMPAIGNS": "OTHER_CAMPAIGNS",
+"DIRECT_TRAFFIC": "DIRECT_TRAFFIC",
+"OFFLINE": "OFFLINE_SOURCES",
+"PAID_SOCIAL": "PAID_SOCIAL",
+"AI_REFERRALS": "AI_REFERRALS"
+},
+"count": 1950,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_data_1_company",
+"name": "hsAnalyticsLatestSourceData1Company",
+"type": "TEXT",
+"label": "Latest Traffic Source Data 1 Company",
+"options": null,
+"vmap": null,
+"count": 1950,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_timestamp_company",
+"name": "hsAnalyticsLatestSourceTimestampCompany",
+"type": "DATE_TIME",
+"label": "Latest Traffic Source Timestamp Company",
+"options": null,
+"vmap": null,
+"count": 1950,
+"exists": false
+},
+{
+"hs": "hs_analytics_latest_source_data_2_company",
+"name": "hsAnalyticsLatestSourceData2Company",
+"type": "TEXT",
+"label": "Latest Traffic Source Data 2 Company",
+"options": null,
+"vmap": null,
+"count": 1945,
+"exists": false
+},
+{
+"hs": "hs_average_call_duration",
+"name": "hsAverageCallDuration",
+"type": "NUMBER",
+"label": "Average call duration",
+"options": null,
+"vmap": null,
+"count": 1384,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950416988",
+"name": "hsV2DateEntered950416988",
+"type": "DATE_TIME",
+"label": "Date entered \"Apresentação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 1008,
+"exists": false
+},
+{
+"hs": "hs_latest_meeting_activity",
+"name": "hsLatestMeetingActivity",
+"type": "DATE_TIME",
+"label": "Latest meeting activity",
+"options": null,
+"vmap": null,
+"count": 924,
+"exists": false
+},
+{
+"hs": "hs_number_of_scheduled_meetings",
+"name": "hsNumberOfScheduledMeetings",
+"type": "NUMBER",
+"label": "Number of scheduled meetings",
+"options": null,
+"vmap": null,
+"count": 924,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950416988",
+"name": "hsV2CumulativeTimeIn950416988",
+"type": "NUMBER",
+"label": "Cumulative time in \"Apresentação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 810,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950416988",
+"name": "hsV2DateExited950416988",
+"type": "DATE_TIME",
+"label": "Date exited \"Apresentação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 810,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950416988",
+"name": "hsV2LatestTimeIn950416988",
+"type": "NUMBER",
+"label": "Latest time in \"Apresentação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 810,
+"exists": false
+},
+{
+"hs": "amount_in_home_currency",
+"name": "hsAmountInHomeCurrency",
+"type": "NUMBER",
+"label": "Amount in company currency",
+"options": null,
+"vmap": null,
+"count": 663,
+"exists": false
+},
+{
+"hs": "hs_forecast_amount",
+"name": "hsForecastAmount",
+"type": "NUMBER",
+"label": "Forecast amount",
+"options": null,
+"vmap": null,
+"count": 663,
+"exists": false
+},
+{
+"hs": "hs_projected_amount",
+"name": "hsProjectedAmount",
+"type": "NUMBER",
+"label": "Weighted amount",
+"options": null,
+"vmap": null,
+"count": 663,
+"exists": false
+},
+{
+"hs": "hs_projected_amount_in_home_currency",
+"name": "hsProjectedAmountInHomeCurrency",
+"type": "NUMBER",
+"label": "Weighted amount in company currency",
+"options": null,
+"vmap": null,
+"count": 663,
+"exists": false
+},
+{
+"hs": "hs_average_deal_owner_duration_in_current_stage",
+"name": "hsAverageDealOwnerDurationInCurrentStage",
+"type": "NUMBER",
+"label": "Average Deal Owner Duration In Current Stage",
+"options": null,
+"vmap": null,
+"count": 586,
+"exists": false
+},
+{
+"hs": "hs_is_stalled_after_timestamp",
+"name": "hsIsStalledAfterTimestamp",
+"type": "DATE_TIME",
+"label": "Is Stalled After Timestamp",
+"options": null,
+"vmap": null,
+"count": 586,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_contractsent",
+"name": "hsV2CumulativeTimeInContractsent",
+"type": "NUMBER",
+"label": "Cumulative time in \"Agendar reunião (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 402,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_contractsent",
+"name": "hsV2DateEnteredContractsent",
+"type": "DATE_TIME",
+"label": "Date entered \"Agendar reunião (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 402,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_contractsent",
+"name": "hsV2DateExitedContractsent",
+"type": "DATE_TIME",
+"label": "Date exited \"Agendar reunião (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 402,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_contractsent",
+"name": "hsV2LatestTimeInContractsent",
+"type": "NUMBER",
+"label": "Latest time in \"Agendar reunião (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 402,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950464789",
+"name": "hsV2DateEntered950464789",
+"type": "DATE_TIME",
+"label": "Date entered \"Negociação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 301,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950416989",
+"name": "hsV2DateEntered950416989",
+"type": "DATE_TIME",
+"label": "Date entered \"Definindo escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 265,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_presentationscheduled",
+"name": "hsV2CumulativeTimeInPresentationscheduled",
+"type": "NUMBER",
+"label": "Cumulative time in \"Conexão (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 259,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_presentationscheduled",
+"name": "hsV2DateEnteredPresentationscheduled",
+"type": "DATE_TIME",
+"label": "Date entered \"Conexão (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 259,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_presentationscheduled",
+"name": "hsV2DateExitedPresentationscheduled",
+"type": "DATE_TIME",
+"label": "Date exited \"Conexão (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 259,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_presentationscheduled",
+"name": "hsV2LatestTimeInPresentationscheduled",
+"type": "NUMBER",
+"label": "Latest time in \"Conexão (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 259,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950464789",
+"name": "hsV2CumulativeTimeIn950464789",
+"type": "NUMBER",
+"label": "Cumulative time in \"Negociação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 231,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950464789",
+"name": "hsV2DateExited950464789",
+"type": "DATE_TIME",
+"label": "Date exited \"Negociação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 231,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950464789",
+"name": "hsV2LatestTimeIn950464789",
+"type": "NUMBER",
+"label": "Latest time in \"Negociação (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 231,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950416990",
+"name": "hsV2DateEntered950416990",
+"type": "DATE_TIME",
+"label": "Date entered \"Pré-proposta enviada (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 213,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950416990",
+"name": "hsV2CumulativeTimeIn950416990",
+"type": "NUMBER",
+"label": "Cumulative time in \"Pré-proposta enviada (Pipeline de vendas",
+"options": null,
+"vmap": null,
+"count": 212,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950416990",
+"name": "hsV2DateExited950416990",
+"type": "DATE_TIME",
+"label": "Date exited \"Pré-proposta enviada (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 212,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950416990",
+"name": "hsV2LatestTimeIn950416990",
+"type": "NUMBER",
+"label": "Latest time in \"Pré-proposta enviada (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 212,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950416989",
+"name": "hsV2CumulativeTimeIn950416989",
+"type": "NUMBER",
+"label": "Cumulative time in \"Definindo escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 204,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950416989",
+"name": "hsV2DateExited950416989",
+"type": "DATE_TIME",
+"label": "Date exited \"Definindo escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 204,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950416989",
+"name": "hsV2LatestTimeIn950416989",
+"type": "NUMBER",
+"label": "Latest time in \"Definindo escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 204,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162283193",
+"name": "hsV2DateEntered1162283193",
+"type": "DATE_TIME",
+"label": "Date entered \"Lead (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 203,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_decisionmakerboughtin",
+"name": "hsV2CumulativeTimeInDecisionmakerboughtin",
+"type": "NUMBER",
+"label": "Cumulative time in \"Mapeamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 176,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_decisionmakerboughtin",
+"name": "hsV2DateEnteredDecisionmakerboughtin",
+"type": "DATE_TIME",
+"label": "Date entered \"Mapeamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 176,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_decisionmakerboughtin",
+"name": "hsV2DateExitedDecisionmakerboughtin",
+"type": "DATE_TIME",
+"label": "Date exited \"Mapeamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 176,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_decisionmakerboughtin",
+"name": "hsV2LatestTimeInDecisionmakerboughtin",
+"type": "NUMBER",
+"label": "Latest time in \"Mapeamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 176,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950309209",
+"name": "hsV2DateEntered950309209",
+"type": "DATE_TIME",
+"label": "Date entered \"Relacionamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 164,
+"exists": false
+},
+{
+"hs": "closed_won_reason",
+"name": "hsClosedWonReason",
+"type": "TEXT",
+"label": "Closed Won Reason",
+"options": null,
+"vmap": null,
+"count": 158,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1162283193",
+"name": "hsV2CumulativeTimeIn1162283193",
+"type": "NUMBER",
+"label": "Cumulative time in \"Lead (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 156,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1162283193",
+"name": "hsV2DateExited1162283193",
+"type": "DATE_TIME",
+"label": "Date exited \"Lead (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 156,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1162283193",
+"name": "hsV2LatestTimeIn1162283193",
+"type": "NUMBER",
+"label": "Latest time in \"Lead (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 156,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950309211",
+"name": "hsV2DateEntered950309211",
+"type": "DATE_TIME",
+"label": "Date entered \"Account Management (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 154,
+"exists": false
+},
+{
+"hs": "hs_closed_won_date",
+"name": "hsClosedWonDate",
+"type": "DATE_TIME",
+"label": "Closed Won Date (Internal)",
+"options": null,
+"vmap": null,
+"count": 149,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_closedlost",
+"name": "hsV2CumulativeTimeInClosedlost",
+"type": "NUMBER",
+"label": "Cumulative time in \"Negócio perdido (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 147,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_closedlost",
+"name": "hsV2DateExitedClosedlost",
+"type": "DATE_TIME",
+"label": "Date exited \"Negócio perdido (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 147,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_closedlost",
+"name": "hsV2LatestTimeInClosedlost",
+"type": "NUMBER",
+"label": "Latest time in \"Negócio perdido (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 147,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950309209",
+"name": "hsV2CumulativeTimeIn950309209",
+"type": "NUMBER",
+"label": "Cumulative time in \"Relacionamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 140,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950309209",
+"name": "hsV2DateExited950309209",
+"type": "DATE_TIME",
+"label": "Date exited \"Relacionamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 140,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950309209",
+"name": "hsV2LatestTimeIn950309209",
+"type": "NUMBER",
+"label": "Latest time in \"Relacionamento (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 140,
+"exists": false
+},
+{
+"hs": "hs_priority",
+"name": "hsPriority",
+"type": "SELECT",
+"label": "Priority",
+"options": [
+{
+"label": "Low",
+"value": "LOW",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Medium",
+"value": "MEDIUM",
+"color": "sky",
+"position": 1
+},
+{
+"label": "High",
+"value": "HIGH",
+"color": "blue",
+"position": 2
+}
+],
+"vmap": {
+"low": "LOW",
+"medium": "MEDIUM",
+"high": "HIGH"
+},
+"count": 128,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950416991",
+"name": "hsV2DateEntered950416991",
+"type": "DATE_TIME",
+"label": "Date entered \"Alteração do escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 105,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950416991",
+"name": "hsV2CumulativeTimeIn950416991",
+"type": "NUMBER",
+"label": "Cumulative time in \"Alteração do escopo (Pipeline de vendas)",
+"options": null,
+"vmap": null,
+"count": 101,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950416991",
+"name": "hsV2DateExited950416991",
+"type": "DATE_TIME",
+"label": "Date exited \"Alteração do escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 101,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950416991",
+"name": "hsV2LatestTimeIn950416991",
+"type": "NUMBER",
+"label": "Latest time in \"Alteração do escopo (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 101,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_950309210",
+"name": "hsV2DateEntered950309210",
+"type": "DATE_TIME",
+"label": "Date entered \"Contrato (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 54,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950309210",
+"name": "hsV2CumulativeTimeIn950309210",
+"type": "NUMBER",
+"label": "Cumulative time in \"Contrato (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 50,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950309210",
+"name": "hsV2DateExited950309210",
+"type": "DATE_TIME",
+"label": "Date exited \"Contrato (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 50,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950309210",
+"name": "hsV2LatestTimeIn950309210",
+"type": "NUMBER",
+"label": "Latest time in \"Contrato (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 50,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_appointmentscheduled",
+"name": "hsV2CumulativeTimeInAppointmentscheduled",
+"type": "NUMBER",
+"label": "Cumulative time in \"Target Outbound (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 41,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_appointmentscheduled",
+"name": "hsV2DateEnteredAppointmentscheduled",
+"type": "DATE_TIME",
+"label": "Date entered \"Target Outbound (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 41,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_appointmentscheduled",
+"name": "hsV2DateExitedAppointmentscheduled",
+"type": "DATE_TIME",
+"label": "Date exited \"Target Outbound (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 41,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_appointmentscheduled",
+"name": "hsV2LatestTimeInAppointmentscheduled",
+"type": "NUMBER",
+"label": "Latest time in \"Target Outbound (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 41,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162283192",
+"name": "hsV2DateEntered1162283192",
+"type": "DATE_TIME",
+"label": "Date entered \"MQL (Inativo) (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 33,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162283267",
+"name": "hsV2DateEntered1162283267",
+"type": "DATE_TIME",
+"label": "Date entered \"Apresentação (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 30,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162300213",
+"name": "hsV2DateEntered1162300213",
+"type": "DATE_TIME",
+"label": "Date entered \"Negócio perdido (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 27,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162317745",
+"name": "hsV2DateEntered1162317745",
+"type": "DATE_TIME",
+"label": "Date entered \"Lead (Pipe-line Representantes - Brasil)\"",
+"options": null,
+"vmap": null,
+"count": 24,
+"exists": false
+},
+{
+"hs": "hs_notes_next_activity_type",
+"name": "hsNotesNextActivityType",
+"type": "SELECT",
+"label": "Next Activity Type",
+"options": [
+{
+"label": "Call",
+"value": "CALL",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Conversation session",
+"value": "CONVERSATION_SESSION",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email reply from contact",
+"value": "EMAIL_REPLY_FROM_CONTACT",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Email sent to contact",
+"value": "EMAIL_SENT_TO_CONTACT",
+"color": "green",
+"position": 3
+},
+{
+"label": "Forwarded email",
+"value": "FORWARDED_EMAIL",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "LinkedIn message",
+"value": "LINKEDIN_MESSAGE",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Meeting",
+"value": "MEETING",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Note",
+"value": "NOTE",
+"color": "red",
+"position": 7
+},
+{
+"label": "Postal mail",
+"value": "POSTAL_MAIL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "Publishing task",
+"value": "PUBLISHING_TASK",
+"color": "purple",
+"position": 9
+},
+{
+"label": "SMS",
+"value": "SMS",
+"color": "gray",
+"position": 10
+},
+{
+"label": "Task",
+"value": "TASK",
+"color": "sky",
+"position": 11
+},
+{
+"label": "WhatsApp",
+"value": "WHATSAPP",
+"color": "blue",
+"position": 12
+}
+],
+"vmap": {
+"CALL": "CALL",
+"CONVERSATION_SESSION": "CONVERSATION_SESSION",
+"INCOMING_EMAIL": "EMAIL_REPLY_FROM_CONTACT",
+"EMAIL": "EMAIL_SENT_TO_CONTACT",
+"FORWARDED_EMAI": "FORWARDED_EMAIL",
+"LINKEDIN_MESSAGE": "LINKEDIN_MESSAGE",
+"MEETING": "MEETING",
+"NOTE": "NOTE",
+"POSTAL_MAIL": "POSTAL_MAIL",
+"PUBLISHING_TASK": "PUBLISHING_TASK",
+"SMS": "SMS",
+"TASK": "TASK",
+"WHATS_APP": "WHATSAPP"
+},
+"count": 22,
+"exists": false
+},
+{
+"hs": "notes_next_activity_date",
+"name": "hsNotesNextActivityDate",
+"type": "DATE_TIME",
+"label": "Next Activity Date",
+"options": null,
+"vmap": null,
+"count": 22,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_950309211",
+"name": "hsV2CumulativeTimeIn950309211",
+"type": "NUMBER",
+"label": "Cumulative time in \"Account Management (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 12,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_950309211",
+"name": "hsV2DateExited950309211",
+"type": "DATE_TIME",
+"label": "Date exited \"Account Management (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 12,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_950309211",
+"name": "hsV2LatestTimeIn950309211",
+"type": "NUMBER",
+"label": "Latest time in \"Account Management (Pipeline de vendas)\"",
+"options": null,
+"vmap": null,
+"count": 12,
+"exists": false
+},
+{
+"hs": "hs_next_meeting_id",
+"name": "hsNextMeetingId",
+"type": "NUMBER",
+"label": "Next Meeting",
+"options": null,
+"vmap": null,
+"count": 10,
+"exists": false
+},
+{
+"hs": "hs_next_meeting_name",
+"name": "hsNextMeetingName",
+"type": "TEXT",
+"label": "Next Meeting Name",
+"options": null,
+"vmap": null,
+"count": 7,
+"exists": false
+},
+{
+"hs": "hs_next_meeting_start_time",
+"name": "hsNextMeetingStartTime",
+"type": "DATE_TIME",
+"label": "Next Meeting Start Time",
+"options": null,
+"vmap": null,
+"count": 6,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1163593082",
+"name": "hsV2DateEntered1163593082",
+"type": "DATE_TIME",
+"label": "Date entered \"Lead (Pipeline Brasil - Social Selling)\"",
+"options": null,
+"vmap": null,
+"count": 5,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1162317745",
+"name": "hsV2CumulativeTimeIn1162317745",
+"type": "NUMBER",
+"label": "Cumulative time in \"Lead (Pipe-line Representantes - Brasil)",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1162317745",
+"name": "hsV2DateExited1162317745",
+"type": "DATE_TIME",
+"label": "Date exited \"Lead (Pipe-line Representantes - Brasil)\"",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1162317745",
+"name": "hsV2LatestTimeIn1162317745",
+"type": "NUMBER",
+"label": "Latest time in \"Lead (Pipe-line Representantes - Brasil)\"",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1163593086",
+"name": "hsV2DateEntered1163593086",
+"type": "DATE_TIME",
+"label": "Date entered \"Apresentação (Pipeline Brasil - Social Selling",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1163593081",
+"name": "hsV2DateEntered1163593081",
+"type": "DATE_TIME",
+"label": "Date entered \"Target Outbound (Pipeline Brasil - Social Sell",
+"options": null,
+"vmap": null,
+"count": 3,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162317750",
+"name": "hsV2DateEntered1162317750",
+"type": "DATE_TIME",
+"label": "Date entered \"Negócio fechado (Pipe-line Representantes - Br",
+"options": null,
+"vmap": null,
+"count": 3,
+"exists": false
+},
+{
+"hs": "hs_last_followup_timestamp",
+"name": "hsLastFollowupTimestamp",
+"type": "DATE_TIME",
+"label": "Last follow-up timestamp",
+"options": null,
+"vmap": null,
+"count": 3,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1163593082",
+"name": "hsV2CumulativeTimeIn1163593082",
+"type": "NUMBER",
+"label": "Cumulative time in \"Lead (Pipeline Brasil - Social Selling)\"",
+"options": null,
+"vmap": null,
+"count": 3,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1163593082",
+"name": "hsV2DateExited1163593082",
+"type": "DATE_TIME",
+"label": "Date exited \"Lead (Pipeline Brasil - Social Selling)\"",
+"options": null,
+"vmap": null,
+"count": 3,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1163593082",
+"name": "hsV2LatestTimeIn1163593082",
+"type": "NUMBER",
+"label": "Latest time in \"Lead (Pipeline Brasil - Social Selling)\"",
+"options": null,
+"vmap": null,
+"count": 3,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162317747",
+"name": "hsV2DateEntered1162317747",
+"type": "DATE_TIME",
+"label": "Date entered \"Perfil aprovado (Pipe-line Representantes - Br",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1162317748",
+"name": "hsV2CumulativeTimeIn1162317748",
+"type": "NUMBER",
+"label": "Cumulative time in \"Contrato (Pipe-line Representantes - Bra",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162317748",
+"name": "hsV2DateEntered1162317748",
+"type": "DATE_TIME",
+"label": "Date entered \"Contrato (Pipe-line Representantes - Brasil)\"",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1162317748",
+"name": "hsV2DateExited1162317748",
+"type": "DATE_TIME",
+"label": "Date exited \"Contrato (Pipe-line Representantes - Brasil)\"",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1162317748",
+"name": "hsV2LatestTimeIn1162317748",
+"type": "NUMBER",
+"label": "Latest time in \"Contrato (Pipe-line Representantes - Brasil)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1162283267",
+"name": "hsV2CumulativeTimeIn1162283267",
+"type": "NUMBER",
+"label": "Cumulative time in \"Apresentação (Pipeline Irlanda - Inbound",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1162283267",
+"name": "hsV2DateExited1162283267",
+"type": "DATE_TIME",
+"label": "Date exited \"Apresentação (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1162283267",
+"name": "hsV2LatestTimeIn1162283267",
+"type": "NUMBER",
+"label": "Latest time in \"Apresentação (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1163593088",
+"name": "hsV2DateEntered1163593088",
+"type": "DATE_TIME",
+"label": "Date entered \"Compromisso agendado (Pipeline Irlanda - Socia",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_1162317746",
+"name": "hsV2DateEntered1162317746",
+"type": "DATE_TIME",
+"label": "Date entered \"Analisando Perfil (Pipe-line Representantes - ",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1162317747",
+"name": "hsV2CumulativeTimeIn1162317747",
+"type": "NUMBER",
+"label": "Cumulative time in \"Perfil aprovado (Pipe-line Representante",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1162317747",
+"name": "hsV2DateExited1162317747",
+"type": "DATE_TIME",
+"label": "Date exited \"Perfil aprovado (Pipe-line Representantes - Bra",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1162317747",
+"name": "hsV2LatestTimeIn1162317747",
+"type": "NUMBER",
+"label": "Latest time in \"Perfil aprovado (Pipe-line Representantes - ",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1163593081",
+"name": "hsV2CumulativeTimeIn1163593081",
+"type": "NUMBER",
+"label": "Cumulative time in \"Target Outbound (Pipeline Brasil - Socia",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1163593081",
+"name": "hsV2DateExited1163593081",
+"type": "DATE_TIME",
+"label": "Date exited \"Target Outbound (Pipeline Brasil - Social Selli",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1163593081",
+"name": "hsV2LatestTimeIn1163593081",
+"type": "NUMBER",
+"label": "Latest time in \"Target Outbound (Pipeline Brasil - Social Se",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_cumulative_time_in_1162300213",
+"name": "hsV2CumulativeTimeIn1162300213",
+"type": "NUMBER",
+"label": "Cumulative time in \"Negócio perdido (Pipeline Irlanda - Inbo",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_1162300213",
+"name": "hsV2DateExited1162300213",
+"type": "DATE_TIME",
+"label": "Date exited \"Negócio perdido (Pipeline Irlanda - Inbound)\"",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+},
+{
+"hs": "hs_v2_latest_time_in_1162300213",
+"name": "hsV2LatestTimeIn1162300213",
+"type": "NUMBER",
+"label": "Latest time in \"Negócio perdido (Pipeline Irlanda - Inbound)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": false
+}
+]

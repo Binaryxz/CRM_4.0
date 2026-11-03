@@ -1,0 +1,5931 @@
+[
+{
+"hs": "hs_analytics_average_page_views",
+"name": "hsAnalyticsAveragePageViews",
+"type": "NUMBER",
+"label": "Average Pageviews (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_analytics_first_timestamp",
+"name": "hsAnalyticsFirstTimestamp",
+"type": "DATE_TIME",
+"label": "Time First Seen (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_analytics_num_event_completions",
+"name": "hsAnalyticsNumEventCompletions",
+"type": "NUMBER",
+"label": "Number of event completions (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_analytics_num_page_views",
+"name": "hsAnalyticsNumPageViews",
+"type": "NUMBER",
+"label": "Number of Pageviews (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_analytics_num_visits",
+"name": "hsAnalyticsNumVisits",
+"type": "NUMBER",
+"label": "Number of Sessions (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_analytics_revenue",
+"name": "hsAnalyticsRevenue",
+"type": "NUMBER",
+"label": "Event Revenue (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_analytics_source",
+"name": "hsAnalyticsSource",
+"type": "SELECT",
+"label": "Original Traffic Source",
+"options": [
+{
+"label": "Organic Search",
+"value": "ORGANIC_SEARCH",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Paid Search",
+"value": "PAID_SEARCH",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Marketing",
+"value": "EMAIL_MARKETING",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Organic Social",
+"value": "ORGANIC_SOCIAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Referrals",
+"value": "REFERRALS",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Other Campaigns",
+"value": "OTHER_CAMPAIGNS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Direct Traffic",
+"value": "DIRECT_TRAFFIC",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Offline Sources",
+"value": "OFFLINE_SOURCES",
+"color": "red",
+"position": 7
+},
+{
+"label": "Paid Social",
+"value": "PAID_SOCIAL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "AI Referrals",
+"value": "AI_REFERRALS",
+"color": "purple",
+"position": 9
+}
+],
+"vmap": {
+"ORGANIC_SEARCH": "ORGANIC_SEARCH",
+"PAID_SEARCH": "PAID_SEARCH",
+"EMAIL_MARKETING": "EMAIL_MARKETING",
+"SOCIAL_MEDIA": "ORGANIC_SOCIAL",
+"REFERRALS": "REFERRALS",
+"OTHER_CAMPAIGNS": "OTHER_CAMPAIGNS",
+"DIRECT_TRAFFIC": "DIRECT_TRAFFIC",
+"OFFLINE": "OFFLINE_SOURCES",
+"PAID_SOCIAL": "PAID_SOCIAL",
+"AI_REFERRALS": "AI_REFERRALS"
+},
+"count": 37832,
+"exists": false
+},
+{
+"hs": "hs_analytics_source_data_1",
+"name": "hsAnalyticsSourceData1",
+"type": "TEXT",
+"label": "Original Traffic Source Drill-Down 1 (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_associated_target_accounts",
+"name": "hsAssociatedTargetAccounts",
+"type": "NUMBER",
+"label": "Associated Target Accounts (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_currently_enrolled_in_prospecting_agent",
+"name": "hsCurrentlyEnrolledInProspectingAgent",
+"type": "BOOLEAN",
+"label": "Currently Enrolled in Prospecting Agent (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "lastmodifieddate",
+"name": "hsLastmodifieddate",
+"type": "DATE_TIME",
+"label": "Last Modified Date (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_is_contact",
+"name": "hsIsContact",
+"type": "BOOLEAN",
+"label": "Is a contact (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_is_unworked",
+"name": "hsIsUnworked",
+"type": "BOOLEAN",
+"label": "Contact unworked (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_latest_source",
+"name": "hsLatestSource",
+"type": "SELECT",
+"label": "Latest Traffic Source (HS)",
+"options": [
+{
+"label": "Organic Search",
+"value": "ORGANIC_SEARCH",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Paid Search",
+"value": "PAID_SEARCH",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Marketing",
+"value": "EMAIL_MARKETING",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Organic Social",
+"value": "ORGANIC_SOCIAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Referrals",
+"value": "REFERRALS",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Other Campaigns",
+"value": "OTHER_CAMPAIGNS",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Direct Traffic",
+"value": "DIRECT_TRAFFIC",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Offline Sources",
+"value": "OFFLINE_SOURCES",
+"color": "red",
+"position": 7
+},
+{
+"label": "Paid Social",
+"value": "PAID_SOCIAL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "AI Referrals",
+"value": "AI_REFERRALS",
+"color": "purple",
+"position": 9
+}
+],
+"vmap": {
+"ORGANIC_SEARCH": "ORGANIC_SEARCH",
+"PAID_SEARCH": "PAID_SEARCH",
+"EMAIL_MARKETING": "EMAIL_MARKETING",
+"SOCIAL_MEDIA": "ORGANIC_SOCIAL",
+"REFERRALS": "REFERRALS",
+"OTHER_CAMPAIGNS": "OTHER_CAMPAIGNS",
+"DIRECT_TRAFFIC": "DIRECT_TRAFFIC",
+"OFFLINE": "OFFLINE_SOURCES",
+"PAID_SOCIAL": "PAID_SOCIAL",
+"AI_REFERRALS": "AI_REFERRALS"
+},
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_latest_source_data_1",
+"name": "hsLatestSourceData1",
+"type": "TEXT",
+"label": "Latest Traffic Source Drill-Down 1 (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_latest_source_timestamp",
+"name": "hsLatestSourceTimestamp",
+"type": "DATE_TIME",
+"label": "Latest Traffic Source Date (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_membership_has_accessed_private_content",
+"name": "hsMembershipHasAccessedPrivateContent",
+"type": "NUMBER",
+"label": "Member has accessed private content (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_pipeline",
+"name": "hsPipeline",
+"type": "TEXT",
+"label": "Pipeline (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_prospecting_agent_actively_enrolled_count",
+"name": "hsProspectingAgentActivelyEnrolledCount",
+"type": "NUMBER",
+"label": "Prospecting Agent Actively Enrolled Count (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_registered_member",
+"name": "hsRegisteredMember",
+"type": "NUMBER",
+"label": "Registered member (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_sequences_actively_enrolled_count",
+"name": "hsSequencesActivelyEnrolledCount",
+"type": "NUMBER",
+"label": "Number of sequences actively enrolled (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_social_facebook_clicks",
+"name": "hsSocialFacebookClicks",
+"type": "NUMBER",
+"label": "Facebook Clicks (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_social_google_plus_clicks",
+"name": "hsSocialGooglePlusClicks",
+"type": "NUMBER",
+"label": "Google Plus Clicks (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_social_linkedin_clicks",
+"name": "hsSocialLinkedinClicks",
+"type": "NUMBER",
+"label": "LinkedIn Clicks (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_social_num_broadcast_clicks",
+"name": "hsSocialNumBroadcastClicks",
+"type": "NUMBER",
+"label": "Broadcast Clicks (HS)",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": true
+},
+{
+"hs": "hs_social_twitter_clicks",
+"name": "hsSocialTwitterClicks",
+"type": "NUMBER",
+"label": "Twitter Clicks",
+"options": null,
+"vmap": null,
+"count": 37832,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_lead",
+"name": "hsV2DateEnteredLead",
+"type": "DATE_TIME",
+"label": "Date entered \"Lead (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 37817,
+"exists": true
+},
+{
+"hs": "hs_analytics_source_data_2",
+"name": "hsAnalyticsSourceData2",
+"type": "TEXT",
+"label": "Original Traffic Source Drill-Down 2 (HS)",
+"options": null,
+"vmap": null,
+"count": 37733,
+"exists": true
+},
+{
+"hs": "hs_latest_source_data_2",
+"name": "hsLatestSourceData2",
+"type": "TEXT",
+"label": "Latest Traffic Source Drill-Down 2",
+"options": null,
+"vmap": null,
+"count": 37727,
+"exists": false
+},
+{
+"hs": "hs_full_name_or_email",
+"name": "hsFullNameOrEmail",
+"type": "TEXT",
+"label": "Full name or email (HS)",
+"options": null,
+"vmap": null,
+"count": 36396,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_current_stage",
+"name": "hsV2DateEnteredCurrentStage",
+"type": "DATE_TIME",
+"label": "Date entered current stage (HS)",
+"options": null,
+"vmap": null,
+"count": 35349,
+"exists": true
+},
+{
+"hs": "hs_v2_time_in_current_stage",
+"name": "hsV2TimeInCurrentStage",
+"type": "DATE_TIME",
+"label": "Time in current stage (HS)",
+"options": null,
+"vmap": null,
+"count": 35349,
+"exists": true
+},
+{
+"hs": "num_conversion_events",
+"name": "hsNumConversionEvents",
+"type": "NUMBER",
+"label": "Number of Form Submissions (HS)",
+"options": null,
+"vmap": null,
+"count": 34341,
+"exists": true
+},
+{
+"hs": "num_unique_conversion_events",
+"name": "hsNumUniqueConversionEvents",
+"type": "NUMBER",
+"label": "Number of Unique Forms Submitted (HS)",
+"options": null,
+"vmap": null,
+"count": 34341,
+"exists": true
+},
+{
+"hs": "num_notes",
+"name": "hsNumNotes",
+"type": "NUMBER",
+"label": "Number of Sales Activities",
+"options": null,
+"vmap": null,
+"count": 31878,
+"exists": false
+},
+{
+"hs": "hs_messaging_engagement_score",
+"name": "hsMessagingEngagementScore",
+"type": "NUMBER",
+"label": "Messaging engagement score (HS)",
+"options": null,
+"vmap": null,
+"count": 29898,
+"exists": true
+},
+{
+"hs": "hs_prospecting_agent_total_enrolled_count",
+"name": "hsProspectingAgentTotalEnrolledCount",
+"type": "NUMBER",
+"label": "Prospecting Agent Total Enrolled Count (HS)",
+"options": null,
+"vmap": null,
+"count": 29209,
+"exists": true
+},
+{
+"hs": "hs_num_associated_open_deals",
+"name": "hsNumAssociatedOpenDeals",
+"type": "NUMBER",
+"label": "Number of open deals (HS)",
+"options": null,
+"vmap": null,
+"count": 23750,
+"exists": true
+},
+{
+"hs": "hs_num_active_contracts",
+"name": "hsNumActiveContracts",
+"type": "NUMBER",
+"label": "Number of Active Contracts (HS)",
+"options": null,
+"vmap": null,
+"count": 22917,
+"exists": true
+},
+{
+"hs": "hs_marketable_status",
+"name": "hsMarketableStatus",
+"type": "SELECT",
+"label": "Marketing contact status (HS)",
+"options": [
+{
+"label": "Marketing contact",
+"value": "MARKETING_CONTACT",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Non-marketing contact",
+"value": "NON_MARKETING_CONTACT",
+"color": "sky",
+"position": 1
+}
+],
+"vmap": {
+"true": "MARKETING_CONTACT",
+"false": "NON_MARKETING_CONTACT"
+},
+"count": 15742,
+"exists": true
+},
+{
+"hs": "hs_marketable_until_renewal",
+"name": "hsMarketableUntilRenewal",
+"type": "SELECT",
+"label": "Marketing contact until next update (HS)",
+"options": [
+{
+"label": "Yes",
+"value": "YES",
+"color": "gray",
+"position": 0
+},
+{
+"label": "--",
+"value": "VAZIO",
+"color": "sky",
+"position": 1
+}
+],
+"vmap": {
+"true": "YES",
+"false": "VAZIO"
+},
+"count": 15742,
+"exists": true
+},
+{
+"hs": "associatedcompanyid",
+"name": "hsAssociatedcompanyid",
+"type": "NUMBER",
+"label": "Primary Associated Company ID (HS)",
+"options": null,
+"vmap": null,
+"count": 15615,
+"exists": true
+},
+{
+"hs": "first_deal_created_date",
+"name": "hsFirstDealCreatedDate",
+"type": "DATE_TIME",
+"label": "First Deal Created Date (HS)",
+"options": null,
+"vmap": null,
+"count": 15372,
+"exists": true
+},
+{
+"hs": "hs_time_between_contact_creation_and_deal_creation",
+"name": "hsTimeBetweenContactCreationAndDealCreation",
+"type": "NUMBER",
+"label": "Time between contact creation and deal creation (HS)",
+"options": null,
+"vmap": null,
+"count": 15372,
+"exists": true
+},
+{
+"hs": "num_associated_deals",
+"name": "hsNumAssociatedDeals",
+"type": "NUMBER",
+"label": "Number of Associated Deals (HS)",
+"options": null,
+"vmap": null,
+"count": 15372,
+"exists": true
+},
+{
+"hs": "hs_email_domain",
+"name": "hsEmailDomain",
+"type": "TEXT",
+"label": "Email Domain (HS)",
+"options": null,
+"vmap": null,
+"count": 14349,
+"exists": true
+},
+{
+"hs": "hs_v2_cumulative_time_in_lead",
+"name": "hsV2CumulativeTimeInLead",
+"type": "NUMBER",
+"label": "Cumulative time in \"Lead (Lifecycle Stage Pipeline)\"",
+"options": null,
+"vmap": null,
+"count": 13953,
+"exists": false
+},
+{
+"hs": "hs_v2_date_exited_lead",
+"name": "hsV2DateExitedLead",
+"type": "DATE_TIME",
+"label": "Date exited \"Lead (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 13953,
+"exists": true
+},
+{
+"hs": "hs_v2_latest_time_in_lead",
+"name": "hsV2LatestTimeInLead",
+"type": "NUMBER",
+"label": "Latest time in \"Lead (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 13953,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_opportunity",
+"name": "hsV2DateEnteredOpportunity",
+"type": "DATE_TIME",
+"label": "Date entered \"Opportunity (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 13814,
+"exists": true
+},
+{
+"hs": "hs_count_is_unworked",
+"name": "hsCountIsUnworked",
+"type": "NUMBER",
+"label": "Count of unengaged contacts (HS)",
+"options": null,
+"vmap": null,
+"count": 10735,
+"exists": true
+},
+{
+"hs": "hs_count_is_worked",
+"name": "hsCountIsWorked",
+"type": "NUMBER",
+"label": "Count of engaged contacts (HS)",
+"options": null,
+"vmap": null,
+"count": 10735,
+"exists": true
+},
+{
+"hs": "hubspot_owner_assigneddate",
+"name": "hsHubspotOwnerAssigneddate",
+"type": "DATE_TIME",
+"label": "Owner assigned date (HS)",
+"options": null,
+"vmap": null,
+"count": 10735,
+"exists": true
+},
+{
+"hs": "hs_owning_teams",
+"name": "hsOwningTeams",
+"type": "TEXT",
+"label": "Owning Teams (HS)",
+"options": null,
+"vmap": null,
+"count": 10685,
+"exists": true
+},
+{
+"hs": "num_contacted_notes",
+"name": "hsNumContactedNotes",
+"type": "NUMBER",
+"label": "Number of times contacted",
+"options": null,
+"vmap": null,
+"count": 4671,
+"exists": false
+},
+{
+"hs": "notes_last_updated",
+"name": "hsNotesLastUpdated",
+"type": "DATE_TIME",
+"label": "Last Activity Date",
+"options": null,
+"vmap": null,
+"count": 4649,
+"exists": false
+},
+{
+"hs": "hs_first_outreach_date",
+"name": "hsFirstOutreachDate",
+"type": "DATE_TIME",
+"label": "First outreach date (HS)",
+"options": null,
+"vmap": null,
+"count": 4379,
+"exists": true
+},
+{
+"hs": "notes_last_contacted",
+"name": "hsNotesLastContacted",
+"type": "DATE_TIME",
+"label": "Last Contacted (HS)",
+"options": null,
+"vmap": null,
+"count": 4377,
+"exists": true
+},
+{
+"hs": "hs_email_quarantined",
+"name": "hsEmailQuarantined",
+"type": "BOOLEAN",
+"label": "Email Address Quarantined (HS)",
+"options": null,
+"vmap": null,
+"count": 3508,
+"exists": true
+},
+{
+"hs": "hs_email_quarantined_reason",
+"name": "hsEmailQuarantinedReason",
+"type": "SELECT",
+"label": "Email address automated quarantine reason",
+"options": [
+{
+"label": "Suspicious List Import",
+"value": "SUSPICIOUS_LIST_IMPORT",
+"color": "gray",
+"position": 0
+},
+{
+"label": "High Hard Bounce Rate",
+"value": "HIGH_HARD_BOUNCE_RATE",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Multiple Cancelled Campaigns",
+"value": "MULTIPLE_CANCELLED_CAMPAIGNS",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Suspicious Form Activity",
+"value": "SUSPICIOUS_FORM_ACTIVITY",
+"color": "green",
+"position": 3
+},
+{
+"label": "Recipient Complaint",
+"value": "RECIPIENT_COMPLAINT",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Suspension Remediation",
+"value": "SUSPENSION_REMEDIATION",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Blocklist Remediation",
+"value": "BLOCKLIST_REMEDIATION",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Trust & Safety Remediation",
+"value": "TRUST_SAFETY_REMEDIATION",
+"color": "red",
+"position": 7
+},
+{
+"label": "Other",
+"value": "OTHER",
+"color": "pink",
+"position": 8
+},
+{
+"label": "Undeliverable Email Address",
+"value": "UNDELIVERABLE_EMAIL_ADDRESS",
+"color": "purple",
+"position": 9
+},
+{
+"label": "Microsoft Undeliverable - Microsoft reports that address is ",
+"value": "MICROSOFT_UNDELIVERABLE_MICROSOFT_REPORTS_THAT_ADDRESS_IS_INACT",
+"color": "gray",
+"position": 10
+}
+],
+"vmap": {
+"ON_LIST_IMPORT": "SUSPICIOUS_LIST_IMPORT",
+"HIGH_HARD_BOUNCE_RATE": "HIGH_HARD_BOUNCE_RATE",
+"MULTIPLE_CANCELLED_CAMPAIGNS": "MULTIPLE_CANCELLED_CAMPAIGNS",
+"FORM_ABUSE": "SUSPICIOUS_FORM_ACTIVITY",
+"RECIPIENT_COMPLAINT": "RECIPIENT_COMPLAINT",
+"SUSPENSION_REMEDIATION": "SUSPENSION_REMEDIATION",
+"BLOCKLIST_REMEDIATION": "BLOCKLIST_REMEDIATION",
+"TRUST_SAFETY_REMEDIATION": "TRUST_SAFETY_REMEDIATION",
+"OTHER": "OTHER",
+"UNDELIVERABLE_ADDRESS": "UNDELIVERABLE_EMAIL_ADDRESS",
+"MICROSOFT_UNDELIVERABLE": "MICROSOFT_UNDELIVERABLE_MICROSOFT_REPORTS_THAT_ADDRESS_IS_INACT"
+},
+"count": 3508,
+"exists": false
+},
+{
+"hs": "hs_quarantined_emails",
+"name": "hsQuarantinedEmails",
+"type": "TEXT",
+"label": "Quarantined Emails (HS)",
+"options": null,
+"vmap": null,
+"count": 3508,
+"exists": true
+},
+{
+"hs": "start_date",
+"name": "hsStartDate",
+"type": "TEXT",
+"label": "Start date (HS)",
+"options": null,
+"vmap": null,
+"count": 2181,
+"exists": true
+},
+{
+"hs": "hs_first_engagement_object_id",
+"name": "hsFirstEngagementObjectId",
+"type": "NUMBER",
+"label": "ID of first engagement (HS)",
+"options": null,
+"vmap": null,
+"count": 1383,
+"exists": true
+},
+{
+"hs": "hs_sa_first_engagement_date",
+"name": "hsSaFirstEngagementDate",
+"type": "DATE_TIME",
+"label": "Date of first engagement (HS)",
+"options": null,
+"vmap": null,
+"count": 1383,
+"exists": true
+},
+{
+"hs": "hs_sa_first_engagement_descr",
+"name": "hsSaFirstEngagementDescr",
+"type": "SELECT",
+"label": "Description of first engagement (HS)",
+"options": [
+{
+"label": "VAZIO",
+"value": "VAZIO",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Bounced",
+"value": "BOUNCED",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Busy",
+"value": "BUSY",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Calling CRM user",
+"value": "CALLING_CRM_USER",
+"color": "green",
+"position": 3
+},
+{
+"label": "Canceled",
+"value": "CANCELED",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Completed",
+"value": "COMPLETED",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Connecting",
+"value": "CONNECTING",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Deferred",
+"value": "DEFERRED",
+"color": "red",
+"position": 7
+},
+{
+"label": "Facebook Messenger",
+"value": "FACEBOOK_MESSENGER",
+"color": "pink",
+"position": 8
+},
+{
+"label": "Failed",
+"value": "FAILED",
+"color": "purple",
+"position": 9
+},
+{
+"label": "In progress",
+"value": "IN_PROGRESS",
+"color": "gray",
+"position": 10
+},
+{
+"label": "Live chat",
+"value": "LIVE_CHAT",
+"color": "sky",
+"position": 11
+},
+{
+"label": "Logged call",
+"value": "LOGGED_CALL",
+"color": "blue",
+"position": 12
+},
+{
+"label": "No answer",
+"value": "NO_ANSWER",
+"color": "green",
+"position": 13
+},
+{
+"label": "No show",
+"value": "NO_SHOW",
+"color": "turquoise",
+"position": 14
+},
+{
+"label": "Not started",
+"value": "NOT_STARTED",
+"color": "yellow",
+"position": 15
+},
+{
+"label": "Queued",
+"value": "QUEUED",
+"color": "orange",
+"position": 16
+},
+{
+"label": "Rescheduled",
+"value": "RESCHEDULED",
+"color": "red",
+"position": 17
+},
+{
+"label": "Ringing",
+"value": "RINGING",
+"color": "pink",
+"position": 18
+},
+{
+"label": "Scheduled",
+"value": "SCHEDULED",
+"color": "purple",
+"position": 19
+},
+{
+"label": "Sending",
+"value": "SENDING",
+"color": "gray",
+"position": 20
+},
+{
+"label": "Sent",
+"value": "SENT",
+"color": "sky",
+"position": 21
+},
+{
+"label": "Waiting",
+"value": "WAITING",
+"color": "blue",
+"position": 22
+},
+{
+"label": "Missed",
+"value": "MISSED",
+"color": "green",
+"position": 23
+},
+{
+"label": "On Hold",
+"value": "ON_HOLD",
+"color": "turquoise",
+"position": 24
+}
+],
+"vmap": {
+"EMPTY_DESCRIPTION": "VAZIO",
+"BOUNCED": "BOUNCED",
+"BUSY": "BUSY",
+"CALLING_CRM_USER": "CALLING_CRM_USER",
+"CANCELED": "CANCELED",
+"COMPLETED": "COMPLETED",
+"CONNECTING": "CONNECTING",
+"DEFERRED": "DEFERRED",
+"FB_MESSENGER": "FACEBOOK_MESSENGER",
+"FAILED": "FAILED",
+"IN_PROGRESS": "IN_PROGRESS",
+"LIVE_CHAT": "LIVE_CHAT",
+"LOGGED_CALL": "LOGGED_CALL",
+"NO_ANSWER": "NO_ANSWER",
+"NO_SHOW": "NO_SHOW",
+"NOT_STARTED": "NOT_STARTED",
+"QUEUED": "QUEUED",
+"RESCHEDULED": "RESCHEDULED",
+"RINGING": "RINGING",
+"SCHEDULED": "SCHEDULED",
+"SENDING": "SENDING",
+"SENT": "SENT",
+"WAITING": "WAITING",
+"MISSED": "MISSED",
+"HOLD": "ON_HOLD"
+},
+"count": 1383,
+"exists": true
+},
+{
+"hs": "hs_sa_first_engagement_object_type",
+"name": "hsSaFirstEngagementObjectType",
+"type": "SELECT",
+"label": "Type of first engagement (HS)",
+"options": [
+{
+"label": "Call",
+"value": "CALL",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Conversation session",
+"value": "CONVERSATION_SESSION",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email",
+"value": "EMAIL",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Meeting",
+"value": "MEETING",
+"color": "green",
+"position": 3
+},
+{
+"label": "Task",
+"value": "TASK",
+"color": "turquoise",
+"position": 4
+}
+],
+"vmap": {
+"CALL": "CALL",
+"CONVERSATION_SESSION": "CONVERSATION_SESSION",
+"EMAIL": "EMAIL",
+"MEETING_EVENT": "MEETING",
+"TASK": "TASK"
+},
+"count": 1383,
+"exists": true
+},
+{
+"hs": "hs_time_to_first_engagement",
+"name": "hsTimeToFirstEngagement",
+"type": "NUMBER",
+"label": "Lead response time (HS)",
+"options": null,
+"vmap": null,
+"count": 1383,
+"exists": true
+},
+{
+"hs": "hs_latest_meeting_activity",
+"name": "hsLatestMeetingActivity",
+"type": "DATE_TIME",
+"label": "Latest meeting activity (HS)",
+"options": null,
+"vmap": null,
+"count": 1019,
+"exists": true
+},
+{
+"hs": "hs_timezone",
+"name": "hsTimezone",
+"type": "SELECT",
+"label": "Time Zone (HS)",
+"options": [
+{
+"label": "UTC -11:00 Pacific Midway",
+"value": "UTC_11_00_PACIFIC_MIDWAY",
+"color": "gray",
+"position": 0
+},
+{
+"label": "UTC -11:00 Pacific Niue",
+"value": "UTC_11_00_PACIFIC_NIUE",
+"color": "sky",
+"position": 1
+},
+{
+"label": "UTC -11:00 Pacific Pago Pago",
+"value": "UTC_11_00_PACIFIC_PAGO_PAGO",
+"color": "blue",
+"position": 2
+},
+{
+"label": "UTC -11:00 Pacific Samoa",
+"value": "UTC_11_00_PACIFIC_SAMOA",
+"color": "green",
+"position": 3
+},
+{
+"label": "UTC -11:00 US Samoa",
+"value": "UTC_11_00_US_SAMOA",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "UTC -10:00 Pacific Honolulu",
+"value": "UTC_10_00_PACIFIC_HONOLULU",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "UTC -10:00 Pacific Johnston",
+"value": "UTC_10_00_PACIFIC_JOHNSTON",
+"color": "orange",
+"position": 6
+},
+{
+"label": "UTC -10:00 Pacific Rarotonga",
+"value": "UTC_10_00_PACIFIC_RAROTONGA",
+"color": "red",
+"position": 7
+},
+{
+"label": "UTC -10:00 Pacific Tahiti",
+"value": "UTC_10_00_PACIFIC_TAHITI",
+"color": "pink",
+"position": 8
+},
+{
+"label": "UTC -10:00 US Hawaii",
+"value": "UTC_10_00_US_HAWAII",
+"color": "purple",
+"position": 9
+},
+{
+"label": "UTC -09:30 Pacific Marquesas",
+"value": "UTC_09_30_PACIFIC_MARQUESAS",
+"color": "gray",
+"position": 10
+},
+{
+"label": "UTC -09:00 America Adak",
+"value": "UTC_09_00_AMERICA_ADAK",
+"color": "sky",
+"position": 11
+},
+{
+"label": "UTC -09:00 America Atka",
+"value": "UTC_09_00_AMERICA_ATKA",
+"color": "blue",
+"position": 12
+},
+{
+"label": "UTC -09:00 Pacific Gambier",
+"value": "UTC_09_00_PACIFIC_GAMBIER",
+"color": "green",
+"position": 13
+},
+{
+"label": "UTC -09:00 US Aleutian",
+"value": "UTC_09_00_US_ALEUTIAN",
+"color": "turquoise",
+"position": 14
+},
+{
+"label": "UTC -08:00 America Anchorage",
+"value": "UTC_08_00_AMERICA_ANCHORAGE",
+"color": "yellow",
+"position": 15
+},
+{
+"label": "UTC -08:00 America Juneau",
+"value": "UTC_08_00_AMERICA_JUNEAU",
+"color": "orange",
+"position": 16
+},
+{
+"label": "UTC -08:00 America Metlakatla",
+"value": "UTC_08_00_AMERICA_METLAKATLA",
+"color": "red",
+"position": 17
+},
+{
+"label": "UTC -08:00 America Nome",
+"value": "UTC_08_00_AMERICA_NOME",
+"color": "pink",
+"position": 18
+},
+{
+"label": "UTC -08:00 America Sitka",
+"value": "UTC_08_00_AMERICA_SITKA",
+"color": "purple",
+"position": 19
+},
+{
+"label": "UTC -08:00 America Yakutat",
+"value": "UTC_08_00_AMERICA_YAKUTAT",
+"color": "gray",
+"position": 20
+},
+{
+"label": "UTC -08:00 Pacific Pitcairn",
+"value": "UTC_08_00_PACIFIC_PITCAIRN",
+"color": "sky",
+"position": 21
+},
+{
+"label": "UTC -08:00 US Alaska",
+"value": "UTC_08_00_US_ALASKA",
+"color": "blue",
+"position": 22
+},
+{
+"label": "UTC -07:00 America Creston",
+"value": "UTC_07_00_AMERICA_CRESTON",
+"color": "green",
+"position": 23
+},
+{
+"label": "UTC -07:00 America Dawson",
+"value": "UTC_07_00_AMERICA_DAWSON",
+"color": "turquoise",
+"position": 24
+},
+{
+"label": "UTC -07:00 America Dawson Creek",
+"value": "UTC_07_00_AMERICA_DAWSON_CREEK",
+"color": "yellow",
+"position": 25
+},
+{
+"label": "UTC -07:00 America Ensenada",
+"value": "UTC_07_00_AMERICA_ENSENADA",
+"color": "orange",
+"position": 26
+},
+{
+"label": "UTC -07:00 America Fort Nelson",
+"value": "UTC_07_00_AMERICA_FORT_NELSON",
+"color": "red",
+"position": 27
+},
+{
+"label": "UTC -07:00 America Hermosillo",
+"value": "UTC_07_00_AMERICA_HERMOSILLO",
+"color": "pink",
+"position": 28
+},
+{
+"label": "UTC -07:00 America Los Angeles",
+"value": "UTC_07_00_AMERICA_LOS_ANGELES",
+"color": "purple",
+"position": 29
+},
+{
+"label": "UTC -07:00 America Phoenix",
+"value": "UTC_07_00_AMERICA_PHOENIX",
+"color": "gray",
+"position": 30
+},
+{
+"label": "UTC -07:00 America Santa Isabel",
+"value": "UTC_07_00_AMERICA_SANTA_ISABEL",
+"color": "sky",
+"position": 31
+},
+{
+"label": "UTC -07:00 America Tijuana",
+"value": "UTC_07_00_AMERICA_TIJUANA",
+"color": "blue",
+"position": 32
+},
+{
+"label": "UTC -07:00 America Vancouver",
+"value": "UTC_07_00_AMERICA_VANCOUVER",
+"color": "green",
+"position": 33
+},
+{
+"label": "UTC -07:00 America Whitehorse",
+"value": "UTC_07_00_AMERICA_WHITEHORSE",
+"color": "turquoise",
+"position": 34
+},
+{
+"label": "UTC -07:00 Canada Pacific",
+"value": "UTC_07_00_CANADA_PACIFIC",
+"color": "yellow",
+"position": 35
+},
+{
+"label": "UTC -07:00 Canada Yukon",
+"value": "UTC_07_00_CANADA_YUKON",
+"color": "orange",
+"position": 36
+},
+{
+"label": "UTC -07:00 Mexico BajaNorte",
+"value": "UTC_07_00_MEXICO_BAJANORTE",
+"color": "red",
+"position": 37
+},
+{
+"label": "UTC -07:00 US Arizona",
+"value": "UTC_07_00_US_ARIZONA",
+"color": "pink",
+"position": 38
+},
+{
+"label": "UTC -07:00 US Pacific",
+"value": "UTC_07_00_US_PACIFIC",
+"color": "purple",
+"position": 39
+},
+{
+"label": "UTC -07:00 US Pacific-New",
+"value": "UTC_07_00_US_PACIFIC_NEW",
+"color": "gray",
+"position": 40
+},
+{
+"label": "UTC -06:00 America Belize",
+"value": "UTC_06_00_AMERICA_BELIZE",
+"color": "sky",
+"position": 41
+},
+{
+"label": "UTC -06:00 America Boise",
+"value": "UTC_06_00_AMERICA_BOISE",
+"color": "blue",
+"position": 42
+},
+{
+"label": "UTC -06:00 America Cambridge Bay",
+"value": "UTC_06_00_AMERICA_CAMBRIDGE_BAY",
+"color": "green",
+"position": 43
+},
+{
+"label": "UTC -06:00 America Chihuahua",
+"value": "UTC_06_00_AMERICA_CHIHUAHUA",
+"color": "turquoise",
+"position": 44
+},
+{
+"label": "UTC -06:00 America Costa Rica",
+"value": "UTC_06_00_AMERICA_COSTA_RICA",
+"color": "yellow",
+"position": 45
+},
+{
+"label": "UTC -06:00 America Denver",
+"value": "UTC_06_00_AMERICA_DENVER",
+"color": "orange",
+"position": 46
+},
+{
+"label": "UTC -06:00 America Edmonton",
+"value": "UTC_06_00_AMERICA_EDMONTON",
+"color": "red",
+"position": 47
+},
+{
+"label": "UTC -06:00 America El Salvador",
+"value": "UTC_06_00_AMERICA_EL_SALVADOR",
+"color": "pink",
+"position": 48
+},
+{
+"label": "UTC -06:00 America Guatemala",
+"value": "UTC_06_00_AMERICA_GUATEMALA",
+"color": "purple",
+"position": 49
+},
+{
+"label": "UTC -06:00 America Inuvik",
+"value": "UTC_06_00_AMERICA_INUVIK",
+"color": "gray",
+"position": 50
+},
+{
+"label": "UTC -06:00 America Managua",
+"value": "UTC_06_00_AMERICA_MANAGUA",
+"color": "sky",
+"position": 51
+},
+{
+"label": "UTC -06:00 America Mazatlan",
+"value": "UTC_06_00_AMERICA_MAZATLAN",
+"color": "blue",
+"position": 52
+},
+{
+"label": "UTC -06:00 America Navajo",
+"value": "UTC_06_00_AMERICA_NAVAJO",
+"color": "green",
+"position": 53
+},
+{
+"label": "UTC -06:00 America Ojinaga",
+"value": "UTC_06_00_AMERICA_OJINAGA",
+"color": "turquoise",
+"position": 54
+},
+{
+"label": "UTC -06:00 America Regina",
+"value": "UTC_06_00_AMERICA_REGINA",
+"color": "yellow",
+"position": 55
+},
+{
+"label": "UTC -06:00 America Shiprock",
+"value": "UTC_06_00_AMERICA_SHIPROCK",
+"color": "orange",
+"position": 56
+},
+{
+"label": "UTC -06:00 America Swift Current",
+"value": "UTC_06_00_AMERICA_SWIFT_CURRENT",
+"color": "red",
+"position": 57
+},
+{
+"label": "UTC -06:00 America Tegucigalpa",
+"value": "UTC_06_00_AMERICA_TEGUCIGALPA",
+"color": "pink",
+"position": 58
+},
+{
+"label": "UTC -06:00 America Yellowknife",
+"value": "UTC_06_00_AMERICA_YELLOWKNIFE",
+"color": "purple",
+"position": 59
+},
+{
+"label": "UTC -06:00 Canada Mountain",
+"value": "UTC_06_00_CANADA_MOUNTAIN",
+"color": "gray",
+"position": 60
+},
+{
+"label": "UTC -06:00 Canada Saskatchewan",
+"value": "UTC_06_00_CANADA_SASKATCHEWAN",
+"color": "sky",
+"position": 61
+},
+{
+"label": "UTC -06:00 Chile EasterIsland",
+"value": "UTC_06_00_CHILE_EASTERISLAND",
+"color": "blue",
+"position": 62
+},
+{
+"label": "UTC -06:00 Mexico BajaSur",
+"value": "UTC_06_00_MEXICO_BAJASUR",
+"color": "green",
+"position": 63
+},
+{
+"label": "UTC -06:00 Pacific Easter",
+"value": "UTC_06_00_PACIFIC_EASTER",
+"color": "turquoise",
+"position": 64
+},
+{
+"label": "UTC -06:00 Pacific Galapagos",
+"value": "UTC_06_00_PACIFIC_GALAPAGOS",
+"color": "yellow",
+"position": 65
+},
+{
+"label": "UTC -06:00 US Mountain",
+"value": "UTC_06_00_US_MOUNTAIN",
+"color": "orange",
+"position": 66
+},
+{
+"label": "UTC -05:00 America Atikokan",
+"value": "UTC_05_00_AMERICA_ATIKOKAN",
+"color": "red",
+"position": 67
+},
+{
+"label": "UTC -05:00 America Bahia Banderas",
+"value": "UTC_05_00_AMERICA_BAHIA_BANDERAS",
+"color": "pink",
+"position": 68
+},
+{
+"label": "UTC -05:00 America Bogota",
+"value": "UTC_05_00_AMERICA_BOGOTA",
+"color": "purple",
+"position": 69
+},
+{
+"label": "UTC -05:00 America Cancun",
+"value": "UTC_05_00_AMERICA_CANCUN",
+"color": "gray",
+"position": 70
+},
+{
+"label": "UTC -05:00 America Cayman",
+"value": "UTC_05_00_AMERICA_CAYMAN",
+"color": "sky",
+"position": 71
+},
+{
+"label": "UTC -05:00 America Chicago",
+"value": "UTC_05_00_AMERICA_CHICAGO",
+"color": "blue",
+"position": 72
+},
+{
+"label": "UTC -05:00 America Coral Harbour",
+"value": "UTC_05_00_AMERICA_CORAL_HARBOUR",
+"color": "green",
+"position": 73
+},
+{
+"label": "UTC -05:00 America Eirunepe",
+"value": "UTC_05_00_AMERICA_EIRUNEPE",
+"color": "turquoise",
+"position": 74
+},
+{
+"label": "UTC -05:00 America Guayaquil",
+"value": "UTC_05_00_AMERICA_GUAYAQUIL",
+"color": "yellow",
+"position": 75
+},
+{
+"label": "UTC -05:00 America Indiana (Knox)",
+"value": "UTC_05_00_AMERICA_INDIANA_KNOX",
+"color": "orange",
+"position": 76
+},
+{
+"label": "UTC -05:00 America Indiana (Tell City)",
+"value": "UTC_05_00_AMERICA_INDIANA_TELL_CITY",
+"color": "red",
+"position": 77
+},
+{
+"label": "UTC -05:00 America Jamaica",
+"value": "UTC_05_00_AMERICA_JAMAICA",
+"color": "pink",
+"position": 78
+},
+{
+"label": "UTC -05:00 America Knox IN",
+"value": "UTC_05_00_AMERICA_KNOX_IN",
+"color": "purple",
+"position": 79
+},
+{
+"label": "UTC -05:00 America Lima",
+"value": "UTC_05_00_AMERICA_LIMA",
+"color": "gray",
+"position": 80
+},
+{
+"label": "UTC -05:00 America Matamoros",
+"value": "UTC_05_00_AMERICA_MATAMOROS",
+"color": "sky",
+"position": 81
+},
+{
+"label": "UTC -05:00 America Menominee",
+"value": "UTC_05_00_AMERICA_MENOMINEE",
+"color": "blue",
+"position": 82
+},
+{
+"label": "UTC -05:00 America Merida",
+"value": "UTC_05_00_AMERICA_MERIDA",
+"color": "green",
+"position": 83
+},
+{
+"label": "UTC -05:00 America Mexico City",
+"value": "UTC_05_00_AMERICA_MEXICO_CITY",
+"color": "turquoise",
+"position": 84
+},
+{
+"label": "UTC -05:00 America Monterrey",
+"value": "UTC_05_00_AMERICA_MONTERREY",
+"color": "yellow",
+"position": 85
+},
+{
+"label": "UTC -05:00 America North Dakota (Beulah)",
+"value": "UTC_05_00_AMERICA_NORTH_DAKOTA_BEULAH",
+"color": "orange",
+"position": 86
+},
+{
+"label": "UTC -05:00 America North Dakota (Center)",
+"value": "UTC_05_00_AMERICA_NORTH_DAKOTA_CENTER",
+"color": "red",
+"position": 87
+},
+{
+"label": "UTC -05:00 America North Dakota (New Salem)",
+"value": "UTC_05_00_AMERICA_NORTH_DAKOTA_NEW_SALEM",
+"color": "pink",
+"position": 88
+},
+{
+"label": "UTC -05:00 America Panama",
+"value": "UTC_05_00_AMERICA_PANAMA",
+"color": "purple",
+"position": 89
+},
+{
+"label": "UTC -05:00 America Porto Acre",
+"value": "UTC_05_00_AMERICA_PORTO_ACRE",
+"color": "gray",
+"position": 90
+},
+{
+"label": "UTC -05:00 America Rainy River",
+"value": "UTC_05_00_AMERICA_RAINY_RIVER",
+"color": "sky",
+"position": 91
+},
+{
+"label": "UTC -05:00 America Rankin Inlet",
+"value": "UTC_05_00_AMERICA_RANKIN_INLET",
+"color": "blue",
+"position": 92
+},
+{
+"label": "UTC -05:00 America Resolute",
+"value": "UTC_05_00_AMERICA_RESOLUTE",
+"color": "green",
+"position": 93
+},
+{
+"label": "UTC -05:00 America Rio Branco",
+"value": "UTC_05_00_AMERICA_RIO_BRANCO",
+"color": "turquoise",
+"position": 94
+},
+{
+"label": "UTC -05:00 America Winnipeg",
+"value": "UTC_05_00_AMERICA_WINNIPEG",
+"color": "yellow",
+"position": 95
+},
+{
+"label": "UTC -05:00 Brazil Acre",
+"value": "UTC_05_00_BRAZIL_ACRE",
+"color": "orange",
+"position": 96
+},
+{
+"label": "UTC -05:00 Canada Central",
+"value": "UTC_05_00_CANADA_CENTRAL",
+"color": "red",
+"position": 97
+},
+{
+"label": "UTC -05:00 Mexico General",
+"value": "UTC_05_00_MEXICO_GENERAL",
+"color": "pink",
+"position": 98
+},
+{
+"label": "UTC -05:00 US Central",
+"value": "UTC_05_00_US_CENTRAL",
+"color": "purple",
+"position": 99
+},
+{
+"label": "UTC -05:00 US Indiana-Starke",
+"value": "UTC_05_00_US_INDIANA_STARKE",
+"color": "gray",
+"position": 100
+},
+{
+"label": "UTC -04:00 America Anguilla",
+"value": "UTC_04_00_AMERICA_ANGUILLA",
+"color": "sky",
+"position": 101
+},
+{
+"label": "UTC -04:00 America Antigua",
+"value": "UTC_04_00_AMERICA_ANTIGUA",
+"color": "blue",
+"position": 102
+},
+{
+"label": "UTC -04:00 America Aruba",
+"value": "UTC_04_00_AMERICA_ARUBA",
+"color": "green",
+"position": 103
+},
+{
+"label": "UTC -04:00 America Asuncion",
+"value": "UTC_04_00_AMERICA_ASUNCION",
+"color": "turquoise",
+"position": 104
+},
+{
+"label": "UTC -04:00 America Barbados",
+"value": "UTC_04_00_AMERICA_BARBADOS",
+"color": "yellow",
+"position": 105
+},
+{
+"label": "UTC -04:00 America Blanc-Sablon",
+"value": "UTC_04_00_AMERICA_BLANC_SABLON",
+"color": "orange",
+"position": 106
+},
+{
+"label": "UTC -04:00 America Boa Vista",
+"value": "UTC_04_00_AMERICA_BOA_VISTA",
+"color": "red",
+"position": 107
+},
+{
+"label": "UTC -04:00 America Campo Grande",
+"value": "UTC_04_00_AMERICA_CAMPO_GRANDE",
+"color": "pink",
+"position": 108
+},
+{
+"label": "UTC -04:00 America Caracas",
+"value": "UTC_04_00_AMERICA_CARACAS",
+"color": "purple",
+"position": 109
+},
+{
+"label": "UTC -04:00 America Cuba",
+"value": "UTC_04_00_AMERICA_CUBA",
+"color": "gray",
+"position": 110
+},
+{
+"label": "UTC -04:00 America Cuiaba",
+"value": "UTC_04_00_AMERICA_CUIABA",
+"color": "sky",
+"position": 111
+},
+{
+"label": "UTC -04:00 America Curacao",
+"value": "UTC_04_00_AMERICA_CURACAO",
+"color": "blue",
+"position": 112
+},
+{
+"label": "UTC -04:00 America Detroit",
+"value": "UTC_04_00_AMERICA_DETROIT",
+"color": "green",
+"position": 113
+},
+{
+"label": "UTC -04:00 America Dominica",
+"value": "UTC_04_00_AMERICA_DOMINICA",
+"color": "turquoise",
+"position": 114
+},
+{
+"label": "UTC -04:00 America Fort Wayne",
+"value": "UTC_04_00_AMERICA_FORT_WAYNE",
+"color": "yellow",
+"position": 115
+},
+{
+"label": "UTC -04:00 America Grand Turk",
+"value": "UTC_04_00_AMERICA_GRAND_TURK",
+"color": "orange",
+"position": 116
+},
+{
+"label": "UTC -04:00 America Grenada",
+"value": "UTC_04_00_AMERICA_GRENADA",
+"color": "red",
+"position": 117
+},
+{
+"label": "UTC -04:00 America Guadeloupe",
+"value": "UTC_04_00_AMERICA_GUADELOUPE",
+"color": "pink",
+"position": 118
+},
+{
+"label": "UTC -04:00 America Guyana",
+"value": "UTC_04_00_AMERICA_GUYANA",
+"color": "purple",
+"position": 119
+},
+{
+"label": "UTC -04:00 America Havana",
+"value": "UTC_04_00_AMERICA_HAVANA",
+"color": "gray",
+"position": 120
+},
+{
+"label": "UTC -04:00 America Indiana (Indianapolis)",
+"value": "UTC_04_00_AMERICA_INDIANA_INDIANAPOLIS",
+"color": "sky",
+"position": 121
+},
+{
+"label": "UTC -04:00 America Indiana (Marengo)",
+"value": "UTC_04_00_AMERICA_INDIANA_MARENGO",
+"color": "blue",
+"position": 122
+},
+{
+"label": "UTC -04:00 America Indiana (Petersburg)",
+"value": "UTC_04_00_AMERICA_INDIANA_PETERSBURG",
+"color": "green",
+"position": 123
+},
+{
+"label": "UTC -04:00 America Indiana (Vevay)",
+"value": "UTC_04_00_AMERICA_INDIANA_VEVAY",
+"color": "turquoise",
+"position": 124
+},
+{
+"label": "UTC -04:00 America Indiana (Vincennes)",
+"value": "UTC_04_00_AMERICA_INDIANA_VINCENNES",
+"color": "yellow",
+"position": 125
+},
+{
+"label": "UTC -04:00 America Indiana (Winamac)",
+"value": "UTC_04_00_AMERICA_INDIANA_WINAMAC",
+"color": "orange",
+"position": 126
+},
+{
+"label": "UTC -04:00 America Indianapolis",
+"value": "UTC_04_00_AMERICA_INDIANAPOLIS",
+"color": "red",
+"position": 127
+},
+{
+"label": "UTC -04:00 America Iqaluit",
+"value": "UTC_04_00_AMERICA_IQALUIT",
+"color": "pink",
+"position": 128
+},
+{
+"label": "UTC -04:00 America Kentucky (Louisville)",
+"value": "UTC_04_00_AMERICA_KENTUCKY_LOUISVILLE",
+"color": "purple",
+"position": 129
+},
+{
+"label": "UTC -04:00 America Kentucky (Monticello)",
+"value": "UTC_04_00_AMERICA_KENTUCKY_MONTICELLO",
+"color": "gray",
+"position": 130
+},
+{
+"label": "UTC -04:00 America Kralendijk",
+"value": "UTC_04_00_AMERICA_KRALENDIJK",
+"color": "sky",
+"position": 131
+},
+{
+"label": "UTC -04:00 America La Paz",
+"value": "UTC_04_00_AMERICA_LA_PAZ",
+"color": "blue",
+"position": 132
+},
+{
+"label": "UTC -04:00 America Louisville",
+"value": "UTC_04_00_AMERICA_LOUISVILLE",
+"color": "green",
+"position": 133
+},
+{
+"label": "UTC -04:00 America Lower Princes",
+"value": "UTC_04_00_AMERICA_LOWER_PRINCES",
+"color": "turquoise",
+"position": 134
+},
+{
+"label": "UTC -04:00 America Manaus",
+"value": "UTC_04_00_AMERICA_MANAUS",
+"color": "yellow",
+"position": 135
+},
+{
+"label": "UTC -04:00 America Marigot",
+"value": "UTC_04_00_AMERICA_MARIGOT",
+"color": "orange",
+"position": 136
+},
+{
+"label": "UTC -04:00 America Martinique",
+"value": "UTC_04_00_AMERICA_MARTINIQUE",
+"color": "red",
+"position": 137
+},
+{
+"label": "UTC -04:00 America Montreal",
+"value": "UTC_04_00_AMERICA_MONTREAL",
+"color": "pink",
+"position": 138
+},
+{
+"label": "UTC -04:00 America Montserrat",
+"value": "UTC_04_00_AMERICA_MONTSERRAT",
+"color": "purple",
+"position": 139
+},
+{
+"label": "UTC -04:00 America Nassau",
+"value": "UTC_04_00_AMERICA_NASSAU",
+"color": "gray",
+"position": 140
+},
+{
+"label": "UTC -04:00 America New York",
+"value": "UTC_04_00_AMERICA_NEW_YORK",
+"color": "sky",
+"position": 141
+},
+{
+"label": "UTC -04:00 America Nipigon",
+"value": "UTC_04_00_AMERICA_NIPIGON",
+"color": "blue",
+"position": 142
+},
+{
+"label": "UTC -04:00 America Pangnirtung",
+"value": "UTC_04_00_AMERICA_PANGNIRTUNG",
+"color": "green",
+"position": 143
+},
+{
+"label": "UTC -04:00 America Port of Spain",
+"value": "UTC_04_00_AMERICA_PORT_OF_SPAIN",
+"color": "turquoise",
+"position": 144
+},
+{
+"label": "UTC -04:00 America Port-au-Prince",
+"value": "UTC_04_00_AMERICA_PORT_AU_PRINCE",
+"color": "yellow",
+"position": 145
+},
+{
+"label": "UTC -04:00 America Porto Velho",
+"value": "UTC_04_00_AMERICA_PORTO_VELHO",
+"color": "orange",
+"position": 146
+},
+{
+"label": "UTC -04:00 America Puerto Rico",
+"value": "UTC_04_00_AMERICA_PUERTO_RICO",
+"color": "red",
+"position": 147
+},
+{
+"label": "UTC -04:00 America Santiago",
+"value": "UTC_04_00_AMERICA_SANTIAGO",
+"color": "pink",
+"position": 148
+},
+{
+"label": "UTC -04:00 America Santo Domingo",
+"value": "UTC_04_00_AMERICA_SANTO_DOMINGO",
+"color": "purple",
+"position": 149
+},
+{
+"label": "UTC -04:00 America St Barthelemy",
+"value": "UTC_04_00_AMERICA_ST_BARTHELEMY",
+"color": "gray",
+"position": 150
+},
+{
+"label": "UTC -04:00 America St Kitts",
+"value": "UTC_04_00_AMERICA_ST_KITTS",
+"color": "sky",
+"position": 151
+},
+{
+"label": "UTC -04:00 America St Lucia",
+"value": "UTC_04_00_AMERICA_ST_LUCIA",
+"color": "blue",
+"position": 152
+},
+{
+"label": "UTC -04:00 America St Thomas",
+"value": "UTC_04_00_AMERICA_ST_THOMAS",
+"color": "green",
+"position": 153
+},
+{
+"label": "UTC -04:00 America St Vincent",
+"value": "UTC_04_00_AMERICA_ST_VINCENT",
+"color": "turquoise",
+"position": 154
+},
+{
+"label": "UTC -04:00 America Thunder Bay",
+"value": "UTC_04_00_AMERICA_THUNDER_BAY",
+"color": "yellow",
+"position": 155
+},
+{
+"label": "UTC -04:00 America Toronto",
+"value": "UTC_04_00_AMERICA_TORONTO",
+"color": "orange",
+"position": 156
+},
+{
+"label": "UTC -04:00 America Tortola",
+"value": "UTC_04_00_AMERICA_TORTOLA",
+"color": "red",
+"position": 157
+},
+{
+"label": "UTC -04:00 America Virgin",
+"value": "UTC_04_00_AMERICA_VIRGIN",
+"color": "pink",
+"position": 158
+},
+{
+"label": "UTC -04:00 Brazil West",
+"value": "UTC_04_00_BRAZIL_WEST",
+"color": "purple",
+"position": 159
+},
+{
+"label": "UTC -04:00 Canada Eastern",
+"value": "UTC_04_00_CANADA_EASTERN",
+"color": "gray",
+"position": 160
+},
+{
+"label": "UTC -04:00 Chile Continental",
+"value": "UTC_04_00_CHILE_CONTINENTAL",
+"color": "sky",
+"position": 161
+},
+{
+"label": "UTC -04:00 US East-Indiana",
+"value": "UTC_04_00_US_EAST_INDIANA",
+"color": "blue",
+"position": 162
+},
+{
+"label": "UTC -04:00 US Eastern",
+"value": "UTC_04_00_US_EASTERN",
+"color": "green",
+"position": 163
+},
+{
+"label": "UTC -04:00 US Michigan",
+"value": "UTC_04_00_US_MICHIGAN",
+"color": "turquoise",
+"position": 164
+},
+{
+"label": "UTC -03:00 America Araguaina",
+"value": "UTC_03_00_AMERICA_ARAGUAINA",
+"color": "yellow",
+"position": 165
+},
+{
+"label": "UTC -03:00 America Argentina (Buenos Aires)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_BUENOS_AIRES",
+"color": "orange",
+"position": 166
+},
+{
+"label": "UTC -03:00 America Argentina (Catamarca)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_CATAMARCA",
+"color": "red",
+"position": 167
+},
+{
+"label": "UTC -03:00 America Argentina (ComodRivadavia)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_COMODRIVADAVIA",
+"color": "pink",
+"position": 168
+},
+{
+"label": "UTC -03:00 America Argentina (Cordoba)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_CORDOBA",
+"color": "purple",
+"position": 169
+},
+{
+"label": "UTC -03:00 America Argentina (Jujuy)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_JUJUY",
+"color": "gray",
+"position": 170
+},
+{
+"label": "UTC -03:00 America Argentina (La Rioja)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_LA_RIOJA",
+"color": "sky",
+"position": 171
+},
+{
+"label": "UTC -03:00 America Argentina (Mendoza)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_MENDOZA",
+"color": "blue",
+"position": 172
+},
+{
+"label": "UTC -03:00 America Argentina (Rio Gallegos)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_RIO_GALLEGOS",
+"color": "green",
+"position": 173
+},
+{
+"label": "UTC -03:00 America Argentina (Salta)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_SALTA",
+"color": "turquoise",
+"position": 174
+},
+{
+"label": "UTC -03:00 America Argentina (San Juan)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_SAN_JUAN",
+"color": "yellow",
+"position": 175
+},
+{
+"label": "UTC -03:00 America Argentina (San Luis)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_SAN_LUIS",
+"color": "orange",
+"position": 176
+},
+{
+"label": "UTC -03:00 America Argentina (Tucuman)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_TUCUMAN",
+"color": "red",
+"position": 177
+},
+{
+"label": "UTC -03:00 America Argentina (Ushuaia)",
+"value": "UTC_03_00_AMERICA_ARGENTINA_USHUAIA",
+"color": "pink",
+"position": 178
+},
+{
+"label": "UTC -03:00 America Bahia",
+"value": "UTC_03_00_AMERICA_BAHIA",
+"color": "purple",
+"position": 179
+},
+{
+"label": "UTC -03:00 America Belem",
+"value": "UTC_03_00_AMERICA_BELEM",
+"color": "gray",
+"position": 180
+},
+{
+"label": "UTC -03:00 America Buenos Aires",
+"value": "UTC_03_00_AMERICA_BUENOS_AIRES",
+"color": "sky",
+"position": 181
+},
+{
+"label": "UTC -03:00 America Catamarca",
+"value": "UTC_03_00_AMERICA_CATAMARCA",
+"color": "blue",
+"position": 182
+},
+{
+"label": "UTC -03:00 America Cayenne",
+"value": "UTC_03_00_AMERICA_CAYENNE",
+"color": "green",
+"position": 183
+},
+{
+"label": "UTC -03:00 America Cordoba",
+"value": "UTC_03_00_AMERICA_CORDOBA",
+"color": "turquoise",
+"position": 184
+},
+{
+"label": "UTC -03:00 America Fortaleza",
+"value": "UTC_03_00_AMERICA_FORTALEZA",
+"color": "yellow",
+"position": 185
+},
+{
+"label": "UTC -03:00 America Glace Bay",
+"value": "UTC_03_00_AMERICA_GLACE_BAY",
+"color": "orange",
+"position": 186
+},
+{
+"label": "UTC -03:00 America Goose Bay",
+"value": "UTC_03_00_AMERICA_GOOSE_BAY",
+"color": "red",
+"position": 187
+},
+{
+"label": "UTC -03:00 America Halifax",
+"value": "UTC_03_00_AMERICA_HALIFAX",
+"color": "pink",
+"position": 188
+},
+{
+"label": "UTC -03:00 America Jujuy",
+"value": "UTC_03_00_AMERICA_JUJUY",
+"color": "purple",
+"position": 189
+},
+{
+"label": "UTC -03:00 America Maceio",
+"value": "UTC_03_00_AMERICA_MACEIO",
+"color": "gray",
+"position": 190
+},
+{
+"label": "UTC -03:00 America Mendoza",
+"value": "UTC_03_00_AMERICA_MENDOZA",
+"color": "sky",
+"position": 191
+},
+{
+"label": "UTC -03:00 America Moncton",
+"value": "UTC_03_00_AMERICA_MONCTON",
+"color": "blue",
+"position": 192
+},
+{
+"label": "UTC -03:00 America Montevideo",
+"value": "UTC_03_00_AMERICA_MONTEVIDEO",
+"color": "green",
+"position": 193
+},
+{
+"label": "UTC -03:00 America Paramaribo",
+"value": "UTC_03_00_AMERICA_PARAMARIBO",
+"color": "turquoise",
+"position": 194
+},
+{
+"label": "UTC -03:00 America Punta Arenas",
+"value": "UTC_03_00_AMERICA_PUNTA_ARENAS",
+"color": "yellow",
+"position": 195
+},
+{
+"label": "UTC -03:00 America Recife",
+"value": "UTC_03_00_AMERICA_RECIFE",
+"color": "orange",
+"position": 196
+},
+{
+"label": "UTC -03:00 America Rosario",
+"value": "UTC_03_00_AMERICA_ROSARIO",
+"color": "red",
+"position": 197
+},
+{
+"label": "UTC -03:00 America Santarem",
+"value": "UTC_03_00_AMERICA_SANTAREM",
+"color": "pink",
+"position": 198
+},
+{
+"label": "UTC -03:00 America Sao Paulo",
+"value": "UTC_03_00_AMERICA_SAO_PAULO",
+"color": "purple",
+"position": 199
+},
+{
+"label": "UTC -03:00 America Thule",
+"value": "UTC_03_00_AMERICA_THULE",
+"color": "gray",
+"position": 200
+},
+{
+"label": "UTC -03:00 Antarctica Palmer",
+"value": "UTC_03_00_ANTARCTICA_PALMER",
+"color": "sky",
+"position": 201
+},
+{
+"label": "UTC -03:00 Antarctica Rothera",
+"value": "UTC_03_00_ANTARCTICA_ROTHERA",
+"color": "blue",
+"position": 202
+},
+{
+"label": "UTC -03:00 Atlantic Bermuda",
+"value": "UTC_03_00_ATLANTIC_BERMUDA",
+"color": "green",
+"position": 203
+},
+{
+"label": "UTC -03:00 Atlantic Stanley",
+"value": "UTC_03_00_ATLANTIC_STANLEY",
+"color": "turquoise",
+"position": 204
+},
+{
+"label": "UTC -03:00 Brazil East",
+"value": "UTC_03_00_BRAZIL_EAST",
+"color": "yellow",
+"position": 205
+},
+{
+"label": "UTC -03:00 Canada Atlantic",
+"value": "UTC_03_00_CANADA_ATLANTIC",
+"color": "orange",
+"position": 206
+},
+{
+"label": "UTC -02:30 America St Johns",
+"value": "UTC_02_30_AMERICA_ST_JOHNS",
+"color": "red",
+"position": 207
+},
+{
+"label": "UTC -02:30 Canada Newfoundland",
+"value": "UTC_02_30_CANADA_NEWFOUNDLAND",
+"color": "pink",
+"position": 208
+},
+{
+"label": "UTC -02:00 America Godthab",
+"value": "UTC_02_00_AMERICA_GODTHAB",
+"color": "purple",
+"position": 209
+},
+{
+"label": "UTC -02:00 America Miquelon",
+"value": "UTC_02_00_AMERICA_MIQUELON",
+"color": "gray",
+"position": 210
+},
+{
+"label": "UTC -02:00 America Noronha",
+"value": "UTC_02_00_AMERICA_NORONHA",
+"color": "sky",
+"position": 211
+},
+{
+"label": "UTC -02:00 Atlantic South Georgia",
+"value": "UTC_02_00_ATLANTIC_SOUTH_GEORGIA",
+"color": "blue",
+"position": 212
+},
+{
+"label": "UTC -02:00 Brazil DeNoronha",
+"value": "UTC_02_00_BRAZIL_DENORONHA",
+"color": "green",
+"position": 213
+},
+{
+"label": "UTC -01:00 Atlantic Cape Verde",
+"value": "UTC_01_00_ATLANTIC_CAPE_VERDE",
+"color": "turquoise",
+"position": 214
+},
+{
+"label": "UTC +00:00 Africa Abidjan",
+"value": "UTC_00_00_AFRICA_ABIDJAN",
+"color": "yellow",
+"position": 215
+},
+{
+"label": "UTC +00:00 Africa Accra",
+"value": "UTC_00_00_AFRICA_ACCRA",
+"color": "orange",
+"position": 216
+},
+{
+"label": "UTC +00:00 Africa Bamako",
+"value": "UTC_00_00_AFRICA_BAMAKO",
+"color": "red",
+"position": 217
+},
+{
+"label": "UTC +00:00 Africa Banjul",
+"value": "UTC_00_00_AFRICA_BANJUL",
+"color": "pink",
+"position": 218
+},
+{
+"label": "UTC +00:00 Africa Bissau",
+"value": "UTC_00_00_AFRICA_BISSAU",
+"color": "purple",
+"position": 219
+},
+{
+"label": "UTC +00:00 Africa Conakry",
+"value": "UTC_00_00_AFRICA_CONAKRY",
+"color": "gray",
+"position": 220
+},
+{
+"label": "UTC +00:00 Africa Dakar",
+"value": "UTC_00_00_AFRICA_DAKAR",
+"color": "sky",
+"position": 221
+},
+{
+"label": "UTC +00:00 Africa Freetown",
+"value": "UTC_00_00_AFRICA_FREETOWN",
+"color": "blue",
+"position": 222
+},
+{
+"label": "UTC +00:00 Africa Lome",
+"value": "UTC_00_00_AFRICA_LOME",
+"color": "green",
+"position": 223
+},
+{
+"label": "UTC +00:00 Africa Monrovia",
+"value": "UTC_00_00_AFRICA_MONROVIA",
+"color": "turquoise",
+"position": 224
+},
+{
+"label": "UTC +00:00 Africa Nouakchott",
+"value": "UTC_00_00_AFRICA_NOUAKCHOTT",
+"color": "yellow",
+"position": 225
+},
+{
+"label": "UTC +00:00 Africa Ouagadougou",
+"value": "UTC_00_00_AFRICA_OUAGADOUGOU",
+"color": "orange",
+"position": 226
+},
+{
+"label": "UTC +00:00 Africa Timbuktu",
+"value": "UTC_00_00_AFRICA_TIMBUKTU",
+"color": "red",
+"position": 227
+},
+{
+"label": "UTC +00:00 America Danmarkshavn",
+"value": "UTC_00_00_AMERICA_DANMARKSHAVN",
+"color": "pink",
+"position": 228
+},
+{
+"label": "UTC +00:00 America Scoresbysund",
+"value": "UTC_00_00_AMERICA_SCORESBYSUND",
+"color": "purple",
+"position": 229
+},
+{
+"label": "UTC +00:00 Atlantic Azores",
+"value": "UTC_00_00_ATLANTIC_AZORES",
+"color": "gray",
+"position": 230
+},
+{
+"label": "UTC +00:00 Atlantic Reykjavik",
+"value": "UTC_00_00_ATLANTIC_REYKJAVIK",
+"color": "sky",
+"position": 231
+},
+{
+"label": "UTC +00:00 Atlantic St Helena",
+"value": "UTC_00_00_ATLANTIC_ST_HELENA",
+"color": "blue",
+"position": 232
+},
+{
+"label": "UTC +00:00 Europe Iceland",
+"value": "UTC_00_00_EUROPE_ICELAND",
+"color": "green",
+"position": 233
+},
+{
+"label": "UTC +01:00 Africa Algiers",
+"value": "UTC_01_00_AFRICA_ALGIERS",
+"color": "turquoise",
+"position": 234
+},
+{
+"label": "UTC +01:00 Africa Bangui",
+"value": "UTC_01_00_AFRICA_BANGUI",
+"color": "yellow",
+"position": 235
+},
+{
+"label": "UTC +01:00 Africa Brazzaville",
+"value": "UTC_01_00_AFRICA_BRAZZAVILLE",
+"color": "orange",
+"position": 236
+},
+{
+"label": "UTC +01:00 Africa Casablanca",
+"value": "UTC_01_00_AFRICA_CASABLANCA",
+"color": "red",
+"position": 237
+},
+{
+"label": "UTC +01:00 Africa Douala",
+"value": "UTC_01_00_AFRICA_DOUALA",
+"color": "pink",
+"position": 238
+},
+{
+"label": "UTC +01:00 Africa El Aaiun",
+"value": "UTC_01_00_AFRICA_EL_AAIUN",
+"color": "purple",
+"position": 239
+},
+{
+"label": "UTC +01:00 Africa Kinshasa",
+"value": "UTC_01_00_AFRICA_KINSHASA",
+"color": "gray",
+"position": 240
+},
+{
+"label": "UTC +01:00 Africa Lagos",
+"value": "UTC_01_00_AFRICA_LAGOS",
+"color": "sky",
+"position": 241
+},
+{
+"label": "UTC +01:00 Africa Libreville",
+"value": "UTC_01_00_AFRICA_LIBREVILLE",
+"color": "blue",
+"position": 242
+},
+{
+"label": "UTC +01:00 Africa Luanda",
+"value": "UTC_01_00_AFRICA_LUANDA",
+"color": "green",
+"position": 243
+},
+{
+"label": "UTC +01:00 Africa Malabo",
+"value": "UTC_01_00_AFRICA_MALABO",
+"color": "turquoise",
+"position": 244
+},
+{
+"label": "UTC +01:00 Africa Ndjamena",
+"value": "UTC_01_00_AFRICA_NDJAMENA",
+"color": "yellow",
+"position": 245
+},
+{
+"label": "UTC +01:00 Africa Niamey",
+"value": "UTC_01_00_AFRICA_NIAMEY",
+"color": "orange",
+"position": 246
+},
+{
+"label": "UTC +01:00 Africa Porto-Novo",
+"value": "UTC_01_00_AFRICA_PORTO_NOVO",
+"color": "red",
+"position": 247
+},
+{
+"label": "UTC +01:00 Africa Sao Tome",
+"value": "UTC_01_00_AFRICA_SAO_TOME",
+"color": "pink",
+"position": 248
+},
+{
+"label": "UTC +01:00 Africa Tunis",
+"value": "UTC_01_00_AFRICA_TUNIS",
+"color": "purple",
+"position": 249
+},
+{
+"label": "UTC +01:00 Atlantic Canary",
+"value": "UTC_01_00_ATLANTIC_CANARY",
+"color": "gray",
+"position": 250
+},
+{
+"label": "UTC +01:00 Atlantic Faeroe",
+"value": "UTC_01_00_ATLANTIC_FAEROE",
+"color": "sky",
+"position": 251
+},
+{
+"label": "UTC +01:00 Atlantic Faroe",
+"value": "UTC_01_00_ATLANTIC_FAROE",
+"color": "blue",
+"position": 252
+},
+{
+"label": "UTC +01:00 Atlantic Madeira",
+"value": "UTC_01_00_ATLANTIC_MADEIRA",
+"color": "green",
+"position": 253
+},
+{
+"label": "UTC +01:00 Europe Belfast",
+"value": "UTC_01_00_EUROPE_BELFAST",
+"color": "turquoise",
+"position": 254
+},
+{
+"label": "UTC +01:00 Europe Dublin",
+"value": "UTC_01_00_EUROPE_DUBLIN",
+"color": "yellow",
+"position": 255
+},
+{
+"label": "UTC +01:00 Europe Eire",
+"value": "UTC_01_00_EUROPE_EIRE",
+"color": "orange",
+"position": 256
+},
+{
+"label": "UTC +01:00 Europe Guernsey",
+"value": "UTC_01_00_EUROPE_GUERNSEY",
+"color": "red",
+"position": 257
+},
+{
+"label": "UTC +01:00 Europe Isle of Man",
+"value": "UTC_01_00_EUROPE_ISLE_OF_MAN",
+"color": "pink",
+"position": 258
+},
+{
+"label": "UTC +01:00 Europe Jersey",
+"value": "UTC_01_00_EUROPE_JERSEY",
+"color": "purple",
+"position": 259
+},
+{
+"label": "UTC +01:00 Europe Lisbon",
+"value": "UTC_01_00_EUROPE_LISBON",
+"color": "gray",
+"position": 260
+},
+{
+"label": "UTC +01:00 Europe London",
+"value": "UTC_01_00_EUROPE_LONDON",
+"color": "sky",
+"position": 261
+},
+{
+"label": "UTC +01:00 Europe Portugal",
+"value": "UTC_01_00_EUROPE_PORTUGAL",
+"color": "blue",
+"position": 262
+},
+{
+"label": "UTC +02:00 Africa Blantyre",
+"value": "UTC_02_00_AFRICA_BLANTYRE",
+"color": "green",
+"position": 263
+},
+{
+"label": "UTC +02:00 Africa Bujumbura",
+"value": "UTC_02_00_AFRICA_BUJUMBURA",
+"color": "turquoise",
+"position": 264
+},
+{
+"label": "UTC +02:00 Africa Cairo",
+"value": "UTC_02_00_AFRICA_CAIRO",
+"color": "yellow",
+"position": 265
+},
+{
+"label": "UTC +02:00 Africa Ceuta",
+"value": "UTC_02_00_AFRICA_CEUTA",
+"color": "orange",
+"position": 266
+},
+{
+"label": "UTC +02:00 Africa Egypt",
+"value": "UTC_02_00_AFRICA_EGYPT",
+"color": "red",
+"position": 267
+},
+{
+"label": "UTC +02:00 Africa Gaborone",
+"value": "UTC_02_00_AFRICA_GABORONE",
+"color": "pink",
+"position": 268
+},
+{
+"label": "UTC +02:00 Africa Harare",
+"value": "UTC_02_00_AFRICA_HARARE",
+"color": "purple",
+"position": 269
+},
+{
+"label": "UTC +02:00 Africa Johannesburg",
+"value": "UTC_02_00_AFRICA_JOHANNESBURG",
+"color": "gray",
+"position": 270
+},
+{
+"label": "UTC +02:00 Africa Khartoum",
+"value": "UTC_02_00_AFRICA_KHARTOUM",
+"color": "sky",
+"position": 271
+},
+{
+"label": "UTC +02:00 Africa Kigali",
+"value": "UTC_02_00_AFRICA_KIGALI",
+"color": "blue",
+"position": 272
+},
+{
+"label": "UTC +02:00 Africa Libya",
+"value": "UTC_02_00_AFRICA_LIBYA",
+"color": "green",
+"position": 273
+},
+{
+"label": "UTC +02:00 Africa Lubumbashi",
+"value": "UTC_02_00_AFRICA_LUBUMBASHI",
+"color": "turquoise",
+"position": 274
+},
+{
+"label": "UTC +02:00 Africa Lusaka",
+"value": "UTC_02_00_AFRICA_LUSAKA",
+"color": "yellow",
+"position": 275
+},
+{
+"label": "UTC +02:00 Africa Maputo",
+"value": "UTC_02_00_AFRICA_MAPUTO",
+"color": "orange",
+"position": 276
+},
+{
+"label": "UTC +02:00 Africa Maseru",
+"value": "UTC_02_00_AFRICA_MASERU",
+"color": "red",
+"position": 277
+},
+{
+"label": "UTC +02:00 Africa Mbabane",
+"value": "UTC_02_00_AFRICA_MBABANE",
+"color": "pink",
+"position": 278
+},
+{
+"label": "UTC +02:00 Africa Tripoli",
+"value": "UTC_02_00_AFRICA_TRIPOLI",
+"color": "purple",
+"position": 279
+},
+{
+"label": "UTC +02:00 Africa Windhoek",
+"value": "UTC_02_00_AFRICA_WINDHOEK",
+"color": "gray",
+"position": 280
+},
+{
+"label": "UTC +02:00 Antarctica Troll",
+"value": "UTC_02_00_ANTARCTICA_TROLL",
+"color": "sky",
+"position": 281
+},
+{
+"label": "UTC +02:00 Arctic Longyearbyen",
+"value": "UTC_02_00_ARCTIC_LONGYEARBYEN",
+"color": "blue",
+"position": 282
+},
+{
+"label": "UTC +02:00 Atlantic Jan Mayen",
+"value": "UTC_02_00_ATLANTIC_JAN_MAYEN",
+"color": "green",
+"position": 283
+},
+{
+"label": "UTC +02:00 Europe Amsterdam",
+"value": "UTC_02_00_EUROPE_AMSTERDAM",
+"color": "turquoise",
+"position": 284
+},
+{
+"label": "UTC +02:00 Europe Andorra",
+"value": "UTC_02_00_EUROPE_ANDORRA",
+"color": "yellow",
+"position": 285
+},
+{
+"label": "UTC +02:00 Europe Belgrade",
+"value": "UTC_02_00_EUROPE_BELGRADE",
+"color": "orange",
+"position": 286
+},
+{
+"label": "UTC +02:00 Europe Berlin",
+"value": "UTC_02_00_EUROPE_BERLIN",
+"color": "red",
+"position": 287
+},
+{
+"label": "UTC +02:00 Europe Bratislava",
+"value": "UTC_02_00_EUROPE_BRATISLAVA",
+"color": "pink",
+"position": 288
+},
+{
+"label": "UTC +02:00 Europe Brussels",
+"value": "UTC_02_00_EUROPE_BRUSSELS",
+"color": "purple",
+"position": 289
+},
+{
+"label": "UTC +02:00 Europe Budapest",
+"value": "UTC_02_00_EUROPE_BUDAPEST",
+"color": "gray",
+"position": 290
+},
+{
+"label": "UTC +02:00 Europe Busingen",
+"value": "UTC_02_00_EUROPE_BUSINGEN",
+"color": "sky",
+"position": 291
+},
+{
+"label": "UTC +02:00 Europe Copenhagen",
+"value": "UTC_02_00_EUROPE_COPENHAGEN",
+"color": "blue",
+"position": 292
+},
+{
+"label": "UTC +02:00 Europe Gibraltar",
+"value": "UTC_02_00_EUROPE_GIBRALTAR",
+"color": "green",
+"position": 293
+},
+{
+"label": "UTC +02:00 Europe Kaliningrad",
+"value": "UTC_02_00_EUROPE_KALININGRAD",
+"color": "turquoise",
+"position": 294
+},
+{
+"label": "UTC +02:00 Europe Ljubljana",
+"value": "UTC_02_00_EUROPE_LJUBLJANA",
+"color": "yellow",
+"position": 295
+},
+{
+"label": "UTC +02:00 Europe Luxembourg",
+"value": "UTC_02_00_EUROPE_LUXEMBOURG",
+"color": "orange",
+"position": 296
+},
+{
+"label": "UTC +02:00 Europe Madrid",
+"value": "UTC_02_00_EUROPE_MADRID",
+"color": "red",
+"position": 297
+},
+{
+"label": "UTC +02:00 Europe Malta",
+"value": "UTC_02_00_EUROPE_MALTA",
+"color": "pink",
+"position": 298
+},
+{
+"label": "UTC +02:00 Europe Monaco",
+"value": "UTC_02_00_EUROPE_MONACO",
+"color": "purple",
+"position": 299
+},
+{
+"label": "UTC +02:00 Europe Oslo",
+"value": "UTC_02_00_EUROPE_OSLO",
+"color": "gray",
+"position": 300
+},
+{
+"label": "UTC +02:00 Europe Paris",
+"value": "UTC_02_00_EUROPE_PARIS",
+"color": "sky",
+"position": 301
+},
+{
+"label": "UTC +02:00 Europe Podgorica",
+"value": "UTC_02_00_EUROPE_PODGORICA",
+"color": "blue",
+"position": 302
+},
+{
+"label": "UTC +02:00 Europe Poland",
+"value": "UTC_02_00_EUROPE_POLAND",
+"color": "green",
+"position": 303
+},
+{
+"label": "UTC +02:00 Europe Prague",
+"value": "UTC_02_00_EUROPE_PRAGUE",
+"color": "turquoise",
+"position": 304
+},
+{
+"label": "UTC +02:00 Europe Rome",
+"value": "UTC_02_00_EUROPE_ROME",
+"color": "yellow",
+"position": 305
+},
+{
+"label": "UTC +02:00 Europe San Marino",
+"value": "UTC_02_00_EUROPE_SAN_MARINO",
+"color": "orange",
+"position": 306
+},
+{
+"label": "UTC +02:00 Europe Sarajevo",
+"value": "UTC_02_00_EUROPE_SARAJEVO",
+"color": "red",
+"position": 307
+},
+{
+"label": "UTC +02:00 Europe Skopje",
+"value": "UTC_02_00_EUROPE_SKOPJE",
+"color": "pink",
+"position": 308
+},
+{
+"label": "UTC +02:00 Europe Stockholm",
+"value": "UTC_02_00_EUROPE_STOCKHOLM",
+"color": "purple",
+"position": 309
+},
+{
+"label": "UTC +02:00 Europe Tirane",
+"value": "UTC_02_00_EUROPE_TIRANE",
+"color": "gray",
+"position": 310
+},
+{
+"label": "UTC +02:00 Europe Vaduz",
+"value": "UTC_02_00_EUROPE_VADUZ",
+"color": "sky",
+"position": 311
+},
+{
+"label": "UTC +02:00 Europe Vatican",
+"value": "UTC_02_00_EUROPE_VATICAN",
+"color": "blue",
+"position": 312
+},
+{
+"label": "UTC +02:00 Europe Vienna",
+"value": "UTC_02_00_EUROPE_VIENNA",
+"color": "green",
+"position": 313
+},
+{
+"label": "UTC +02:00 Europe Warsaw",
+"value": "UTC_02_00_EUROPE_WARSAW",
+"color": "turquoise",
+"position": 314
+},
+{
+"label": "UTC +02:00 Europe Zagreb",
+"value": "UTC_02_00_EUROPE_ZAGREB",
+"color": "yellow",
+"position": 315
+},
+{
+"label": "UTC +02:00 Europe Zurich",
+"value": "UTC_02_00_EUROPE_ZURICH",
+"color": "orange",
+"position": 316
+},
+{
+"label": "UTC +03:00 Africa Addis Ababa",
+"value": "UTC_03_00_AFRICA_ADDIS_ABABA",
+"color": "red",
+"position": 317
+},
+{
+"label": "UTC +03:00 Africa Asmara",
+"value": "UTC_03_00_AFRICA_ASMARA",
+"color": "pink",
+"position": 318
+},
+{
+"label": "UTC +03:00 Africa Asmera",
+"value": "UTC_03_00_AFRICA_ASMERA",
+"color": "purple",
+"position": 319
+},
+{
+"label": "UTC +03:00 Africa Dar es Salaam",
+"value": "UTC_03_00_AFRICA_DAR_ES_SALAAM",
+"color": "gray",
+"position": 320
+},
+{
+"label": "UTC +03:00 Africa Djibouti",
+"value": "UTC_03_00_AFRICA_DJIBOUTI",
+"color": "sky",
+"position": 321
+},
+{
+"label": "UTC +03:00 Africa Juba",
+"value": "UTC_03_00_AFRICA_JUBA",
+"color": "blue",
+"position": 322
+},
+{
+"label": "UTC +03:00 Africa Kampala",
+"value": "UTC_03_00_AFRICA_KAMPALA",
+"color": "green",
+"position": 323
+},
+{
+"label": "UTC +03:00 Africa Mogadishu",
+"value": "UTC_03_00_AFRICA_MOGADISHU",
+"color": "turquoise",
+"position": 324
+},
+{
+"label": "UTC +03:00 Africa Nairobi",
+"value": "UTC_03_00_AFRICA_NAIROBI",
+"color": "yellow",
+"position": 325
+},
+{
+"label": "UTC +03:00 Antarctica Syowa",
+"value": "UTC_03_00_ANTARCTICA_SYOWA",
+"color": "orange",
+"position": 326
+},
+{
+"label": "UTC +03:00 Asia Aden",
+"value": "UTC_03_00_ASIA_ADEN",
+"color": "red",
+"position": 327
+},
+{
+"label": "UTC +03:00 Asia Amman",
+"value": "UTC_03_00_ASIA_AMMAN",
+"color": "pink",
+"position": 328
+},
+{
+"label": "UTC +03:00 Asia Baghdad",
+"value": "UTC_03_00_ASIA_BAGHDAD",
+"color": "purple",
+"position": 329
+},
+{
+"label": "UTC +03:00 Asia Bahrain",
+"value": "UTC_03_00_ASIA_BAHRAIN",
+"color": "gray",
+"position": 330
+},
+{
+"label": "UTC +03:00 Asia Beirut",
+"value": "UTC_03_00_ASIA_BEIRUT",
+"color": "sky",
+"position": 331
+},
+{
+"label": "UTC +03:00 Asia Damascus",
+"value": "UTC_03_00_ASIA_DAMASCUS",
+"color": "blue",
+"position": 332
+},
+{
+"label": "UTC +03:00 Asia Famagusta",
+"value": "UTC_03_00_ASIA_FAMAGUSTA",
+"color": "green",
+"position": 333
+},
+{
+"label": "UTC +03:00 Asia Gaza",
+"value": "UTC_03_00_ASIA_GAZA",
+"color": "turquoise",
+"position": 334
+},
+{
+"label": "UTC +03:00 Asia Hebron",
+"value": "UTC_03_00_ASIA_HEBRON",
+"color": "yellow",
+"position": 335
+},
+{
+"label": "UTC +03:00 Asia Israel",
+"value": "UTC_03_00_ASIA_ISRAEL",
+"color": "orange",
+"position": 336
+},
+{
+"label": "UTC +03:00 Asia Istanbul",
+"value": "UTC_03_00_ASIA_ISTANBUL",
+"color": "red",
+"position": 337
+},
+{
+"label": "UTC +03:00 Asia Jerusalem",
+"value": "UTC_03_00_ASIA_JERUSALEM",
+"color": "pink",
+"position": 338
+},
+{
+"label": "UTC +03:00 Asia Kuwait",
+"value": "UTC_03_00_ASIA_KUWAIT",
+"color": "purple",
+"position": 339
+},
+{
+"label": "UTC +03:00 Asia Nicosia",
+"value": "UTC_03_00_ASIA_NICOSIA",
+"color": "gray",
+"position": 340
+},
+{
+"label": "UTC +03:00 Asia Qatar",
+"value": "UTC_03_00_ASIA_QATAR",
+"color": "sky",
+"position": 341
+},
+{
+"label": "UTC +03:00 Asia Riyadh",
+"value": "UTC_03_00_ASIA_RIYADH",
+"color": "blue",
+"position": 342
+},
+{
+"label": "UTC +03:00 Asia Tel Aviv",
+"value": "UTC_03_00_ASIA_TEL_AVIV",
+"color": "green",
+"position": 343
+},
+{
+"label": "UTC +03:00 Asia Türkiye",
+"value": "UTC_03_00_ASIA_TURKIYE",
+"color": "turquoise",
+"position": 344
+},
+{
+"label": "UTC +03:00 Europe Athens",
+"value": "UTC_03_00_EUROPE_ATHENS",
+"color": "yellow",
+"position": 345
+},
+{
+"label": "UTC +03:00 Europe Bucharest",
+"value": "UTC_03_00_EUROPE_BUCHAREST",
+"color": "orange",
+"position": 346
+},
+{
+"label": "UTC +03:00 Europe Chisinau",
+"value": "UTC_03_00_EUROPE_CHISINAU",
+"color": "red",
+"position": 347
+},
+{
+"label": "UTC +03:00 Europe Helsinki",
+"value": "UTC_03_00_EUROPE_HELSINKI",
+"color": "pink",
+"position": 348
+},
+{
+"label": "UTC +03:00 Europe Istanbul",
+"value": "UTC_03_00_EUROPE_ISTANBUL",
+"color": "purple",
+"position": 349
+},
+{
+"label": "UTC +03:00 Europe Kyiv",
+"value": "UTC_03_00_EUROPE_KYIV",
+"color": "gray",
+"position": 350
+},
+{
+"label": "UTC +03:00 Europe Kirov",
+"value": "UTC_03_00_EUROPE_KIROV",
+"color": "sky",
+"position": 351
+},
+{
+"label": "UTC +03:00 Europe Mariehamn",
+"value": "UTC_03_00_EUROPE_MARIEHAMN",
+"color": "blue",
+"position": 352
+},
+{
+"label": "UTC +03:00 Europe Minsk",
+"value": "UTC_03_00_EUROPE_MINSK",
+"color": "green",
+"position": 353
+},
+{
+"label": "UTC +03:00 Europe Moscow",
+"value": "UTC_03_00_EUROPE_MOSCOW",
+"color": "turquoise",
+"position": 354
+},
+{
+"label": "UTC +03:00 Europe Nicosia",
+"value": "UTC_03_00_EUROPE_NICOSIA",
+"color": "yellow",
+"position": 355
+},
+{
+"label": "UTC +03:00 Europe Riga",
+"value": "UTC_03_00_EUROPE_RIGA",
+"color": "orange",
+"position": 356
+},
+{
+"label": "UTC +03:00 Europe Simferopol",
+"value": "UTC_03_00_EUROPE_SIMFEROPOL",
+"color": "red",
+"position": 357
+},
+{
+"label": "UTC +03:00 Europe Sofia",
+"value": "UTC_03_00_EUROPE_SOFIA",
+"color": "pink",
+"position": 358
+},
+{
+"label": "UTC +03:00 Europe Tallinn",
+"value": "UTC_03_00_EUROPE_TALLINN",
+"color": "purple",
+"position": 359
+},
+{
+"label": "UTC +03:00 Europe Tiraspol",
+"value": "UTC_03_00_EUROPE_TIRASPOL",
+"color": "gray",
+"position": 360
+},
+{
+"label": "UTC +03:00 Europe Uzhgorod",
+"value": "UTC_03_00_EUROPE_UZHGOROD",
+"color": "sky",
+"position": 361
+},
+{
+"label": "UTC +03:00 Europe Vilnius",
+"value": "UTC_03_00_EUROPE_VILNIUS",
+"color": "blue",
+"position": 362
+},
+{
+"label": "UTC +03:00 Europe Zaporizhzhia",
+"value": "UTC_03_00_EUROPE_ZAPORIZHZHIA",
+"color": "green",
+"position": 363
+},
+{
+"label": "UTC +03:00 Indian Antananarivo",
+"value": "UTC_03_00_INDIAN_ANTANANARIVO",
+"color": "turquoise",
+"position": 364
+},
+{
+"label": "UTC +03:00 Indian Comoro",
+"value": "UTC_03_00_INDIAN_COMORO",
+"color": "yellow",
+"position": 365
+},
+{
+"label": "UTC +03:00 Indian Mayotte",
+"value": "UTC_03_00_INDIAN_MAYOTTE",
+"color": "orange",
+"position": 366
+},
+{
+"label": "UTC +04:00 Asia Baku",
+"value": "UTC_04_00_ASIA_BAKU",
+"color": "red",
+"position": 367
+},
+{
+"label": "UTC +04:00 Asia Dubai",
+"value": "UTC_04_00_ASIA_DUBAI",
+"color": "pink",
+"position": 368
+},
+{
+"label": "UTC +04:00 Asia Muscat",
+"value": "UTC_04_00_ASIA_MUSCAT",
+"color": "purple",
+"position": 369
+},
+{
+"label": "UTC +04:00 Asia Tbilisi",
+"value": "UTC_04_00_ASIA_TBILISI",
+"color": "gray",
+"position": 370
+},
+{
+"label": "UTC +04:00 Asia Yerevan",
+"value": "UTC_04_00_ASIA_YEREVAN",
+"color": "sky",
+"position": 371
+},
+{
+"label": "UTC +04:00 Europe Astrakhan",
+"value": "UTC_04_00_EUROPE_ASTRAKHAN",
+"color": "blue",
+"position": 372
+},
+{
+"label": "UTC +04:00 Europe Samara",
+"value": "UTC_04_00_EUROPE_SAMARA",
+"color": "green",
+"position": 373
+},
+{
+"label": "UTC +04:00 Europe Saratov",
+"value": "UTC_04_00_EUROPE_SARATOV",
+"color": "turquoise",
+"position": 374
+},
+{
+"label": "UTC +04:00 Europe Ulyanovsk",
+"value": "UTC_04_00_EUROPE_ULYANOVSK",
+"color": "yellow",
+"position": 375
+},
+{
+"label": "UTC +04:00 Europe Volgograd",
+"value": "UTC_04_00_EUROPE_VOLGOGRAD",
+"color": "orange",
+"position": 376
+},
+{
+"label": "UTC +04:00 Indian Mahe",
+"value": "UTC_04_00_INDIAN_MAHE",
+"color": "red",
+"position": 377
+},
+{
+"label": "UTC +04:00 Indian Mauritius",
+"value": "UTC_04_00_INDIAN_MAURITIUS",
+"color": "pink",
+"position": 378
+},
+{
+"label": "UTC +04:00 Indian Reunion",
+"value": "UTC_04_00_INDIAN_REUNION",
+"color": "purple",
+"position": 379
+},
+{
+"label": "UTC +04:30 Asia Iran",
+"value": "UTC_04_30_ASIA_IRAN",
+"color": "gray",
+"position": 380
+},
+{
+"label": "UTC +04:30 Asia Kabul",
+"value": "UTC_04_30_ASIA_KABUL",
+"color": "sky",
+"position": 381
+},
+{
+"label": "UTC +04:30 Asia Tehran",
+"value": "UTC_04_30_ASIA_TEHRAN",
+"color": "blue",
+"position": 382
+},
+{
+"label": "UTC +05:00 Antarctica Mawson",
+"value": "UTC_05_00_ANTARCTICA_MAWSON",
+"color": "green",
+"position": 383
+},
+{
+"label": "UTC +05:00 Asia Aqtau",
+"value": "UTC_05_00_ASIA_AQTAU",
+"color": "turquoise",
+"position": 384
+},
+{
+"label": "UTC +05:00 Asia Aqtobe",
+"value": "UTC_05_00_ASIA_AQTOBE",
+"color": "yellow",
+"position": 385
+},
+{
+"label": "UTC +05:00 Asia Ashgabat",
+"value": "UTC_05_00_ASIA_ASHGABAT",
+"color": "orange",
+"position": 386
+},
+{
+"label": "UTC +05:00 Asia Ashkhabad",
+"value": "UTC_05_00_ASIA_ASHKHABAD",
+"color": "red",
+"position": 387
+},
+{
+"label": "UTC +05:00 Asia Atyrau",
+"value": "UTC_05_00_ASIA_ATYRAU",
+"color": "pink",
+"position": 388
+},
+{
+"label": "UTC +05:00 Asia Dushanbe",
+"value": "UTC_05_00_ASIA_DUSHANBE",
+"color": "purple",
+"position": 389
+},
+{
+"label": "UTC +05:00 Asia Karachi",
+"value": "UTC_05_00_ASIA_KARACHI",
+"color": "gray",
+"position": 390
+},
+{
+"label": "UTC +05:00 Asia Oral",
+"value": "UTC_05_00_ASIA_ORAL",
+"color": "sky",
+"position": 391
+},
+{
+"label": "UTC +05:00 Asia Samarkand",
+"value": "UTC_05_00_ASIA_SAMARKAND",
+"color": "blue",
+"position": 392
+},
+{
+"label": "UTC +05:00 Asia Tashkent",
+"value": "UTC_05_00_ASIA_TASHKENT",
+"color": "green",
+"position": 393
+},
+{
+"label": "UTC +05:00 Asia Yekaterinburg",
+"value": "UTC_05_00_ASIA_YEKATERINBURG",
+"color": "turquoise",
+"position": 394
+},
+{
+"label": "UTC +05:00 Indian Kerguelen",
+"value": "UTC_05_00_INDIAN_KERGUELEN",
+"color": "yellow",
+"position": 395
+},
+{
+"label": "UTC +05:00 Indian Maldives",
+"value": "UTC_05_00_INDIAN_MALDIVES",
+"color": "orange",
+"position": 396
+},
+{
+"label": "UTC +05:30 Asia Calcutta",
+"value": "UTC_05_30_ASIA_CALCUTTA",
+"color": "red",
+"position": 397
+},
+{
+"label": "UTC +05:30 Asia Colombo",
+"value": "UTC_05_30_ASIA_COLOMBO",
+"color": "pink",
+"position": 398
+},
+{
+"label": "UTC +05:30 Asia Kolkata",
+"value": "UTC_05_30_ASIA_KOLKATA",
+"color": "purple",
+"position": 399
+},
+{
+"label": "UTC +05:45 Asia Kathmandu",
+"value": "UTC_05_45_ASIA_KATHMANDU",
+"color": "gray",
+"position": 400
+},
+{
+"label": "UTC +05:45 Asia Katmandu",
+"value": "UTC_05_45_ASIA_KATMANDU",
+"color": "sky",
+"position": 401
+},
+{
+"label": "UTC +06:00 Antarctica Vostok",
+"value": "UTC_06_00_ANTARCTICA_VOSTOK",
+"color": "blue",
+"position": 402
+},
+{
+"label": "UTC +06:00 Asia Almaty",
+"value": "UTC_06_00_ASIA_ALMATY",
+"color": "green",
+"position": 403
+},
+{
+"label": "UTC +06:00 Asia Bishkek",
+"value": "UTC_06_00_ASIA_BISHKEK",
+"color": "turquoise",
+"position": 404
+},
+{
+"label": "UTC +06:00 Asia Dacca",
+"value": "UTC_06_00_ASIA_DACCA",
+"color": "yellow",
+"position": 405
+},
+{
+"label": "UTC +06:00 Asia Dhaka",
+"value": "UTC_06_00_ASIA_DHAKA",
+"color": "orange",
+"position": 406
+},
+{
+"label": "UTC +06:00 Asia Kashgar",
+"value": "UTC_06_00_ASIA_KASHGAR",
+"color": "red",
+"position": 407
+},
+{
+"label": "UTC +06:00 Asia Omsk",
+"value": "UTC_06_00_ASIA_OMSK",
+"color": "pink",
+"position": 408
+},
+{
+"label": "UTC +06:00 Asia Qyzylorda",
+"value": "UTC_06_00_ASIA_QYZYLORDA",
+"color": "purple",
+"position": 409
+},
+{
+"label": "UTC +06:00 Asia Thimbu",
+"value": "UTC_06_00_ASIA_THIMBU",
+"color": "gray",
+"position": 410
+},
+{
+"label": "UTC +06:00 Asia Thimphu",
+"value": "UTC_06_00_ASIA_THIMPHU",
+"color": "sky",
+"position": 411
+},
+{
+"label": "UTC +06:00 Asia Urumqi",
+"value": "UTC_06_00_ASIA_URUMQI",
+"color": "blue",
+"position": 412
+},
+{
+"label": "UTC +06:00 Indian Chagos",
+"value": "UTC_06_00_INDIAN_CHAGOS",
+"color": "green",
+"position": 413
+},
+{
+"label": "UTC +06:30 Asia Rangoon",
+"value": "UTC_06_30_ASIA_RANGOON",
+"color": "turquoise",
+"position": 414
+},
+{
+"label": "UTC +06:30 Asia Yangon",
+"value": "UTC_06_30_ASIA_YANGON",
+"color": "yellow",
+"position": 415
+},
+{
+"label": "UTC +06:30 Indian Cocos",
+"value": "UTC_06_30_INDIAN_COCOS",
+"color": "orange",
+"position": 416
+},
+{
+"label": "UTC +07:00 Antarctica Davis",
+"value": "UTC_07_00_ANTARCTICA_DAVIS",
+"color": "red",
+"position": 417
+},
+{
+"label": "UTC +07:00 Asia Bangkok",
+"value": "UTC_07_00_ASIA_BANGKOK",
+"color": "pink",
+"position": 418
+},
+{
+"label": "UTC +07:00 Asia Barnaul",
+"value": "UTC_07_00_ASIA_BARNAUL",
+"color": "purple",
+"position": 419
+},
+{
+"label": "UTC +07:00 Asia Ho Chi Minh",
+"value": "UTC_07_00_ASIA_HO_CHI_MINH",
+"color": "gray",
+"position": 420
+},
+{
+"label": "UTC +07:00 Asia Hovd",
+"value": "UTC_07_00_ASIA_HOVD",
+"color": "sky",
+"position": 421
+},
+{
+"label": "UTC +07:00 Asia Jakarta",
+"value": "UTC_07_00_ASIA_JAKARTA",
+"color": "blue",
+"position": 422
+},
+{
+"label": "UTC +07:00 Asia Krasnoyarsk",
+"value": "UTC_07_00_ASIA_KRASNOYARSK",
+"color": "green",
+"position": 423
+},
+{
+"label": "UTC +07:00 Asia Novokuznetsk",
+"value": "UTC_07_00_ASIA_NOVOKUZNETSK",
+"color": "turquoise",
+"position": 424
+},
+{
+"label": "UTC +07:00 Asia Novosibirsk",
+"value": "UTC_07_00_ASIA_NOVOSIBIRSK",
+"color": "yellow",
+"position": 425
+},
+{
+"label": "UTC +07:00 Asia Phnom Penh",
+"value": "UTC_07_00_ASIA_PHNOM_PENH",
+"color": "orange",
+"position": 426
+},
+{
+"label": "UTC +07:00 Asia Pontianak",
+"value": "UTC_07_00_ASIA_PONTIANAK",
+"color": "red",
+"position": 427
+},
+{
+"label": "UTC +07:00 Asia Saigon",
+"value": "UTC_07_00_ASIA_SAIGON",
+"color": "pink",
+"position": 428
+},
+{
+"label": "UTC +07:00 Asia Tomsk",
+"value": "UTC_07_00_ASIA_TOMSK",
+"color": "purple",
+"position": 429
+},
+{
+"label": "UTC +07:00 Asia Vientiane",
+"value": "UTC_07_00_ASIA_VIENTIANE",
+"color": "gray",
+"position": 430
+},
+{
+"label": "UTC +07:00 Indian Christmas",
+"value": "UTC_07_00_INDIAN_CHRISTMAS",
+"color": "sky",
+"position": 431
+},
+{
+"label": "UTC +08:00 Antarctica Casey",
+"value": "UTC_08_00_ANTARCTICA_CASEY",
+"color": "blue",
+"position": 432
+},
+{
+"label": "UTC +08:00 Asia Brunei",
+"value": "UTC_08_00_ASIA_BRUNEI",
+"color": "green",
+"position": 433
+},
+{
+"label": "UTC +08:00 Asia Choibalsan",
+"value": "UTC_08_00_ASIA_CHOIBALSAN",
+"color": "turquoise",
+"position": 434
+},
+{
+"label": "UTC +08:00 Asia Chongqing",
+"value": "UTC_08_00_ASIA_CHONGQING",
+"color": "yellow",
+"position": 435
+},
+{
+"label": "UTC +08:00 Asia Chungking",
+"value": "UTC_08_00_ASIA_CHUNGKING",
+"color": "orange",
+"position": 436
+},
+{
+"label": "UTC +08:00 Asia Harbin",
+"value": "UTC_08_00_ASIA_HARBIN",
+"color": "red",
+"position": 437
+},
+{
+"label": "UTC +08:00 Asia Hong Kong",
+"value": "UTC_08_00_ASIA_HONG_KONG",
+"color": "pink",
+"position": 438
+},
+{
+"label": "UTC +08:00 Asia Irkutsk",
+"value": "UTC_08_00_ASIA_IRKUTSK",
+"color": "purple",
+"position": 439
+},
+{
+"label": "UTC +08:00 Asia Kuala Lumpur",
+"value": "UTC_08_00_ASIA_KUALA_LUMPUR",
+"color": "gray",
+"position": 440
+},
+{
+"label": "UTC +08:00 Asia Kuching",
+"value": "UTC_08_00_ASIA_KUCHING",
+"color": "sky",
+"position": 441
+},
+{
+"label": "UTC +08:00 Asia Macao",
+"value": "UTC_08_00_ASIA_MACAO",
+"color": "blue",
+"position": 442
+},
+{
+"label": "UTC +08:00 Asia Macau",
+"value": "UTC_08_00_ASIA_MACAU",
+"color": "green",
+"position": 443
+},
+{
+"label": "UTC +08:00 Asia Makassar",
+"value": "UTC_08_00_ASIA_MAKASSAR",
+"color": "turquoise",
+"position": 444
+},
+{
+"label": "UTC +08:00 Asia Manila",
+"value": "UTC_08_00_ASIA_MANILA",
+"color": "yellow",
+"position": 445
+},
+{
+"label": "UTC +08:00 Asia Shanghai",
+"value": "UTC_08_00_ASIA_SHANGHAI",
+"color": "orange",
+"position": 446
+},
+{
+"label": "UTC +08:00 Asia Singapore",
+"value": "UTC_08_00_ASIA_SINGAPORE",
+"color": "red",
+"position": 447
+},
+{
+"label": "UTC +08:00 Asia Taipei",
+"value": "UTC_08_00_ASIA_TAIPEI",
+"color": "pink",
+"position": 448
+},
+{
+"label": "UTC +08:00 Asia Ujung Pandang",
+"value": "UTC_08_00_ASIA_UJUNG_PANDANG",
+"color": "purple",
+"position": 449
+},
+{
+"label": "UTC +08:00 Asia Ulaanbaatar",
+"value": "UTC_08_00_ASIA_ULAANBAATAR",
+"color": "gray",
+"position": 450
+},
+{
+"label": "UTC +08:00 Asia Ulan Bator",
+"value": "UTC_08_00_ASIA_ULAN_BATOR",
+"color": "sky",
+"position": 451
+},
+{
+"label": "UTC +08:00 Australia Perth",
+"value": "UTC_08_00_AUSTRALIA_PERTH",
+"color": "blue",
+"position": 452
+},
+{
+"label": "UTC +08:00 Australia West",
+"value": "UTC_08_00_AUSTRALIA_WEST",
+"color": "green",
+"position": 453
+},
+{
+"label": "UTC +08:45 Australia Eucla",
+"value": "UTC_08_45_AUSTRALIA_EUCLA",
+"color": "turquoise",
+"position": 454
+},
+{
+"label": "UTC +09:00 Asia Chita",
+"value": "UTC_09_00_ASIA_CHITA",
+"color": "yellow",
+"position": 455
+},
+{
+"label": "UTC +09:00 Asia Dili",
+"value": "UTC_09_00_ASIA_DILI",
+"color": "orange",
+"position": 456
+},
+{
+"label": "UTC +09:00 Asia Japan",
+"value": "UTC_09_00_ASIA_JAPAN",
+"color": "red",
+"position": 457
+},
+{
+"label": "UTC +09:00 Asia Jayapura",
+"value": "UTC_09_00_ASIA_JAYAPURA",
+"color": "pink",
+"position": 458
+},
+{
+"label": "UTC +09:00 Asia Khandyga",
+"value": "UTC_09_00_ASIA_KHANDYGA",
+"color": "purple",
+"position": 459
+},
+{
+"label": "UTC +09:00 Asia Pyongyang",
+"value": "UTC_09_00_ASIA_PYONGYANG",
+"color": "gray",
+"position": 460
+},
+{
+"label": "UTC +09:00 Asia Seoul",
+"value": "UTC_09_00_ASIA_SEOUL",
+"color": "sky",
+"position": 461
+},
+{
+"label": "UTC +09:00 Asia Tokyo",
+"value": "UTC_09_00_ASIA_TOKYO",
+"color": "blue",
+"position": 462
+},
+{
+"label": "UTC +09:00 Asia Yakutsk",
+"value": "UTC_09_00_ASIA_YAKUTSK",
+"color": "green",
+"position": 463
+},
+{
+"label": "UTC +09:00 Pacific Palau",
+"value": "UTC_09_00_PACIFIC_PALAU",
+"color": "turquoise",
+"position": 464
+},
+{
+"label": "UTC +09:30 Australia Adelaide",
+"value": "UTC_09_30_AUSTRALIA_ADELAIDE",
+"color": "yellow",
+"position": 465
+},
+{
+"label": "UTC +09:30 Australia Broken Hill",
+"value": "UTC_09_30_AUSTRALIA_BROKEN_HILL",
+"color": "orange",
+"position": 466
+},
+{
+"label": "UTC +09:30 Australia Darwin",
+"value": "UTC_09_30_AUSTRALIA_DARWIN",
+"color": "red",
+"position": 467
+},
+{
+"label": "UTC +09:30 Australia North",
+"value": "UTC_09_30_AUSTRALIA_NORTH",
+"color": "pink",
+"position": 468
+},
+{
+"label": "UTC +09:30 Australia South",
+"value": "UTC_09_30_AUSTRALIA_SOUTH",
+"color": "purple",
+"position": 469
+},
+{
+"label": "UTC +09:30 Australia Yancowinna",
+"value": "UTC_09_30_AUSTRALIA_YANCOWINNA",
+"color": "gray",
+"position": 470
+},
+{
+"label": "UTC +10:00 Antarctica DumontDUrville",
+"value": "UTC_10_00_ANTARCTICA_DUMONTDURVILLE",
+"color": "sky",
+"position": 471
+},
+{
+"label": "UTC +10:00 Asia Ust-Nera",
+"value": "UTC_10_00_ASIA_UST_NERA",
+"color": "blue",
+"position": 472
+},
+{
+"label": "UTC +10:00 Asia Vladivostok",
+"value": "UTC_10_00_ASIA_VLADIVOSTOK",
+"color": "green",
+"position": 473
+},
+{
+"label": "UTC +10:00 Australia ACT",
+"value": "UTC_10_00_AUSTRALIA_ACT",
+"color": "turquoise",
+"position": 474
+},
+{
+"label": "UTC +10:00 Australia Brisbane",
+"value": "UTC_10_00_AUSTRALIA_BRISBANE",
+"color": "yellow",
+"position": 475
+},
+{
+"label": "UTC +10:00 Australia Canberra",
+"value": "UTC_10_00_AUSTRALIA_CANBERRA",
+"color": "orange",
+"position": 476
+},
+{
+"label": "UTC +10:00 Australia Currie",
+"value": "UTC_10_00_AUSTRALIA_CURRIE",
+"color": "red",
+"position": 477
+},
+{
+"label": "UTC +10:00 Australia Hobart",
+"value": "UTC_10_00_AUSTRALIA_HOBART",
+"color": "pink",
+"position": 478
+},
+{
+"label": "UTC +10:00 Australia Lindeman",
+"value": "UTC_10_00_AUSTRALIA_LINDEMAN",
+"color": "purple",
+"position": 479
+},
+{
+"label": "UTC +10:00 Australia Melbourne",
+"value": "UTC_10_00_AUSTRALIA_MELBOURNE",
+"color": "gray",
+"position": 480
+},
+{
+"label": "UTC +10:00 Australia NSW",
+"value": "UTC_10_00_AUSTRALIA_NSW",
+"color": "sky",
+"position": 481
+},
+{
+"label": "UTC +10:00 Australia Queensland",
+"value": "UTC_10_00_AUSTRALIA_QUEENSLAND",
+"color": "blue",
+"position": 482
+},
+{
+"label": "UTC +10:00 Australia Sydney",
+"value": "UTC_10_00_AUSTRALIA_SYDNEY",
+"color": "green",
+"position": 483
+},
+{
+"label": "UTC +10:00 Australia Tasmania",
+"value": "UTC_10_00_AUSTRALIA_TASMANIA",
+"color": "turquoise",
+"position": 484
+},
+{
+"label": "UTC +10:00 Australia Victoria",
+"value": "UTC_10_00_AUSTRALIA_VICTORIA",
+"color": "yellow",
+"position": 485
+},
+{
+"label": "UTC +10:00 Pacific Chuuk",
+"value": "UTC_10_00_PACIFIC_CHUUK",
+"color": "orange",
+"position": 486
+},
+{
+"label": "UTC +10:00 Pacific Guam",
+"value": "UTC_10_00_PACIFIC_GUAM",
+"color": "red",
+"position": 487
+},
+{
+"label": "UTC +10:00 Pacific Port Moresby",
+"value": "UTC_10_00_PACIFIC_PORT_MORESBY",
+"color": "pink",
+"position": 488
+},
+{
+"label": "UTC +10:00 Pacific Saipan",
+"value": "UTC_10_00_PACIFIC_SAIPAN",
+"color": "purple",
+"position": 489
+},
+{
+"label": "UTC +10:00 Pacific Truk",
+"value": "UTC_10_00_PACIFIC_TRUK",
+"color": "gray",
+"position": 490
+},
+{
+"label": "UTC +10:00 Pacific Yap",
+"value": "UTC_10_00_PACIFIC_YAP",
+"color": "sky",
+"position": 491
+},
+{
+"label": "UTC +10:30 Australia LHI",
+"value": "UTC_10_30_AUSTRALIA_LHI",
+"color": "blue",
+"position": 492
+},
+{
+"label": "UTC +10:30 Australia Lord Howe",
+"value": "UTC_10_30_AUSTRALIA_LORD_HOWE",
+"color": "green",
+"position": 493
+},
+{
+"label": "UTC +11:00 Antarctica Macquarie",
+"value": "UTC_11_00_ANTARCTICA_MACQUARIE",
+"color": "turquoise",
+"position": 494
+},
+{
+"label": "UTC +11:00 Asia Magadan",
+"value": "UTC_11_00_ASIA_MAGADAN",
+"color": "yellow",
+"position": 495
+},
+{
+"label": "UTC +11:00 Asia Sakhalin",
+"value": "UTC_11_00_ASIA_SAKHALIN",
+"color": "orange",
+"position": 496
+},
+{
+"label": "UTC +11:00 Asia Srednekolymsk",
+"value": "UTC_11_00_ASIA_SREDNEKOLYMSK",
+"color": "red",
+"position": 497
+},
+{
+"label": "UTC +11:00 Pacific Bougainville",
+"value": "UTC_11_00_PACIFIC_BOUGAINVILLE",
+"color": "pink",
+"position": 498
+},
+{
+"label": "UTC +11:00 Pacific Efate",
+"value": "UTC_11_00_PACIFIC_EFATE",
+"color": "purple",
+"position": 499
+},
+{
+"label": "UTC +11:00 Pacific Guadalcanal",
+"value": "UTC_11_00_PACIFIC_GUADALCANAL",
+"color": "gray",
+"position": 500
+},
+{
+"label": "UTC +11:00 Pacific Kosrae",
+"value": "UTC_11_00_PACIFIC_KOSRAE",
+"color": "sky",
+"position": 501
+},
+{
+"label": "UTC +11:00 Pacific Norfolk",
+"value": "UTC_11_00_PACIFIC_NORFOLK",
+"color": "blue",
+"position": 502
+},
+{
+"label": "UTC +11:00 Pacific Noumea",
+"value": "UTC_11_00_PACIFIC_NOUMEA",
+"color": "green",
+"position": 503
+},
+{
+"label": "UTC +11:00 Pacific Pohnpei",
+"value": "UTC_11_00_PACIFIC_POHNPEI",
+"color": "turquoise",
+"position": 504
+},
+{
+"label": "UTC +11:00 Pacific Ponape",
+"value": "UTC_11_00_PACIFIC_PONAPE",
+"color": "yellow",
+"position": 505
+},
+{
+"label": "UTC +12:00 Antarctica McMurdo",
+"value": "UTC_12_00_ANTARCTICA_MCMURDO",
+"color": "orange",
+"position": 506
+},
+{
+"label": "UTC +12:00 Antarctica South Pole",
+"value": "UTC_12_00_ANTARCTICA_SOUTH_POLE",
+"color": "red",
+"position": 507
+},
+{
+"label": "UTC +12:00 Asia Anadyr",
+"value": "UTC_12_00_ASIA_ANADYR",
+"color": "pink",
+"position": 508
+},
+{
+"label": "UTC +12:00 Asia Kamchatka",
+"value": "UTC_12_00_ASIA_KAMCHATKA",
+"color": "purple",
+"position": 509
+},
+{
+"label": "UTC +12:00 Pacific Auckland",
+"value": "UTC_12_00_PACIFIC_AUCKLAND",
+"color": "gray",
+"position": 510
+},
+{
+"label": "UTC +12:00 Pacific Fiji",
+"value": "UTC_12_00_PACIFIC_FIJI",
+"color": "sky",
+"position": 511
+},
+{
+"label": "UTC +12:00 Pacific Funafuti",
+"value": "UTC_12_00_PACIFIC_FUNAFUTI",
+"color": "blue",
+"position": 512
+},
+{
+"label": "UTC +12:00 Pacific Kwajalein",
+"value": "UTC_12_00_PACIFIC_KWAJALEIN",
+"color": "green",
+"position": 513
+},
+{
+"label": "UTC +12:00 Pacific Majuro",
+"value": "UTC_12_00_PACIFIC_MAJURO",
+"color": "turquoise",
+"position": 514
+},
+{
+"label": "UTC +12:00 Pacific Nauru",
+"value": "UTC_12_00_PACIFIC_NAURU",
+"color": "yellow",
+"position": 515
+},
+{
+"label": "UTC +12:00 Pacific Tarawa",
+"value": "UTC_12_00_PACIFIC_TARAWA",
+"color": "orange",
+"position": 516
+},
+{
+"label": "UTC +12:00 Pacific Wake",
+"value": "UTC_12_00_PACIFIC_WAKE",
+"color": "red",
+"position": 517
+},
+{
+"label": "UTC +12:00 Pacific Wallis",
+"value": "UTC_12_00_PACIFIC_WALLIS",
+"color": "pink",
+"position": 518
+},
+{
+"label": "UTC +12:45 Pacific Chatham",
+"value": "UTC_12_45_PACIFIC_CHATHAM",
+"color": "purple",
+"position": 519
+},
+{
+"label": "UTC +13:00 Pacific Apia",
+"value": "UTC_13_00_PACIFIC_APIA",
+"color": "gray",
+"position": 520
+},
+{
+"label": "UTC +13:00 Pacific Enderbury",
+"value": "UTC_13_00_PACIFIC_ENDERBURY",
+"color": "sky",
+"position": 521
+},
+{
+"label": "UTC +13:00 Pacific Fakaofo",
+"value": "UTC_13_00_PACIFIC_FAKAOFO",
+"color": "blue",
+"position": 522
+},
+{
+"label": "UTC +13:00 Pacific Tongatapu",
+"value": "UTC_13_00_PACIFIC_TONGATAPU",
+"color": "green",
+"position": 523
+},
+{
+"label": "UTC +14:00 Pacific Kiritimati",
+"value": "UTC_14_00_PACIFIC_KIRITIMATI",
+"color": "turquoise",
+"position": 524
+}
+],
+"vmap": {
+"pacific_slash_midway": "UTC_11_00_PACIFIC_MIDWAY",
+"pacific_slash_niue": "UTC_11_00_PACIFIC_NIUE",
+"pacific_slash_pago_pago": "UTC_11_00_PACIFIC_PAGO_PAGO",
+"pacific_slash_samoa": "UTC_11_00_PACIFIC_SAMOA",
+"us_slash_samoa": "UTC_11_00_US_SAMOA",
+"pacific_slash_honolulu": "UTC_10_00_PACIFIC_HONOLULU",
+"pacific_slash_johnston": "UTC_10_00_PACIFIC_JOHNSTON",
+"pacific_slash_rarotonga": "UTC_10_00_PACIFIC_RAROTONGA",
+"pacific_slash_tahiti": "UTC_10_00_PACIFIC_TAHITI",
+"us_slash_hawaii": "UTC_10_00_US_HAWAII",
+"pacific_slash_marquesas": "UTC_09_30_PACIFIC_MARQUESAS",
+"america_slash_adak": "UTC_09_00_AMERICA_ADAK",
+"america_slash_atka": "UTC_09_00_AMERICA_ATKA",
+"pacific_slash_gambier": "UTC_09_00_PACIFIC_GAMBIER",
+"us_slash_aleutian": "UTC_09_00_US_ALEUTIAN",
+"america_slash_anchorage": "UTC_08_00_AMERICA_ANCHORAGE",
+"america_slash_juneau": "UTC_08_00_AMERICA_JUNEAU",
+"america_slash_metlakatla": "UTC_08_00_AMERICA_METLAKATLA",
+"america_slash_nome": "UTC_08_00_AMERICA_NOME",
+"america_slash_sitka": "UTC_08_00_AMERICA_SITKA",
+"america_slash_yakutat": "UTC_08_00_AMERICA_YAKUTAT",
+"pacific_slash_pitcairn": "UTC_08_00_PACIFIC_PITCAIRN",
+"us_slash_alaska": "UTC_08_00_US_ALASKA",
+"america_slash_creston": "UTC_07_00_AMERICA_CRESTON",
+"america_slash_dawson": "UTC_07_00_AMERICA_DAWSON",
+"america_slash_dawson_creek": "UTC_07_00_AMERICA_DAWSON_CREEK",
+"america_slash_ensenada": "UTC_07_00_AMERICA_ENSENADA",
+"america_slash_fort_nelson": "UTC_07_00_AMERICA_FORT_NELSON",
+"america_slash_hermosillo": "UTC_07_00_AMERICA_HERMOSILLO",
+"america_slash_los_angeles": "UTC_07_00_AMERICA_LOS_ANGELES",
+"america_slash_phoenix": "UTC_07_00_AMERICA_PHOENIX",
+"america_slash_santa_isabel": "UTC_07_00_AMERICA_SANTA_ISABEL",
+"america_slash_tijuana": "UTC_07_00_AMERICA_TIJUANA",
+"america_slash_vancouver": "UTC_07_00_AMERICA_VANCOUVER",
+"america_slash_whitehorse": "UTC_07_00_AMERICA_WHITEHORSE",
+"canada_slash_pacific": "UTC_07_00_CANADA_PACIFIC",
+"canada_slash_yukon": "UTC_07_00_CANADA_YUKON",
+"mexico_slash_bajanorte": "UTC_07_00_MEXICO_BAJANORTE",
+"us_slash_arizona": "UTC_07_00_US_ARIZONA",
+"us_slash_pacific": "UTC_07_00_US_PACIFIC",
+"us_slash_pacific_hyphen_new": "UTC_07_00_US_PACIFIC_NEW",
+"america_slash_belize": "UTC_06_00_AMERICA_BELIZE",
+"america_slash_boise": "UTC_06_00_AMERICA_BOISE",
+"america_slash_cambridge_bay": "UTC_06_00_AMERICA_CAMBRIDGE_BAY",
+"america_slash_chihuahua": "UTC_06_00_AMERICA_CHIHUAHUA",
+"america_slash_costa_rica": "UTC_06_00_AMERICA_COSTA_RICA",
+"america_slash_denver": "UTC_06_00_AMERICA_DENVER",
+"america_slash_edmonton": "UTC_06_00_AMERICA_EDMONTON",
+"america_slash_el_salvador": "UTC_06_00_AMERICA_EL_SALVADOR",
+"america_slash_guatemala": "UTC_06_00_AMERICA_GUATEMALA",
+"america_slash_inuvik": "UTC_06_00_AMERICA_INUVIK",
+"america_slash_managua": "UTC_06_00_AMERICA_MANAGUA",
+"america_slash_mazatlan": "UTC_06_00_AMERICA_MAZATLAN",
+"navajo": "UTC_06_00_AMERICA_NAVAJO",
+"america_slash_ojinaga": "UTC_06_00_AMERICA_OJINAGA",
+"america_slash_regina": "UTC_06_00_AMERICA_REGINA",
+"america_slash_shiprock": "UTC_06_00_AMERICA_SHIPROCK",
+"america_slash_swift_current": "UTC_06_00_AMERICA_SWIFT_CURRENT",
+"america_slash_tegucigalpa": "UTC_06_00_AMERICA_TEGUCIGALPA",
+"america_slash_yellowknife": "UTC_06_00_AMERICA_YELLOWKNIFE",
+"canada_slash_mountain": "UTC_06_00_CANADA_MOUNTAIN",
+"canada_slash_saskatchewan": "UTC_06_00_CANADA_SASKATCHEWAN",
+"chile_slash_easterisland": "UTC_06_00_CHILE_EASTERISLAND",
+"mexico_slash_bajasur": "UTC_06_00_MEXICO_BAJASUR",
+"pacific_slash_easter": "UTC_06_00_PACIFIC_EASTER",
+"pacific_slash_galapagos": "UTC_06_00_PACIFIC_GALAPAGOS",
+"us_slash_mountain": "UTC_06_00_US_MOUNTAIN",
+"america_slash_atikokan": "UTC_05_00_AMERICA_ATIKOKAN",
+"america_slash_bahia_banderas": "UTC_05_00_AMERICA_BAHIA_BANDERAS",
+"america_slash_bogota": "UTC_05_00_AMERICA_BOGOTA",
+"america_slash_cancun": "UTC_05_00_AMERICA_CANCUN",
+"america_slash_cayman": "UTC_05_00_AMERICA_CAYMAN",
+"america_slash_chicago": "UTC_05_00_AMERICA_CHICAGO",
+"america_slash_coral_harbour": "UTC_05_00_AMERICA_CORAL_HARBOUR",
+"america_slash_eirunepe": "UTC_05_00_AMERICA_EIRUNEPE",
+"america_slash_guayaquil": "UTC_05_00_AMERICA_GUAYAQUIL",
+"america_slash_indiana_slash_knox": "UTC_05_00_AMERICA_INDIANA_KNOX",
+"america_slash_indiana_slash_tell_city": "UTC_05_00_AMERICA_INDIANA_TELL_CITY",
+"america_slash_jamaica": "UTC_05_00_AMERICA_JAMAICA",
+"america_slash_knox_in": "UTC_05_00_AMERICA_KNOX_IN",
+"america_slash_lima": "UTC_05_00_AMERICA_LIMA",
+"america_slash_matamoros": "UTC_05_00_AMERICA_MATAMOROS",
+"america_slash_menominee": "UTC_05_00_AMERICA_MENOMINEE",
+"america_slash_merida": "UTC_05_00_AMERICA_MERIDA",
+"america_slash_mexico_city": "UTC_05_00_AMERICA_MEXICO_CITY",
+"america_slash_monterrey": "UTC_05_00_AMERICA_MONTERREY",
+"america_slash_north_dakota_slash_beulah": "UTC_05_00_AMERICA_NORTH_DAKOTA_BEULAH",
+"america_slash_north_dakota_slash_center": "UTC_05_00_AMERICA_NORTH_DAKOTA_CENTER",
+"america_slash_north_dakota_slash_new_salem": "UTC_05_00_AMERICA_NORTH_DAKOTA_NEW_SALEM",
+"america_slash_panama": "UTC_05_00_AMERICA_PANAMA",
+"america_slash_porto_acre": "UTC_05_00_AMERICA_PORTO_ACRE",
+"america_slash_rainy_river": "UTC_05_00_AMERICA_RAINY_RIVER",
+"america_slash_rankin_inlet": "UTC_05_00_AMERICA_RANKIN_INLET",
+"america_slash_resolute": "UTC_05_00_AMERICA_RESOLUTE",
+"america_slash_rio_branco": "UTC_05_00_AMERICA_RIO_BRANCO",
+"america_slash_winnipeg": "UTC_05_00_AMERICA_WINNIPEG",
+"brazil_slash_acre": "UTC_05_00_BRAZIL_ACRE",
+"canada_slash_central": "UTC_05_00_CANADA_CENTRAL",
+"mexico_slash_general": "UTC_05_00_MEXICO_GENERAL",
+"us_slash_central": "UTC_05_00_US_CENTRAL",
+"us_slash_indiana_hyphen_starke": "UTC_05_00_US_INDIANA_STARKE",
+"america_slash_anguilla": "UTC_04_00_AMERICA_ANGUILLA",
+"america_slash_antigua": "UTC_04_00_AMERICA_ANTIGUA",
+"america_slash_aruba": "UTC_04_00_AMERICA_ARUBA",
+"america_slash_asuncion": "UTC_04_00_AMERICA_ASUNCION",
+"america_slash_barbados": "UTC_04_00_AMERICA_BARBADOS",
+"america_slash_blanc_hyphen_sablon": "UTC_04_00_AMERICA_BLANC_SABLON",
+"america_slash_boa_vista": "UTC_04_00_AMERICA_BOA_VISTA",
+"america_slash_campo_grande": "UTC_04_00_AMERICA_CAMPO_GRANDE",
+"america_slash_caracas": "UTC_04_00_AMERICA_CARACAS",
+"cuba": "UTC_04_00_AMERICA_CUBA",
+"america_slash_cuiaba": "UTC_04_00_AMERICA_CUIABA",
+"america_slash_curacao": "UTC_04_00_AMERICA_CURACAO",
+"america_slash_detroit": "UTC_04_00_AMERICA_DETROIT",
+"america_slash_dominica": "UTC_04_00_AMERICA_DOMINICA",
+"america_slash_fort_wayne": "UTC_04_00_AMERICA_FORT_WAYNE",
+"america_slash_grand_turk": "UTC_04_00_AMERICA_GRAND_TURK",
+"america_slash_grenada": "UTC_04_00_AMERICA_GRENADA",
+"america_slash_guadeloupe": "UTC_04_00_AMERICA_GUADELOUPE",
+"america_slash_guyana": "UTC_04_00_AMERICA_GUYANA",
+"america_slash_havana": "UTC_04_00_AMERICA_HAVANA",
+"america_slash_indiana_slash_indianapolis": "UTC_04_00_AMERICA_INDIANA_INDIANAPOLIS",
+"america_slash_indiana_slash_marengo": "UTC_04_00_AMERICA_INDIANA_MARENGO",
+"america_slash_indiana_slash_petersburg": "UTC_04_00_AMERICA_INDIANA_PETERSBURG",
+"america_slash_indiana_slash_vevay": "UTC_04_00_AMERICA_INDIANA_VEVAY",
+"america_slash_indiana_slash_vincennes": "UTC_04_00_AMERICA_INDIANA_VINCENNES",
+"america_slash_indiana_slash_winamac": "UTC_04_00_AMERICA_INDIANA_WINAMAC",
+"america_slash_indianapolis": "UTC_04_00_AMERICA_INDIANAPOLIS",
+"america_slash_iqaluit": "UTC_04_00_AMERICA_IQALUIT",
+"america_slash_kentucky_slash_louisville": "UTC_04_00_AMERICA_KENTUCKY_LOUISVILLE",
+"america_slash_kentucky_slash_monticello": "UTC_04_00_AMERICA_KENTUCKY_MONTICELLO",
+"america_slash_kralendijk": "UTC_04_00_AMERICA_KRALENDIJK",
+"america_slash_la_paz": "UTC_04_00_AMERICA_LA_PAZ",
+"america_slash_louisville": "UTC_04_00_AMERICA_LOUISVILLE",
+"america_slash_lower_princes": "UTC_04_00_AMERICA_LOWER_PRINCES",
+"america_slash_manaus": "UTC_04_00_AMERICA_MANAUS",
+"america_slash_marigot": "UTC_04_00_AMERICA_MARIGOT",
+"america_slash_martinique": "UTC_04_00_AMERICA_MARTINIQUE",
+"america_slash_montreal": "UTC_04_00_AMERICA_MONTREAL",
+"america_slash_montserrat": "UTC_04_00_AMERICA_MONTSERRAT",
+"america_slash_nassau": "UTC_04_00_AMERICA_NASSAU",
+"america_slash_new_york": "UTC_04_00_AMERICA_NEW_YORK",
+"america_slash_nipigon": "UTC_04_00_AMERICA_NIPIGON",
+"america_slash_pangnirtung": "UTC_04_00_AMERICA_PANGNIRTUNG",
+"america_slash_port_of_spain": "UTC_04_00_AMERICA_PORT_OF_SPAIN",
+"america_slash_port_hyphen_au_hyphen_prince": "UTC_04_00_AMERICA_PORT_AU_PRINCE",
+"america_slash_porto_velho": "UTC_04_00_AMERICA_PORTO_VELHO",
+"america_slash_puerto_rico": "UTC_04_00_AMERICA_PUERTO_RICO",
+"america_slash_santiago": "UTC_04_00_AMERICA_SANTIAGO",
+"america_slash_santo_domingo": "UTC_04_00_AMERICA_SANTO_DOMINGO",
+"america_slash_st_barthelemy": "UTC_04_00_AMERICA_ST_BARTHELEMY",
+"america_slash_st_kitts": "UTC_04_00_AMERICA_ST_KITTS",
+"america_slash_st_lucia": "UTC_04_00_AMERICA_ST_LUCIA",
+"america_slash_st_thomas": "UTC_04_00_AMERICA_ST_THOMAS",
+"america_slash_st_vincent": "UTC_04_00_AMERICA_ST_VINCENT",
+"america_slash_thunder_bay": "UTC_04_00_AMERICA_THUNDER_BAY",
+"america_slash_toronto": "UTC_04_00_AMERICA_TORONTO",
+"america_slash_tortola": "UTC_04_00_AMERICA_TORTOLA",
+"america_slash_virgin": "UTC_04_00_AMERICA_VIRGIN",
+"brazil_slash_west": "UTC_04_00_BRAZIL_WEST",
+"canada_slash_eastern": "UTC_04_00_CANADA_EASTERN",
+"chile_slash_continental": "UTC_04_00_CHILE_CONTINENTAL",
+"us_slash_east_hyphen_indiana": "UTC_04_00_US_EAST_INDIANA",
+"us_slash_eastern": "UTC_04_00_US_EASTERN",
+"us_slash_michigan": "UTC_04_00_US_MICHIGAN",
+"america_slash_araguaina": "UTC_03_00_AMERICA_ARAGUAINA",
+"america_slash_argentina_slash_buenos_aires": "UTC_03_00_AMERICA_ARGENTINA_BUENOS_AIRES",
+"america_slash_argentina_slash_catamarca": "UTC_03_00_AMERICA_ARGENTINA_CATAMARCA",
+"america_slash_argentina_slash_comodrivadavia": "UTC_03_00_AMERICA_ARGENTINA_COMODRIVADAVIA",
+"america_slash_argentina_slash_cordoba": "UTC_03_00_AMERICA_ARGENTINA_CORDOBA",
+"america_slash_argentina_slash_jujuy": "UTC_03_00_AMERICA_ARGENTINA_JUJUY",
+"america_slash_argentina_slash_la_rioja": "UTC_03_00_AMERICA_ARGENTINA_LA_RIOJA",
+"america_slash_argentina_slash_mendoza": "UTC_03_00_AMERICA_ARGENTINA_MENDOZA",
+"america_slash_argentina_slash_rio_gallegos": "UTC_03_00_AMERICA_ARGENTINA_RIO_GALLEGOS",
+"america_slash_argentina_slash_salta": "UTC_03_00_AMERICA_ARGENTINA_SALTA",
+"america_slash_argentina_slash_san_juan": "UTC_03_00_AMERICA_ARGENTINA_SAN_JUAN",
+"america_slash_argentina_slash_san_luis": "UTC_03_00_AMERICA_ARGENTINA_SAN_LUIS",
+"america_slash_argentina_slash_tucuman": "UTC_03_00_AMERICA_ARGENTINA_TUCUMAN",
+"america_slash_argentina_slash_ushuaia": "UTC_03_00_AMERICA_ARGENTINA_USHUAIA",
+"america_slash_bahia": "UTC_03_00_AMERICA_BAHIA",
+"america_slash_belem": "UTC_03_00_AMERICA_BELEM",
+"america_slash_buenos_aires": "UTC_03_00_AMERICA_BUENOS_AIRES",
+"america_slash_catamarca": "UTC_03_00_AMERICA_CATAMARCA",
+"america_slash_cayenne": "UTC_03_00_AMERICA_CAYENNE",
+"america_slash_cordoba": "UTC_03_00_AMERICA_CORDOBA",
+"america_slash_fortaleza": "UTC_03_00_AMERICA_FORTALEZA",
+"america_slash_glace_bay": "UTC_03_00_AMERICA_GLACE_BAY",
+"america_slash_goose_bay": "UTC_03_00_AMERICA_GOOSE_BAY",
+"america_slash_halifax": "UTC_03_00_AMERICA_HALIFAX",
+"america_slash_jujuy": "UTC_03_00_AMERICA_JUJUY",
+"america_slash_maceio": "UTC_03_00_AMERICA_MACEIO",
+"america_slash_mendoza": "UTC_03_00_AMERICA_MENDOZA",
+"america_slash_moncton": "UTC_03_00_AMERICA_MONCTON",
+"america_slash_montevideo": "UTC_03_00_AMERICA_MONTEVIDEO",
+"america_slash_paramaribo": "UTC_03_00_AMERICA_PARAMARIBO",
+"america_slash_punta_arenas": "UTC_03_00_AMERICA_PUNTA_ARENAS",
+"america_slash_recife": "UTC_03_00_AMERICA_RECIFE",
+"america_slash_rosario": "UTC_03_00_AMERICA_ROSARIO",
+"america_slash_santarem": "UTC_03_00_AMERICA_SANTAREM",
+"america_slash_sao_paulo": "UTC_03_00_AMERICA_SAO_PAULO",
+"america_slash_thule": "UTC_03_00_AMERICA_THULE",
+"antarctica_slash_palmer": "UTC_03_00_ANTARCTICA_PALMER",
+"antarctica_slash_rothera": "UTC_03_00_ANTARCTICA_ROTHERA",
+"atlantic_slash_bermuda": "UTC_03_00_ATLANTIC_BERMUDA",
+"atlantic_slash_stanley": "UTC_03_00_ATLANTIC_STANLEY",
+"brazil_slash_east": "UTC_03_00_BRAZIL_EAST",
+"canada_slash_atlantic": "UTC_03_00_CANADA_ATLANTIC",
+"america_slash_st_johns": "UTC_02_30_AMERICA_ST_JOHNS",
+"canada_slash_newfoundland": "UTC_02_30_CANADA_NEWFOUNDLAND",
+"america_slash_godthab": "UTC_02_00_AMERICA_GODTHAB",
+"america_slash_miquelon": "UTC_02_00_AMERICA_MIQUELON",
+"america_slash_noronha": "UTC_02_00_AMERICA_NORONHA",
+"atlantic_slash_south_georgia": "UTC_02_00_ATLANTIC_SOUTH_GEORGIA",
+"brazil_slash_denoronha": "UTC_02_00_BRAZIL_DENORONHA",
+"atlantic_slash_cape_verde": "UTC_01_00_ATLANTIC_CAPE_VERDE",
+"africa_slash_abidjan": "UTC_00_00_AFRICA_ABIDJAN",
+"africa_slash_accra": "UTC_00_00_AFRICA_ACCRA",
+"africa_slash_bamako": "UTC_00_00_AFRICA_BAMAKO",
+"africa_slash_banjul": "UTC_00_00_AFRICA_BANJUL",
+"africa_slash_bissau": "UTC_00_00_AFRICA_BISSAU",
+"africa_slash_conakry": "UTC_00_00_AFRICA_CONAKRY",
+"africa_slash_dakar": "UTC_00_00_AFRICA_DAKAR",
+"africa_slash_freetown": "UTC_00_00_AFRICA_FREETOWN",
+"africa_slash_lome": "UTC_00_00_AFRICA_LOME",
+"africa_slash_monrovia": "UTC_00_00_AFRICA_MONROVIA",
+"africa_slash_nouakchott": "UTC_00_00_AFRICA_NOUAKCHOTT",
+"africa_slash_ouagadougou": "UTC_00_00_AFRICA_OUAGADOUGOU",
+"africa_slash_timbuktu": "UTC_00_00_AFRICA_TIMBUKTU",
+"america_slash_danmarkshavn": "UTC_00_00_AMERICA_DANMARKSHAVN",
+"america_slash_scoresbysund": "UTC_00_00_AMERICA_SCORESBYSUND",
+"atlantic_slash_azores": "UTC_00_00_ATLANTIC_AZORES",
+"atlantic_slash_reykjavik": "UTC_00_00_ATLANTIC_REYKJAVIK",
+"atlantic_slash_st_helena": "UTC_00_00_ATLANTIC_ST_HELENA",
+"iceland": "UTC_00_00_EUROPE_ICELAND",
+"africa_slash_algiers": "UTC_01_00_AFRICA_ALGIERS",
+"africa_slash_bangui": "UTC_01_00_AFRICA_BANGUI",
+"africa_slash_brazzaville": "UTC_01_00_AFRICA_BRAZZAVILLE",
+"africa_slash_casablanca": "UTC_01_00_AFRICA_CASABLANCA",
+"africa_slash_douala": "UTC_01_00_AFRICA_DOUALA",
+"africa_slash_el_aaiun": "UTC_01_00_AFRICA_EL_AAIUN",
+"africa_slash_kinshasa": "UTC_01_00_AFRICA_KINSHASA",
+"africa_slash_lagos": "UTC_01_00_AFRICA_LAGOS",
+"africa_slash_libreville": "UTC_01_00_AFRICA_LIBREVILLE",
+"africa_slash_luanda": "UTC_01_00_AFRICA_LUANDA",
+"africa_slash_malabo": "UTC_01_00_AFRICA_MALABO",
+"africa_slash_ndjamena": "UTC_01_00_AFRICA_NDJAMENA",
+"africa_slash_niamey": "UTC_01_00_AFRICA_NIAMEY",
+"africa_slash_porto_hyphen_novo": "UTC_01_00_AFRICA_PORTO_NOVO",
+"africa_slash_sao_tome": "UTC_01_00_AFRICA_SAO_TOME",
+"africa_slash_tunis": "UTC_01_00_AFRICA_TUNIS",
+"atlantic_slash_canary": "UTC_01_00_ATLANTIC_CANARY",
+"atlantic_slash_faeroe": "UTC_01_00_ATLANTIC_FAEROE",
+"atlantic_slash_faroe": "UTC_01_00_ATLANTIC_FAROE",
+"atlantic_slash_madeira": "UTC_01_00_ATLANTIC_MADEIRA",
+"europe_slash_belfast": "UTC_01_00_EUROPE_BELFAST",
+"europe_slash_dublin": "UTC_01_00_EUROPE_DUBLIN",
+"eire": "UTC_01_00_EUROPE_EIRE",
+"europe_slash_guernsey": "UTC_01_00_EUROPE_GUERNSEY",
+"europe_slash_isle_of_man": "UTC_01_00_EUROPE_ISLE_OF_MAN",
+"europe_slash_jersey": "UTC_01_00_EUROPE_JERSEY",
+"europe_slash_lisbon": "UTC_01_00_EUROPE_LISBON",
+"europe_slash_london": "UTC_01_00_EUROPE_LONDON",
+"portugal": "UTC_01_00_EUROPE_PORTUGAL",
+"africa_slash_blantyre": "UTC_02_00_AFRICA_BLANTYRE",
+"africa_slash_bujumbura": "UTC_02_00_AFRICA_BUJUMBURA",
+"africa_slash_cairo": "UTC_02_00_AFRICA_CAIRO",
+"africa_slash_ceuta": "UTC_02_00_AFRICA_CEUTA",
+"egypt": "UTC_02_00_AFRICA_EGYPT",
+"africa_slash_gaborone": "UTC_02_00_AFRICA_GABORONE",
+"africa_slash_harare": "UTC_02_00_AFRICA_HARARE",
+"africa_slash_johannesburg": "UTC_02_00_AFRICA_JOHANNESBURG",
+"africa_slash_khartoum": "UTC_02_00_AFRICA_KHARTOUM",
+"africa_slash_kigali": "UTC_02_00_AFRICA_KIGALI",
+"libya": "UTC_02_00_AFRICA_LIBYA",
+"africa_slash_lubumbashi": "UTC_02_00_AFRICA_LUBUMBASHI",
+"africa_slash_lusaka": "UTC_02_00_AFRICA_LUSAKA",
+"africa_slash_maputo": "UTC_02_00_AFRICA_MAPUTO",
+"africa_slash_maseru": "UTC_02_00_AFRICA_MASERU",
+"africa_slash_mbabane": "UTC_02_00_AFRICA_MBABANE",
+"africa_slash_tripoli": "UTC_02_00_AFRICA_TRIPOLI",
+"africa_slash_windhoek": "UTC_02_00_AFRICA_WINDHOEK",
+"antarctica_slash_troll": "UTC_02_00_ANTARCTICA_TROLL",
+"arctic_slash_longyearbyen": "UTC_02_00_ARCTIC_LONGYEARBYEN",
+"atlantic_slash_jan_mayen": "UTC_02_00_ATLANTIC_JAN_MAYEN",
+"europe_slash_amsterdam": "UTC_02_00_EUROPE_AMSTERDAM",
+"europe_slash_andorra": "UTC_02_00_EUROPE_ANDORRA",
+"europe_slash_belgrade": "UTC_02_00_EUROPE_BELGRADE",
+"europe_slash_berlin": "UTC_02_00_EUROPE_BERLIN",
+"europe_slash_bratislava": "UTC_02_00_EUROPE_BRATISLAVA",
+"europe_slash_brussels": "UTC_02_00_EUROPE_BRUSSELS",
+"europe_slash_budapest": "UTC_02_00_EUROPE_BUDAPEST",
+"europe_slash_busingen": "UTC_02_00_EUROPE_BUSINGEN",
+"europe_slash_copenhagen": "UTC_02_00_EUROPE_COPENHAGEN",
+"europe_slash_gibraltar": "UTC_02_00_EUROPE_GIBRALTAR",
+"europe_slash_kaliningrad": "UTC_02_00_EUROPE_KALININGRAD",
+"europe_slash_ljubljana": "UTC_02_00_EUROPE_LJUBLJANA",
+"europe_slash_luxembourg": "UTC_02_00_EUROPE_LUXEMBOURG",
+"europe_slash_madrid": "UTC_02_00_EUROPE_MADRID",
+"europe_slash_malta": "UTC_02_00_EUROPE_MALTA",
+"europe_slash_monaco": "UTC_02_00_EUROPE_MONACO",
+"europe_slash_oslo": "UTC_02_00_EUROPE_OSLO",
+"europe_slash_paris": "UTC_02_00_EUROPE_PARIS",
+"europe_slash_podgorica": "UTC_02_00_EUROPE_PODGORICA",
+"poland": "UTC_02_00_EUROPE_POLAND",
+"europe_slash_prague": "UTC_02_00_EUROPE_PRAGUE",
+"europe_slash_rome": "UTC_02_00_EUROPE_ROME",
+"europe_slash_san_marino": "UTC_02_00_EUROPE_SAN_MARINO",
+"europe_slash_sarajevo": "UTC_02_00_EUROPE_SARAJEVO",
+"europe_slash_skopje": "UTC_02_00_EUROPE_SKOPJE",
+"europe_slash_stockholm": "UTC_02_00_EUROPE_STOCKHOLM",
+"europe_slash_tirane": "UTC_02_00_EUROPE_TIRANE",
+"europe_slash_vaduz": "UTC_02_00_EUROPE_VADUZ",
+"europe_slash_vatican": "UTC_02_00_EUROPE_VATICAN",
+"europe_slash_vienna": "UTC_02_00_EUROPE_VIENNA",
+"europe_slash_warsaw": "UTC_02_00_EUROPE_WARSAW",
+"europe_slash_zagreb": "UTC_02_00_EUROPE_ZAGREB",
+"europe_slash_zurich": "UTC_02_00_EUROPE_ZURICH",
+"africa_slash_addis_ababa": "UTC_03_00_AFRICA_ADDIS_ABABA",
+"africa_slash_asmara": "UTC_03_00_AFRICA_ASMARA",
+"africa_slash_asmera": "UTC_03_00_AFRICA_ASMERA",
+"africa_slash_dar_es_salaam": "UTC_03_00_AFRICA_DAR_ES_SALAAM",
+"africa_slash_djibouti": "UTC_03_00_AFRICA_DJIBOUTI",
+"africa_slash_juba": "UTC_03_00_AFRICA_JUBA",
+"africa_slash_kampala": "UTC_03_00_AFRICA_KAMPALA",
+"africa_slash_mogadishu": "UTC_03_00_AFRICA_MOGADISHU",
+"africa_slash_nairobi": "UTC_03_00_AFRICA_NAIROBI",
+"antarctica_slash_syowa": "UTC_03_00_ANTARCTICA_SYOWA",
+"asia_slash_aden": "UTC_03_00_ASIA_ADEN",
+"asia_slash_amman": "UTC_03_00_ASIA_AMMAN",
+"asia_slash_baghdad": "UTC_03_00_ASIA_BAGHDAD",
+"asia_slash_bahrain": "UTC_03_00_ASIA_BAHRAIN",
+"asia_slash_beirut": "UTC_03_00_ASIA_BEIRUT",
+"asia_slash_damascus": "UTC_03_00_ASIA_DAMASCUS",
+"asia_slash_famagusta": "UTC_03_00_ASIA_FAMAGUSTA",
+"asia_slash_gaza": "UTC_03_00_ASIA_GAZA",
+"asia_slash_hebron": "UTC_03_00_ASIA_HEBRON",
+"israel": "UTC_03_00_ASIA_ISRAEL",
+"asia_slash_istanbul": "UTC_03_00_ASIA_ISTANBUL",
+"asia_slash_jerusalem": "UTC_03_00_ASIA_JERUSALEM",
+"asia_slash_kuwait": "UTC_03_00_ASIA_KUWAIT",
+"asia_slash_nicosia": "UTC_03_00_ASIA_NICOSIA",
+"asia_slash_qatar": "UTC_03_00_ASIA_QATAR",
+"asia_slash_riyadh": "UTC_03_00_ASIA_RIYADH",
+"asia_slash_tel_aviv": "UTC_03_00_ASIA_TEL_AVIV",
+"turkey": "UTC_03_00_ASIA_TURKIYE",
+"europe_slash_athens": "UTC_03_00_EUROPE_ATHENS",
+"europe_slash_bucharest": "UTC_03_00_EUROPE_BUCHAREST",
+"europe_slash_chisinau": "UTC_03_00_EUROPE_CHISINAU",
+"europe_slash_helsinki": "UTC_03_00_EUROPE_HELSINKI",
+"europe_slash_istanbul": "UTC_03_00_EUROPE_ISTANBUL",
+"europe_slash_kiev": "UTC_03_00_EUROPE_KYIV",
+"europe_slash_kirov": "UTC_03_00_EUROPE_KIROV",
+"europe_slash_mariehamn": "UTC_03_00_EUROPE_MARIEHAMN",
+"europe_slash_minsk": "UTC_03_00_EUROPE_MINSK",
+"europe_slash_moscow": "UTC_03_00_EUROPE_MOSCOW",
+"europe_slash_nicosia": "UTC_03_00_EUROPE_NICOSIA",
+"europe_slash_riga": "UTC_03_00_EUROPE_RIGA",
+"europe_slash_simferopol": "UTC_03_00_EUROPE_SIMFEROPOL",
+"europe_slash_sofia": "UTC_03_00_EUROPE_SOFIA",
+"europe_slash_tallinn": "UTC_03_00_EUROPE_TALLINN",
+"europe_slash_tiraspol": "UTC_03_00_EUROPE_TIRASPOL",
+"europe_slash_uzhgorod": "UTC_03_00_EUROPE_UZHGOROD",
+"europe_slash_vilnius": "UTC_03_00_EUROPE_VILNIUS",
+"europe_slash_zaporozhye": "UTC_03_00_EUROPE_ZAPORIZHZHIA",
+"indian_slash_antananarivo": "UTC_03_00_INDIAN_ANTANANARIVO",
+"indian_slash_comoro": "UTC_03_00_INDIAN_COMORO",
+"indian_slash_mayotte": "UTC_03_00_INDIAN_MAYOTTE",
+"asia_slash_baku": "UTC_04_00_ASIA_BAKU",
+"asia_slash_dubai": "UTC_04_00_ASIA_DUBAI",
+"asia_slash_muscat": "UTC_04_00_ASIA_MUSCAT",
+"asia_slash_tbilisi": "UTC_04_00_ASIA_TBILISI",
+"asia_slash_yerevan": "UTC_04_00_ASIA_YEREVAN",
+"europe_slash_astrakhan": "UTC_04_00_EUROPE_ASTRAKHAN",
+"europe_slash_samara": "UTC_04_00_EUROPE_SAMARA",
+"europe_slash_saratov": "UTC_04_00_EUROPE_SARATOV",
+"europe_slash_ulyanovsk": "UTC_04_00_EUROPE_ULYANOVSK",
+"europe_slash_volgograd": "UTC_04_00_EUROPE_VOLGOGRAD",
+"indian_slash_mahe": "UTC_04_00_INDIAN_MAHE",
+"indian_slash_mauritius": "UTC_04_00_INDIAN_MAURITIUS",
+"indian_slash_reunion": "UTC_04_00_INDIAN_REUNION",
+"iran": "UTC_04_30_ASIA_IRAN",
+"asia_slash_kabul": "UTC_04_30_ASIA_KABUL",
+"asia_slash_tehran": "UTC_04_30_ASIA_TEHRAN",
+"antarctica_slash_mawson": "UTC_05_00_ANTARCTICA_MAWSON",
+"asia_slash_aqtau": "UTC_05_00_ASIA_AQTAU",
+"asia_slash_aqtobe": "UTC_05_00_ASIA_AQTOBE",
+"asia_slash_ashgabat": "UTC_05_00_ASIA_ASHGABAT",
+"asia_slash_ashkhabad": "UTC_05_00_ASIA_ASHKHABAD",
+"asia_slash_atyrau": "UTC_05_00_ASIA_ATYRAU",
+"asia_slash_dushanbe": "UTC_05_00_ASIA_DUSHANBE",
+"asia_slash_karachi": "UTC_05_00_ASIA_KARACHI",
+"asia_slash_oral": "UTC_05_00_ASIA_ORAL",
+"asia_slash_samarkand": "UTC_05_00_ASIA_SAMARKAND",
+"asia_slash_tashkent": "UTC_05_00_ASIA_TASHKENT",
+"asia_slash_yekaterinburg": "UTC_05_00_ASIA_YEKATERINBURG",
+"indian_slash_kerguelen": "UTC_05_00_INDIAN_KERGUELEN",
+"indian_slash_maldives": "UTC_05_00_INDIAN_MALDIVES",
+"asia_slash_calcutta": "UTC_05_30_ASIA_CALCUTTA",
+"asia_slash_colombo": "UTC_05_30_ASIA_COLOMBO",
+"asia_slash_kolkata": "UTC_05_30_ASIA_KOLKATA",
+"asia_slash_kathmandu": "UTC_05_45_ASIA_KATHMANDU",
+"asia_slash_katmandu": "UTC_05_45_ASIA_KATMANDU",
+"antarctica_slash_vostok": "UTC_06_00_ANTARCTICA_VOSTOK",
+"asia_slash_almaty": "UTC_06_00_ASIA_ALMATY",
+"asia_slash_bishkek": "UTC_06_00_ASIA_BISHKEK",
+"asia_slash_dacca": "UTC_06_00_ASIA_DACCA",
+"asia_slash_dhaka": "UTC_06_00_ASIA_DHAKA",
+"asia_slash_kashgar": "UTC_06_00_ASIA_KASHGAR",
+"asia_slash_omsk": "UTC_06_00_ASIA_OMSK",
+"asia_slash_qyzylorda": "UTC_06_00_ASIA_QYZYLORDA",
+"asia_slash_thimbu": "UTC_06_00_ASIA_THIMBU",
+"asia_slash_thimphu": "UTC_06_00_ASIA_THIMPHU",
+"asia_slash_urumqi": "UTC_06_00_ASIA_URUMQI",
+"indian_slash_chagos": "UTC_06_00_INDIAN_CHAGOS",
+"asia_slash_rangoon": "UTC_06_30_ASIA_RANGOON",
+"asia_slash_yangon": "UTC_06_30_ASIA_YANGON",
+"indian_slash_cocos": "UTC_06_30_INDIAN_COCOS",
+"antarctica_slash_davis": "UTC_07_00_ANTARCTICA_DAVIS",
+"asia_slash_bangkok": "UTC_07_00_ASIA_BANGKOK",
+"asia_slash_barnaul": "UTC_07_00_ASIA_BARNAUL",
+"asia_slash_ho_chi_minh": "UTC_07_00_ASIA_HO_CHI_MINH",
+"asia_slash_hovd": "UTC_07_00_ASIA_HOVD",
+"asia_slash_jakarta": "UTC_07_00_ASIA_JAKARTA",
+"asia_slash_krasnoyarsk": "UTC_07_00_ASIA_KRASNOYARSK",
+"asia_slash_novokuznetsk": "UTC_07_00_ASIA_NOVOKUZNETSK",
+"asia_slash_novosibirsk": "UTC_07_00_ASIA_NOVOSIBIRSK",
+"asia_slash_phnom_penh": "UTC_07_00_ASIA_PHNOM_PENH",
+"asia_slash_pontianak": "UTC_07_00_ASIA_PONTIANAK",
+"asia_slash_saigon": "UTC_07_00_ASIA_SAIGON",
+"asia_slash_tomsk": "UTC_07_00_ASIA_TOMSK",
+"asia_slash_vientiane": "UTC_07_00_ASIA_VIENTIANE",
+"indian_slash_christmas": "UTC_07_00_INDIAN_CHRISTMAS",
+"antarctica_slash_casey": "UTC_08_00_ANTARCTICA_CASEY",
+"asia_slash_brunei": "UTC_08_00_ASIA_BRUNEI",
+"asia_slash_choibalsan": "UTC_08_00_ASIA_CHOIBALSAN",
+"asia_slash_chongqing": "UTC_08_00_ASIA_CHONGQING",
+"asia_slash_chungking": "UTC_08_00_ASIA_CHUNGKING",
+"asia_slash_harbin": "UTC_08_00_ASIA_HARBIN",
+"asia_slash_hong_kong": "UTC_08_00_ASIA_HONG_KONG",
+"asia_slash_irkutsk": "UTC_08_00_ASIA_IRKUTSK",
+"asia_slash_kuala_lumpur": "UTC_08_00_ASIA_KUALA_LUMPUR",
+"asia_slash_kuching": "UTC_08_00_ASIA_KUCHING",
+"asia_slash_macao": "UTC_08_00_ASIA_MACAO",
+"asia_slash_macau": "UTC_08_00_ASIA_MACAU",
+"asia_slash_makassar": "UTC_08_00_ASIA_MAKASSAR",
+"asia_slash_manila": "UTC_08_00_ASIA_MANILA",
+"asia_slash_shanghai": "UTC_08_00_ASIA_SHANGHAI",
+"asia_slash_singapore": "UTC_08_00_ASIA_SINGAPORE",
+"asia_slash_taipei": "UTC_08_00_ASIA_TAIPEI",
+"asia_slash_ujung_pandang": "UTC_08_00_ASIA_UJUNG_PANDANG",
+"asia_slash_ulaanbaatar": "UTC_08_00_ASIA_ULAANBAATAR",
+"asia_slash_ulan_bator": "UTC_08_00_ASIA_ULAN_BATOR",
+"australia_slash_perth": "UTC_08_00_AUSTRALIA_PERTH",
+"australia_slash_west": "UTC_08_00_AUSTRALIA_WEST",
+"australia_slash_eucla": "UTC_08_45_AUSTRALIA_EUCLA",
+"asia_slash_chita": "UTC_09_00_ASIA_CHITA",
+"asia_slash_dili": "UTC_09_00_ASIA_DILI",
+"japan": "UTC_09_00_ASIA_JAPAN",
+"asia_slash_jayapura": "UTC_09_00_ASIA_JAYAPURA",
+"asia_slash_khandyga": "UTC_09_00_ASIA_KHANDYGA",
+"asia_slash_pyongyang": "UTC_09_00_ASIA_PYONGYANG",
+"asia_slash_seoul": "UTC_09_00_ASIA_SEOUL",
+"asia_slash_tokyo": "UTC_09_00_ASIA_TOKYO",
+"asia_slash_yakutsk": "UTC_09_00_ASIA_YAKUTSK",
+"pacific_slash_palau": "UTC_09_00_PACIFIC_PALAU",
+"australia_slash_adelaide": "UTC_09_30_AUSTRALIA_ADELAIDE",
+"australia_slash_broken_hill": "UTC_09_30_AUSTRALIA_BROKEN_HILL",
+"australia_slash_darwin": "UTC_09_30_AUSTRALIA_DARWIN",
+"australia_slash_north": "UTC_09_30_AUSTRALIA_NORTH",
+"australia_slash_south": "UTC_09_30_AUSTRALIA_SOUTH",
+"australia_slash_yancowinna": "UTC_09_30_AUSTRALIA_YANCOWINNA",
+"antarctica_slash_dumontdurville": "UTC_10_00_ANTARCTICA_DUMONTDURVILLE",
+"asia_slash_ust_hyphen_nera": "UTC_10_00_ASIA_UST_NERA",
+"asia_slash_vladivostok": "UTC_10_00_ASIA_VLADIVOSTOK",
+"australia_slash_act": "UTC_10_00_AUSTRALIA_ACT",
+"australia_slash_brisbane": "UTC_10_00_AUSTRALIA_BRISBANE",
+"australia_slash_canberra": "UTC_10_00_AUSTRALIA_CANBERRA",
+"australia_slash_currie": "UTC_10_00_AUSTRALIA_CURRIE",
+"australia_slash_hobart": "UTC_10_00_AUSTRALIA_HOBART",
+"australia_slash_lindeman": "UTC_10_00_AUSTRALIA_LINDEMAN",
+"australia_slash_melbourne": "UTC_10_00_AUSTRALIA_MELBOURNE",
+"australia_slash_nsw": "UTC_10_00_AUSTRALIA_NSW",
+"australia_slash_queensland": "UTC_10_00_AUSTRALIA_QUEENSLAND",
+"australia_slash_sydney": "UTC_10_00_AUSTRALIA_SYDNEY",
+"australia_slash_tasmania": "UTC_10_00_AUSTRALIA_TASMANIA",
+"australia_slash_victoria": "UTC_10_00_AUSTRALIA_VICTORIA",
+"pacific_slash_chuuk": "UTC_10_00_PACIFIC_CHUUK",
+"pacific_slash_guam": "UTC_10_00_PACIFIC_GUAM",
+"pacific_slash_port_moresby": "UTC_10_00_PACIFIC_PORT_MORESBY",
+"pacific_slash_saipan": "UTC_10_00_PACIFIC_SAIPAN",
+"pacific_slash_truk": "UTC_10_00_PACIFIC_TRUK",
+"pacific_slash_yap": "UTC_10_00_PACIFIC_YAP",
+"australia_slash_lhi": "UTC_10_30_AUSTRALIA_LHI",
+"australia_slash_lord_howe": "UTC_10_30_AUSTRALIA_LORD_HOWE",
+"antarctica_slash_macquarie": "UTC_11_00_ANTARCTICA_MACQUARIE",
+"asia_slash_magadan": "UTC_11_00_ASIA_MAGADAN",
+"asia_slash_sakhalin": "UTC_11_00_ASIA_SAKHALIN",
+"asia_slash_srednekolymsk": "UTC_11_00_ASIA_SREDNEKOLYMSK",
+"pacific_slash_bougainville": "UTC_11_00_PACIFIC_BOUGAINVILLE",
+"pacific_slash_efate": "UTC_11_00_PACIFIC_EFATE",
+"pacific_slash_guadalcanal": "UTC_11_00_PACIFIC_GUADALCANAL",
+"pacific_slash_kosrae": "UTC_11_00_PACIFIC_KOSRAE",
+"pacific_slash_norfolk": "UTC_11_00_PACIFIC_NORFOLK",
+"pacific_slash_noumea": "UTC_11_00_PACIFIC_NOUMEA",
+"pacific_slash_pohnpei": "UTC_11_00_PACIFIC_POHNPEI",
+"pacific_slash_ponape": "UTC_11_00_PACIFIC_PONAPE",
+"antarctica_slash_mcmurdo": "UTC_12_00_ANTARCTICA_MCMURDO",
+"antarctica_slash_south_pole": "UTC_12_00_ANTARCTICA_SOUTH_POLE",
+"asia_slash_anadyr": "UTC_12_00_ASIA_ANADYR",
+"asia_slash_kamchatka": "UTC_12_00_ASIA_KAMCHATKA",
+"pacific_slash_auckland": "UTC_12_00_PACIFIC_AUCKLAND",
+"pacific_slash_fiji": "UTC_12_00_PACIFIC_FIJI",
+"pacific_slash_funafuti": "UTC_12_00_PACIFIC_FUNAFUTI",
+"kwajalein": "UTC_12_00_PACIFIC_KWAJALEIN",
+"pacific_slash_majuro": "UTC_12_00_PACIFIC_MAJURO",
+"pacific_slash_nauru": "UTC_12_00_PACIFIC_NAURU",
+"pacific_slash_tarawa": "UTC_12_00_PACIFIC_TARAWA",
+"pacific_slash_wake": "UTC_12_00_PACIFIC_WAKE",
+"pacific_slash_wallis": "UTC_12_00_PACIFIC_WALLIS",
+"pacific_slash_chatham": "UTC_12_45_PACIFIC_CHATHAM",
+"pacific_slash_apia": "UTC_13_00_PACIFIC_APIA",
+"pacific_slash_enderbury": "UTC_13_00_PACIFIC_ENDERBURY",
+"pacific_slash_fakaofo": "UTC_13_00_PACIFIC_FAKAOFO",
+"pacific_slash_tongatapu": "UTC_13_00_PACIFIC_TONGATAPU",
+"pacific_slash_kiritimati": "UTC_14_00_PACIFIC_KIRITIMATI"
+},
+"count": 673,
+"exists": true
+},
+{
+"hs": "hs_state_code",
+"name": "hsStateCode",
+"type": "TEXT",
+"label": "State/Region Code (HS)",
+"options": null,
+"vmap": null,
+"count": 361,
+"exists": true
+},
+{
+"hs": "country",
+"name": "hsCountry",
+"type": "TEXT",
+"label": "Country/Region (HS)",
+"options": null,
+"vmap": null,
+"count": 193,
+"exists": true
+},
+{
+"hs": "seniority",
+"name": "hsSeniority",
+"type": "TEXT",
+"label": "Seniority (HS)",
+"options": null,
+"vmap": null,
+"count": 193,
+"exists": true
+},
+{
+"hs": "state",
+"name": "hsState",
+"type": "TEXT",
+"label": "State/Region (HS)",
+"options": null,
+"vmap": null,
+"count": 193,
+"exists": true
+},
+{
+"hs": "industry",
+"name": "hsIndustry",
+"type": "TEXT",
+"label": "Industry (HS)",
+"options": null,
+"vmap": null,
+"count": 192,
+"exists": true
+},
+{
+"hs": "first_conversion_date",
+"name": "hsFirstConversionDate",
+"type": "DATE_TIME",
+"label": "First Conversion Date (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "first_conversion_event_name",
+"name": "hsFirstConversionEventName",
+"type": "TEXT",
+"label": "First Conversion (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_analytics_first_url",
+"name": "hsAnalyticsFirstUrl",
+"type": "TEXT",
+"label": "First Page Seen (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_analytics_first_visit_timestamp",
+"name": "hsAnalyticsFirstVisitTimestamp",
+"type": "DATE_TIME",
+"label": "Time of First Session (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_analytics_last_timestamp",
+"name": "hsAnalyticsLastTimestamp",
+"type": "DATE_TIME",
+"label": "Time Last Seen (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_analytics_last_url",
+"name": "hsAnalyticsLastUrl",
+"type": "TEXT",
+"label": "Last Page Seen (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_analytics_last_visit_timestamp",
+"name": "hsAnalyticsLastVisitTimestamp",
+"type": "DATE_TIME",
+"label": "Time of Last Session (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_calculated_form_submissions",
+"name": "hsCalculatedFormSubmissions",
+"type": "TEXT",
+"label": "The 800 most recent form submissions for a contact (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "hs_ip_timezone",
+"name": "hsIpTimezone",
+"type": "TEXT",
+"label": "IP Timezone (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "ip_country",
+"name": "hsIpCountry",
+"type": "TEXT",
+"label": "IP Country (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "ip_country_code",
+"name": "hsIpCountryCode",
+"type": "TEXT",
+"label": "IP Country Code (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "recent_conversion_date",
+"name": "hsRecentConversionDate",
+"type": "DATE_TIME",
+"label": "Recent Conversion Date (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "recent_conversion_event_name",
+"name": "hsRecentConversionEventName",
+"type": "TEXT",
+"label": "Recent Conversion (HS)",
+"options": null,
+"vmap": null,
+"count": 141,
+"exists": true
+},
+{
+"hs": "ip_state",
+"name": "hsIpState",
+"type": "TEXT",
+"label": "IP State/Region (HS)",
+"options": null,
+"vmap": null,
+"count": 137,
+"exists": true
+},
+{
+"hs": "ip_state_code",
+"name": "hsIpStateCode",
+"type": "TEXT",
+"label": "IP State Code/Region Code (HS)",
+"options": null,
+"vmap": null,
+"count": 136,
+"exists": true
+},
+{
+"hs": "hs_last_sales_activity_date",
+"name": "hsLastSalesActivityDate",
+"type": "DATE_TIME",
+"label": "last sales activity date old (HS)",
+"options": null,
+"vmap": null,
+"count": 129,
+"exists": true
+},
+{
+"hs": "hs_last_sales_activity_timestamp",
+"name": "hsLastSalesActivityTimestamp",
+"type": "DATE_TIME",
+"label": "Last Engagement Date (HS)",
+"options": null,
+"vmap": null,
+"count": 129,
+"exists": true
+},
+{
+"hs": "hs_last_sales_activity_type",
+"name": "hsLastSalesActivityType",
+"type": "SELECT",
+"label": "Last Engagement Type (HS)",
+"options": [
+{
+"label": "Company Website Visit",
+"value": "COMPANY_WEBSITE_VISIT",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Document View",
+"value": "DOCUMENT_VIEW",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email Click",
+"value": "EMAIL_CLICK",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Email Open",
+"value": "EMAIL_OPEN",
+"color": "green",
+"position": 3
+},
+{
+"label": "Email Reply",
+"value": "EMAIL_REPLY",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Form Submitted",
+"value": "FORM_SUBMITTED",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Meeting Booked",
+"value": "MEETING_BOOKED",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Website Visit",
+"value": "WEBSITE_VISIT",
+"color": "red",
+"position": 7
+}
+],
+"vmap": {
+"COMPANYPROSPECTS_REVISIT": "COMPANY_WEBSITE_VISIT",
+"PRESENTATION_REVISIT": "DOCUMENT_VIEW",
+"EMAIL_CLICK": "EMAIL_CLICK",
+"EMAIL_OPEN": "EMAIL_OPEN",
+"EMAIL_REPLY": "EMAIL_REPLY",
+"FORM_SUBMITTED": "FORM_SUBMITTED",
+"MEETING_BOOKED": "MEETING_BOOKED",
+"HUBSPOT_REVISIT": "WEBSITE_VISIT"
+},
+"count": 129,
+"exists": true
+},
+{
+"hs": "ip_city",
+"name": "hsIpCity",
+"type": "TEXT",
+"label": "IP City (HS)",
+"options": null,
+"vmap": null,
+"count": 125,
+"exists": true
+},
+{
+"hs": "engagements_last_meeting_booked",
+"name": "hsEngagementsLastMeetingBooked",
+"type": "DATE_TIME",
+"label": "Date of last meeting booked in meetings tool",
+"options": null,
+"vmap": null,
+"count": 120,
+"exists": false
+},
+{
+"hs": "hs_v2_date_entered_salesqualifiedlead",
+"name": "hsV2DateEnteredSalesqualifiedlead",
+"type": "DATE_TIME",
+"label": "Date entered \"Sales Qualified Lead (Lifecycle Stage Pi (HS)",
+"options": null,
+"vmap": null,
+"count": 99,
+"exists": true
+},
+{
+"hs": "closedate",
+"name": "hsClosedate",
+"type": "DATE_TIME",
+"label": "Close Date (HS)",
+"options": null,
+"vmap": null,
+"count": 97,
+"exists": true
+},
+{
+"hs": "days_to_close",
+"name": "hsDaysToClose",
+"type": "NUMBER",
+"label": "Days To Close",
+"options": null,
+"vmap": null,
+"count": 97,
+"exists": false
+},
+{
+"hs": "hs_time_between_contact_creation_and_deal_close",
+"name": "hsTimeBetweenContactCreationAndDealClose",
+"type": "NUMBER",
+"label": "Time between contact creation and deal close (HS)",
+"options": null,
+"vmap": null,
+"count": 97,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_customer",
+"name": "hsV2DateEnteredCustomer",
+"type": "DATE_TIME",
+"label": "Date entered \"Customer (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 97,
+"exists": true
+},
+{
+"hs": "recent_deal_close_date",
+"name": "hsRecentDealCloseDate",
+"type": "DATE_TIME",
+"label": "Recent Deal Close Date (HS)",
+"options": null,
+"vmap": null,
+"count": 96,
+"exists": true
+},
+{
+"hs": "hs_time_to_move_from_lead_to_customer",
+"name": "hsTimeToMoveFromLeadToCustomer",
+"type": "NUMBER",
+"label": "Time to move from lead to customer (HS)",
+"options": null,
+"vmap": null,
+"count": 95,
+"exists": true
+},
+{
+"hs": "recent_deal_amount",
+"name": "hsRecentDealAmount",
+"type": "NUMBER",
+"label": "Recent Deal Amount (HS)",
+"options": null,
+"vmap": null,
+"count": 87,
+"exists": true
+},
+{
+"hs": "total_revenue",
+"name": "hsTotalRevenue",
+"type": "NUMBER",
+"label": "Total Revenue (HS)",
+"options": null,
+"vmap": null,
+"count": 87,
+"exists": true
+},
+{
+"hs": "currentlyinworkflow",
+"name": "hsCurrentlyinworkflow",
+"type": "SELECT",
+"label": "Currently in workflow (discontinued) (HS)",
+"options": [
+{
+"label": "True",
+"value": "TRUE",
+"color": "gray",
+"position": 0
+},
+{
+"label": "False",
+"value": "FALSE",
+"color": "sky",
+"position": 1
+}
+],
+"vmap": {
+"true": "TRUE",
+"false": "FALSE"
+},
+"count": 53,
+"exists": true
+},
+{
+"hs": "hs_v2_cumulative_time_in_opportunity",
+"name": "hsV2CumulativeTimeInOpportunity",
+"type": "NUMBER",
+"label": "Cumulative time in \"Opportunity (Lifecycle Stage Pipel (HS)",
+"options": null,
+"vmap": null,
+"count": 49,
+"exists": true
+},
+{
+"hs": "hs_v2_date_exited_opportunity",
+"name": "hsV2DateExitedOpportunity",
+"type": "DATE_TIME",
+"label": "Date exited \"Opportunity (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 49,
+"exists": true
+},
+{
+"hs": "hs_v2_latest_time_in_opportunity",
+"name": "hsV2LatestTimeInOpportunity",
+"type": "NUMBER",
+"label": "Latest time in \"Opportunity (Lifecycle Stage Pipeline) (HS)",
+"options": null,
+"vmap": null,
+"count": 49,
+"exists": true
+},
+{
+"hs": "hs_analytics_last_referrer",
+"name": "hsAnalyticsLastReferrer",
+"type": "TEXT",
+"label": "Last Referring Site (HS)",
+"options": null,
+"vmap": null,
+"count": 47,
+"exists": true
+},
+{
+"hs": "hs_time_to_move_from_opportunity_to_customer",
+"name": "hsTimeToMoveFromOpportunityToCustomer",
+"type": "NUMBER",
+"label": "Time to move from opportunity to customer (HS)",
+"options": null,
+"vmap": null,
+"count": 45,
+"exists": true
+},
+{
+"hs": "hs_analytics_first_referrer",
+"name": "hsAnalyticsFirstReferrer",
+"type": "TEXT",
+"label": "First Referring Site (HS)",
+"options": null,
+"vmap": null,
+"count": 42,
+"exists": true
+},
+{
+"hs": "hs_lead_status",
+"name": "hsLeadStatus",
+"type": "SELECT",
+"label": "Lead Status (HS)",
+"options": [
+{
+"label": "New",
+"value": "NEW",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Open",
+"value": "OPEN",
+"color": "sky",
+"position": 1
+},
+{
+"label": "In Progress",
+"value": "IN_PROGRESS",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Open Deal",
+"value": "OPEN_DEAL",
+"color": "green",
+"position": 3
+},
+{
+"label": "Unqualified",
+"value": "UNQUALIFIED",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Attempted to Contact",
+"value": "ATTEMPTED_TO_CONTACT",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Connected",
+"value": "CONNECTED",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Bad Timing",
+"value": "BAD_TIMING",
+"color": "red",
+"position": 7
+}
+],
+"vmap": {
+"NEW": "NEW",
+"OPEN": "OPEN",
+"IN_PROGRESS": "IN_PROGRESS",
+"OPEN_DEAL": "OPEN_DEAL",
+"UNQUALIFIED": "UNQUALIFIED",
+"ATTEMPTED_TO_CONTACT": "ATTEMPTED_TO_CONTACT",
+"CONNECTED": "CONNECTED",
+"BAD_TIMING": "BAD_TIMING"
+},
+"count": 31,
+"exists": true
+},
+{
+"hs": "hs_email_hard_bounce_reason_enum",
+"name": "hsEmailHardBounceReasonEnum",
+"type": "SELECT",
+"label": "Email hard bounce reason",
+"options": [
+{
+"label": "Content",
+"value": "CONTENT",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Mailbox full",
+"value": "MAILBOX_FULL",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Other",
+"value": "OTHER",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Policy",
+"value": "POLICY",
+"color": "green",
+"position": 3
+},
+{
+"label": "Spam",
+"value": "SPAM",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Unknown user",
+"value": "UNKNOWN_USER",
+"color": "yellow",
+"position": 5
+}
+],
+"vmap": {
+"CONTENT": "CONTENT",
+"MAILBOX_FULL": "MAILBOX_FULL",
+"OTHER": "OTHER",
+"POLICY": "POLICY",
+"SPAM": "SPAM",
+"UNKNOWN_USER": "UNKNOWN_USER"
+},
+"count": 20,
+"exists": false
+},
+{
+"hs": "annualrevenue",
+"name": "hsAnnualrevenue",
+"type": "TEXT",
+"label": "Annual Revenue (HS)",
+"options": null,
+"vmap": null,
+"count": 15,
+"exists": true
+},
+{
+"hs": "hs_calculated_mobile_number",
+"name": "hsCalculatedMobileNumber",
+"type": "TEXT",
+"label": "Calculated Mobile Number in International Format (HS)",
+"options": null,
+"vmap": null,
+"count": 12,
+"exists": true
+},
+{
+"hs": "engagements_last_meeting_booked_campaign",
+"name": "hsEngagementsLastMeetingBookedCampaign",
+"type": "TEXT",
+"label": "Campaign of last booking in meetings tool (HS)",
+"options": null,
+"vmap": null,
+"count": 11,
+"exists": true
+},
+{
+"hs": "engagements_last_meeting_booked_medium",
+"name": "hsEngagementsLastMeetingBookedMedium",
+"type": "TEXT",
+"label": "Medium of last booking in meetings tool (HS)",
+"options": null,
+"vmap": null,
+"count": 11,
+"exists": true
+},
+{
+"hs": "engagements_last_meeting_booked_source",
+"name": "hsEngagementsLastMeetingBookedSource",
+"type": "TEXT",
+"label": "Source of last booking in meetings tool (HS)",
+"options": null,
+"vmap": null,
+"count": 11,
+"exists": true
+},
+{
+"hs": "linkedinbio",
+"name": "hsLinkedinbio",
+"type": "TEXT",
+"label": "LinkedIn Bio (HS)",
+"options": null,
+"vmap": null,
+"count": 10,
+"exists": true
+},
+{
+"hs": "hs_facebook_click_id",
+"name": "hsFacebookClickId",
+"type": "TEXT",
+"label": "Facebook Click ID (HS)",
+"options": null,
+"vmap": null,
+"count": 10,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_other",
+"name": "hsV2DateEnteredOther",
+"type": "DATE_TIME",
+"label": "Date entered \"Other (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 8,
+"exists": true
+},
+{
+"hs": "hs_additional_emails",
+"name": "hsAdditionalEmails",
+"type": "TEXT",
+"label": "Additional email addresses (HS)",
+"options": null,
+"vmap": null,
+"count": 6,
+"exists": true
+},
+{
+"hs": "hs_notes_next_activity_type",
+"name": "hsNotesNextActivityType",
+"type": "SELECT",
+"label": "Next Activity Type",
+"options": [
+{
+"label": "Call",
+"value": "CALL",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Conversation session",
+"value": "CONVERSATION_SESSION",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Email reply from contact",
+"value": "EMAIL_REPLY_FROM_CONTACT",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Email sent to contact",
+"value": "EMAIL_SENT_TO_CONTACT",
+"color": "green",
+"position": 3
+},
+{
+"label": "Forwarded email",
+"value": "FORWARDED_EMAIL",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "LinkedIn message",
+"value": "LINKEDIN_MESSAGE",
+"color": "yellow",
+"position": 5
+},
+{
+"label": "Meeting",
+"value": "MEETING",
+"color": "orange",
+"position": 6
+},
+{
+"label": "Note",
+"value": "NOTE",
+"color": "red",
+"position": 7
+},
+{
+"label": "Postal mail",
+"value": "POSTAL_MAIL",
+"color": "pink",
+"position": 8
+},
+{
+"label": "Publishing task",
+"value": "PUBLISHING_TASK",
+"color": "purple",
+"position": 9
+},
+{
+"label": "SMS",
+"value": "SMS",
+"color": "gray",
+"position": 10
+},
+{
+"label": "Task",
+"value": "TASK",
+"color": "sky",
+"position": 11
+},
+{
+"label": "WhatsApp",
+"value": "WHATSAPP",
+"color": "blue",
+"position": 12
+}
+],
+"vmap": {
+"CALL": "CALL",
+"CONVERSATION_SESSION": "CONVERSATION_SESSION",
+"INCOMING_EMAIL": "EMAIL_REPLY_FROM_CONTACT",
+"EMAIL": "EMAIL_SENT_TO_CONTACT",
+"FORWARDED_EMAIL": "FORWARDED_EMAIL",
+"LINKEDIN_MESSAGE": "LINKEDIN_MESSAGE",
+"MEETING": "MEETING",
+"NOTE": "NOTE",
+"POSTAL_MAIL": "POSTAL_MAIL",
+"PUBLISHING_TASK": "PUBLISHING_TASK",
+"SMS": "SMS",
+"TASK": "TASK",
+"WHATS_APP": "WHATSAPP"
+},
+"count": 6,
+"exists": false
+},
+{
+"hs": "notes_next_activity_date",
+"name": "hsNotesNextActivityDate",
+"type": "DATE_TIME",
+"label": "Next Activity Date (HS)",
+"options": null,
+"vmap": null,
+"count": 6,
+"exists": true
+},
+{
+"hs": "hs_v2_cumulative_time_in_salesqualifiedlead",
+"name": "hsV2CumulativeTimeInSalesqualifiedlead",
+"type": "NUMBER",
+"label": "Cumulative time in \"Sales Qualified Lead (Lifecycle St (HS)",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": true
+},
+{
+"hs": "hs_v2_date_exited_salesqualifiedlead",
+"name": "hsV2DateExitedSalesqualifiedlead",
+"type": "DATE_TIME",
+"label": "Date exited \"Sales Qualified Lead (Lifecycle Stage Pip (HS)",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": true
+},
+{
+"hs": "hs_v2_latest_time_in_salesqualifiedlead",
+"name": "hsV2LatestTimeInSalesqualifiedlead",
+"type": "NUMBER",
+"label": "Latest time in \"Sales Qualified Lead (Lifecycle Stage  (HS)",
+"options": null,
+"vmap": null,
+"count": 4,
+"exists": true
+},
+{
+"hs": "company",
+"name": "hsCompany",
+"type": "TEXT",
+"label": "Company Name (HS)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": true
+},
+{
+"hs": "website",
+"name": "hsWebsite",
+"type": "TEXT",
+"label": "Website URL (HS)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": true
+},
+{
+"hs": "hs_v2_cumulative_time_in_marketingqualifiedlead",
+"name": "hsV2CumulativeTimeInMarketingqualifiedlead",
+"type": "NUMBER",
+"label": "Cumulative time in \"Marketing Qualified Lead (Lifecycl (HS)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_marketingqualifiedlead",
+"name": "hsV2DateEnteredMarketingqualifiedlead",
+"type": "DATE_TIME",
+"label": "Date entered \"Marketing Qualified Lead (Lifecycle Stag (HS)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": true
+},
+{
+"hs": "hs_v2_date_exited_marketingqualifiedlead",
+"name": "hsV2DateExitedMarketingqualifiedlead",
+"type": "DATE_TIME",
+"label": "Date exited \"Marketing Qualified Lead (Lifecycle Stage (HS)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": true
+},
+{
+"hs": "hs_v2_latest_time_in_marketingqualifiedlead",
+"name": "hsV2LatestTimeInMarketingqualifiedlead",
+"type": "NUMBER",
+"label": "Latest time in \"Marketing Qualified Lead (Lifecycle St (HS)",
+"options": null,
+"vmap": null,
+"count": 2,
+"exists": true
+},
+{
+"hs": "twitterhandle",
+"name": "hsTwitterhandle",
+"type": "TEXT",
+"label": "Twitter Username (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "twitterprofilephoto",
+"name": "hsTwitterprofilephoto",
+"type": "TEXT",
+"label": "Twitter Profile Photo (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_whatsapp_phone_number",
+"name": "hsWhatsappPhoneNumber",
+"type": "TEXT",
+"label": "WhatsApp Phone Number (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_time_to_move_from_marketingqualifiedlead_to_customer",
+"name": "hsTimeToMoveFromMarketingqualifiedleadToCustomer",
+"type": "NUMBER",
+"label": "Time to move from marketing qualified lead to customer (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_time_to_move_from_salesqualifiedlead_to_customer",
+"name": "hsTimeToMoveFromSalesqualifiedleadToCustomer",
+"type": "NUMBER",
+"label": "Time to move from sales qualified lead to customer (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_calculated_merged_vids",
+"name": "hsCalculatedMergedVids",
+"type": "TEXT",
+"label": "Merged vids with timestamps of a contact (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_time_to_move_from_subscriber_to_customer",
+"name": "hsTimeToMoveFromSubscriberToCustomer",
+"type": "NUMBER",
+"label": "Time to move from subscriber to customer (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_v2_cumulative_time_in_subscriber",
+"name": "hsV2CumulativeTimeInSubscriber",
+"type": "NUMBER",
+"label": "Cumulative time in \"Subscriber (Lifecycle Stage Pipeli (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_subscriber",
+"name": "hsV2DateEnteredSubscriber",
+"type": "DATE_TIME",
+"label": "Date entered \"Subscriber (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_v2_date_exited_subscriber",
+"name": "hsV2DateExitedSubscriber",
+"type": "DATE_TIME",
+"label": "Date exited \"Subscriber (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_v2_latest_time_in_subscriber",
+"name": "hsV2LatestTimeInSubscriber",
+"type": "NUMBER",
+"label": "Latest time in \"Subscriber (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_legal_basis",
+"name": "hsLegalBasis",
+"type": "MULTI_SELECT",
+"label": "Legal basis for processing contact's data (HS)",
+"options": [
+{
+"label": "Legitimate interest - Lead",
+"value": "LEGITIMATE_INTEREST_LEAD",
+"color": "gray",
+"position": 0
+},
+{
+"label": "Legitimate interest - Customer",
+"value": "LEGITIMATE_INTEREST_CUSTOMER",
+"color": "sky",
+"position": 1
+},
+{
+"label": "Legitimate interest - Other",
+"value": "LEGITIMATE_INTEREST_OTHER",
+"color": "blue",
+"position": 2
+},
+{
+"label": "Performance of a contract",
+"value": "PERFORMANCE_OF_A_CONTRACT",
+"color": "green",
+"position": 3
+},
+{
+"label": "Freely given consent from contact",
+"value": "FREELY_GIVEN_CONSENT_FROM_CONTACT",
+"color": "turquoise",
+"position": 4
+},
+{
+"label": "Not applicable",
+"value": "NOT_APPLICABLE",
+"color": "yellow",
+"position": 5
+}
+],
+"vmap": {
+"Legitimate interest – prospect/lead": "LEGITIMATE_INTEREST_LEAD",
+"Legitimate interest – existing customer": "LEGITIMATE_INTEREST_CUSTOMER",
+"Legitimate interest - other": "LEGITIMATE_INTEREST_OTHER",
+"Performance of a contract": "PERFORMANCE_OF_A_CONTRACT",
+"Freely given consent from contact": "FREELY_GIVEN_CONSENT_FROM_CONTACT",
+"Not applicable": "NOT_APPLICABLE"
+},
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_v2_date_entered_evangelist",
+"name": "hsV2DateEnteredEvangelist",
+"type": "DATE_TIME",
+"label": "Date entered \"Evangelist (Lifecycle Stage Pipeline)\" (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "ip_zipcode",
+"name": "hsIpZipcode",
+"type": "TEXT",
+"label": "IP Zipcode (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+},
+{
+"hs": "hs_email_bad_address",
+"name": "hsEmailBadAddress",
+"type": "BOOLEAN",
+"label": "Invalid email address (HS)",
+"options": null,
+"vmap": null,
+"count": 1,
+"exists": true
+}
+]

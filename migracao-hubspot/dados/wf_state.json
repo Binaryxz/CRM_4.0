@@ -232,5 +232,157 @@
   "hubspotEnabled": false,
   "active": false,
   "steps": 5
+ },
+ "1718264368": {
+  "workflowId": "56c9118e-f02e-43d2-bd27-0c6b50f4d409",
+  "versionId": "cd399bbe-1260-4056-9709-25d771c3439a",
+  "name": "[HubSpot] Vendas - Disparo Mensal (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1720279931": {
+  "workflowId": "31dbeabc-214e-457f-83a5-ac643def1be5",
+  "versionId": "6edf5594-aef7-452e-b94d-aee55f5c508f",
+  "name": "[HubSpot] Vendas - Disparo Trimestral (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1720279935": {
+  "workflowId": "35ccec45-84f2-4c18-947a-10d13308e48d",
+  "versionId": "0b06e4bd-7ff4-4741-adb6-956268124d70",
+  "name": "[HubSpot] Vendas - Disparo Semestral (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1720279936": {
+  "workflowId": "d758034e-8fd3-4b5d-b9b6-4f080343037a",
+  "versionId": "a79ea676-d7e9-4ea4-9316-a5b73ee20058",
+  "name": "[HubSpot] Vendas - Disparo Anual (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1788182394": {
+  "workflowId": "ef3cf87b-a5ca-453e-a069-ccbc5c46eba7",
+  "versionId": "546aaf5e-b27b-4170-b9e7-8d32fe431544",
+  "name": "[HubSpot] Vendas - Disparo M\u00eas 03 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1818579303": {
+  "workflowId": "dcb07739-fca6-4f93-bbe3-1c5b6f02c023",
+  "versionId": "c3234f1a-72ba-4044-88fb-b63db0a17d66",
+  "name": "[HubSpot] Vendas - Disparo 1 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1822348377": {
+  "workflowId": "3c8892e8-cbea-4e09-ad70-03f0b3c5c09d",
+  "versionId": "7a14ffd1-e442-4ab7-89b9-80f6bedf58b5",
+  "name": "[HubSpot] Vendas - Disparo 2 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1825645401": {
+  "workflowId": "b1b5a78b-09f6-45a1-814b-f206edf5a1f4",
+  "versionId": "85921054-0d42-4bda-9564-9eb03a019c42",
+  "name": "[HubSpot] Vendas - Disparo 3 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1827333417": {
+  "workflowId": "e2ba8764-3fd4-475e-a516-95e76968ea9e",
+  "versionId": "3faacc3d-c271-4d04-a32c-49040041e41e",
+  "name": "[HubSpot] Vendas - Disparo 4 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1865193307": {
+  "workflowId": "813544e8-abf9-4c72-bc45-e7cbe6514564",
+  "versionId": "d4839f01-be5c-45c6-aada-ef055e6c1eb3",
+  "name": "[HubSpot] Vendas - Disparo 13.08.2026 - MQLs (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1865193393": {
+  "workflowId": "fa1a7a9f-5ad9-4e38-aacf-9114c2a8d30e",
+  "versionId": "3d099abb-0a91-4a89-98a9-c8a41182259c",
+  "name": "[HubSpot] Vendas - Perdidos (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1757370277": {
+  "workflowId": "8699fd21-404b-49bb-9481-8280237e542b",
+  "versionId": "ccd7accd-163b-41d4-a34c-990660501a2f",
+  "name": "[HubSpot] Vendas - Disparo - Inicio do ano (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 1
+ },
+ "1664923490": {
+  "workflowId": "7876ac2b-da99-4858-9b64-c8745a223cad",
+  "versionId": "3a339348-be1c-410c-bebe-1989cb44b3b0",
+  "name": "[HubSpot] Vendas - Disparo Lite - Tech Operations Lite (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 7
+ },
+ "1668917632": {
+  "workflowId": "dc0eaa74-c6a1-4bc5-89bb-f558294acaa2",
+  "versionId": "7f28f3df-093d-4ca0-b757-c01851aac0a3",
+  "name": "[HubSpot] Vendas - Disparo - Ebooks (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 7
+ },
+ "1655301981": {
+  "workflowId": "5e182109-0452-427b-a210-402ec8eaf0a7",
+  "versionId": "58d43220-5999-473d-a8b4-462df86250d3",
+  "name": "[HubSpot] Nutri\u00e7\u00e3o MQLs - Etapa 1 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 10
+ },
+ "1657287345": {
+  "workflowId": "404a2a15-0a09-4f53-8816-c44181a16b5c",
+  "versionId": "bdd02ba5-8556-40e0-a3cc-1f167860bef0",
+  "name": "[HubSpot] Nutri\u00e7\u00e3o MQLs - Etapa 2 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 4
+ },
+ "1657658551": {
+  "workflowId": "c189a33f-4cef-47b4-888b-0660f305472b",
+  "versionId": "0d7990e3-0b3b-45ba-9491-b9f840ee7cb7",
+  "name": "[HubSpot] Nutri\u00e7\u00e3o Perdidos - Educacional (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 7
+ },
+ "1668637994": {
+  "workflowId": "21113d3c-40c8-420f-acb6-6fc7fc462eda",
+  "versionId": "06af36a6-8a35-4490-b826-599f51b70ef6",
+  "name": "[HubSpot] Follow-up - Ciclo de vendas - M\u00e9dio Prazo (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 3
+ },
+ "1662198850": {
+  "workflowId": "a9af95c4-c6f5-47bb-a5b8-f59b035e2cbf",
+  "versionId": "e8a5b01b-857f-47a0-a00a-967d14f7d5c2",
+  "name": "[HubSpot] Lead_back_up_to_mql 2 (manual)",
+  "hubspotEnabled": false,
+  "active": false,
+  "steps": 1
  }
 }

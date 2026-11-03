@@ -152,5 +152,29 @@
   "hubspotEnabled": true,
   "active": true,
   "versionId": "9bcb8d84-2056-4309-ab9d-b824e9aa98b0"
+ },
+ "1631777417": {
+  "workflowId": "d3809c22-f730-4861-8051-ebe985c01709",
+  "versionId": "e4209700-454a-4e82-a069-06da169aae6a",
+  "name": "[HubSpot] Operacional - Etapa Conex\u00e3o -  Tarefa obrigat\u00f3ria + FUP 6 dias + Mover para Inativo",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 49
+ },
+ "1631813888": {
+  "workflowId": "c54be6dc-1bc5-497e-8d84-a5e27d9616e2",
+  "versionId": "fdb044b6-ae03-4251-9f3f-dbad0afc2bd2",
+  "name": "[HubSpot] Operacional - Etapa Mapeamento -  Etapa Conex\u00e3o -  Tarefa obrigat\u00f3ria + FUP 6 dias + Mover para Inativo",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 49
+ },
+ "1631814680": {
+  "workflowId": "c4fb47c2-8ae1-4d79-9531-961997d9b8e8",
+  "versionId": "c9401362-d573-47c7-8327-b463da0e71d8",
+  "name": "[HubSpot] Operacional - Etapa Agendar reuni\u00e3o - Tarefa obrigat\u00f3ria + FUP 6 dias + Mover para Inativo",
+  "hubspotEnabled": true,
+  "active": true,
+  "steps": 49
  }
 }

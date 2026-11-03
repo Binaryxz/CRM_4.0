@@ -19,6 +19,16 @@ if [ -f "$OVERRIDE_FILE" ]; then
   echo "Loaded overrides from $OVERRIDE_FILE"
 fi
 
+# Data sovereignty: nothing leaves the server unless explicitly turned back on.
+# TELEMETRY_ENABLED sends sign-up events to twenty-telemetry.com and
+# ALLOW_REQUESTS_TO_TWENTY_ICONS makes browsers fetch company logos (leaking
+# customer domains) from twenty-icons.com; both default to on upstream.
+export TELEMETRY_ENABLED="${TELEMETRY_ENABLED:-false}"
+export ALLOW_REQUESTS_TO_TWENTY_ICONS="${ALLOW_REQUESTS_TO_TWENTY_ICONS:-false}"
+export ANALYTICS_ENABLED="${ANALYTICS_ENABLED:-false}"
+export SUPPORT_DRIVER="${SUPPORT_DRIVER:-NONE}"
+export IS_BILLING_ENABLED="${IS_BILLING_ENABLED:-false}"
+
 # Flux reserves REDIS_URL for its own managed Redis, so our own Redis comes in as TWENTY_REDIS_URL.
 if [ -n "${TWENTY_REDIS_URL:-}" ]; then
   export REDIS_URL="$TWENTY_REDIS_URL"

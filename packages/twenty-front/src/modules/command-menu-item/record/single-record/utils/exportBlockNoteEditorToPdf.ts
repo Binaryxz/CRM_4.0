@@ -12,19 +12,20 @@ const registerInterFonts = (() => {
   return () => {
     if (!registrationPromise) {
       registrationPromise = Promise.resolve().then(() => {
+        // Served by the CRM itself so exporting a PDF makes no third-party request.
         Font.register({
           family: 'Inter',
           fonts: [
             {
-              src: 'https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf',
+              src: '/brand/fonts/inter-latin-400-normal.woff',
               fontWeight: 400,
             },
             {
-              src: 'https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf',
+              src: '/brand/fonts/inter-latin-500-normal.woff',
               fontWeight: 500,
             },
             {
-              src: 'https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf',
+              src: '/brand/fonts/inter-latin-600-normal.woff',
               fontWeight: 600,
             },
           ],

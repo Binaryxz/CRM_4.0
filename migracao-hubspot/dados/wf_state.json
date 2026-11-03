@@ -1,0 +1,156 @@
+{
+ "1607446427": {
+  "workflowId": "30aac7c4-5f82-40a6-b944-87a0ce2e0937",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Lead\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "6d8e00b1-53b3-4796-b987-0370e55eca03"
+ },
+ "1607862445": {
+  "workflowId": "55a9d6d8-10aa-47c6-9639-70bdefd39130",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Negocia\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "16f9c55d-a69c-4760-b818-7cd9f828af12"
+ },
+ "1607864954": {
+  "workflowId": "001d95cb-1448-4621-80b2-7c604f008533",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Pr\u00e9-proposta enviada\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "be3f2a6a-92b0-4310-9fd2-e1def489dcb9"
+ },
+ "1607868559": {
+  "workflowId": "1ae4a576-265f-4bc6-b2e6-14cb3e7a2bfd",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Elabora\u00e7\u00e3o de proposta\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "9a36a456-4364-45d7-bfdf-133d3889cad2"
+ },
+ "1607886599": {
+  "workflowId": "e46eeeda-6769-4ff9-b81c-7c4e825bdc4e",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Apresenta\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "d3e3f942-c80b-4499-8415-c8c3d8b83e6c"
+ },
+ "1607886636": {
+  "workflowId": "7f3d9445-c755-440b-a44a-07f83a8626a8",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Conex\u00e3o\"",
+  "hubspotEnabled": false,
+  "active": false,
+  "versionId": "4d2acbb5-275c-4baf-8331-a8a93c8a895a"
+ },
+ "1607886644": {
+  "workflowId": "efb06103-d47c-4b88-839c-4013eb7c934d",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Definindo escopo\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "f00ea317-2ed9-4139-9fb1-e1b7361850e7"
+ },
+ "1607887148": {
+  "workflowId": "74d0da25-fd23-42ef-b093-199db345722e",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Target Outbound\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "e52b5d94-e100-47b7-8b59-7cba6545aec1"
+ },
+ "1608951687": {
+  "workflowId": "3d282427-6c3d-40fc-9fdf-553ada6eea39",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Agendar reuni\u00e3o\"",
+  "hubspotEnabled": false,
+  "active": false,
+  "versionId": "a666ce76-41d4-4385-9e19-167ae3ef41d0"
+ },
+ "1613013554": {
+  "workflowId": "25e20473-25fc-4e80-88d4-00ede29daa52",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Mapeamento\"",
+  "hubspotEnabled": false,
+  "active": false,
+  "versionId": "9d51dc61-7cb6-439a-b447-fc6105c1ff7f"
+ },
+ "1629728103": {
+  "workflowId": "826dd87f-e83d-4a1d-b2c2-02b2e9a30dcb",
+  "name": "[HubSpot] \"Pipeline de vendas\", fase \"Contrato\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "ef438da5-7c83-4741-9b9c-eef02aa5870d"
+ },
+ "1690990462": {
+  "workflowId": "a57b6025-0d8b-461e-a1c1-d74740e1101c",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Target Outbound\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "49231aee-8cbd-4086-9ab7-ad26f308151a"
+ },
+ "1690990463": {
+  "workflowId": "5d998188-7b40-489f-b46f-fbb70389d386",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Lead\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "bfd0d3f8-1480-41b0-a0b9-c77bcbf21a6e"
+ },
+ "1690990470": {
+  "workflowId": "dd156f4b-bb53-4e42-af42-6d8f4e039cef",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Negocia\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "66d5f2d1-fc4e-4aae-b04a-6ec61638eff3"
+ },
+ "1691008618": {
+  "workflowId": "6f2e747b-85bc-4c81-a8ac-227f9e91930a",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Conex\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "6a8f4f98-f54c-4902-946d-99f2e712bbaa"
+ },
+ "1691008622": {
+  "workflowId": "c0cedcfe-a7be-4a50-bc9b-2a30457fc9c9",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Apresenta\u00e7\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "e706eaa9-580a-48d5-98e7-c68b5386a871"
+ },
+ "1691010172": {
+  "workflowId": "f3a41b08-0420-4409-a2ef-36641d7eb0cc",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Mapeamento\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "4b35008c-2622-46a3-98e6-aa4105441dbc"
+ },
+ "1691010180": {
+  "workflowId": "9bbd7960-8ace-4ccb-9475-593bbf1ee96e",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Altera\u00e7\u00e3o do Escopo\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "8ffb5b2c-663a-44ac-9be0-c8a2768926b2"
+ },
+ "1691015353": {
+  "workflowId": "0a1c0b46-b6db-4aea-9317-bae1a8f49b6e",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Agendar Reuni\u00e3o\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "27a00fca-5921-4555-a279-c079efc10f89"
+ },
+ "1691015424": {
+  "workflowId": "80a4ebbc-ce39-476b-96d7-893ea639a395",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Definindo Escopo\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "bdc59f11-d294-4544-a418-8ff1c801f83b"
+ },
+ "1691015426": {
+  "workflowId": "e10b8a6d-4f8b-4b2a-984b-22f0de5d7fa6",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Contrato\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "1f87abcb-c5ce-4d0e-a966-23520bc53628"
+ },
+ "1691034530": {
+  "workflowId": "31d4914f-78fa-4b9c-b0ed-5d981515198e",
+  "name": "[HubSpot] \"Pipeline Irlanda - Inbound\", fase \"Pr\u00e9-proposta Enviada\"",
+  "hubspotEnabled": true,
+  "active": true,
+  "versionId": "9bcb8d84-2056-4309-ab9d-b824e9aa98b0"
+ }
+}

@@ -59,7 +59,7 @@ def plan():
         if t in ('SELECT','MULTI_SELECT'):
             opts=[]; vmap={}
             for op in p['options']:
-                kk=key(op['label']); kk=('V_'+kk) if kk[0].isdigit() else kk
+                kk=key(op['label']); kk=(('V_'+kk) if kk[0].isdigit() else kk)[:63].rstrip('_')
                 lb=(op['label'] or kk).replace(',',' -')[:60]
                 if kk not in [o['value'] for o in opts] and lb.lower() not in [o['label'].lower() for o in opts]: opts.append({'label':lb,'value':kk,'color':COLORS[len(opts)%10],'position':len(opts)})
                 vmap[op['value']]=kk

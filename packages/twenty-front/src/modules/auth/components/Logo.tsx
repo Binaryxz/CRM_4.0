@@ -2,7 +2,6 @@ import { styled } from '@linaria/react';
 import { isNonEmptyString } from '@sniptt/guards';
 import { AppPath } from 'twenty-shared/types';
 import { getImageAbsoluteURI, isDefined } from 'twenty-shared/utils';
-import { Avatar } from 'twenty-ui/display';
 import { UndecoratedLink } from 'twenty-ui/navigation';
 import { themeCssVariables } from 'twenty-ui/theme-constants';
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
@@ -24,54 +23,29 @@ const StyledContainer = styled.div`
   width: ${themeCssVariables.spacing[12]};
 `;
 
-const StyledSecondaryLogo = styled.img`
-  border-radius: ${themeCssVariables.border.radius.xs};
-  height: ${themeCssVariables.spacing[6]};
-  width: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledSecondaryLogoContainer = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.primary};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  bottom: calc(-1 * ${themeCssVariables.spacing[3]});
-  display: flex;
-  height: ${themeCssVariables.spacing[7]};
-  justify-content: center;
-
-  position: absolute;
-  right: calc(-1 * ${themeCssVariables.spacing[3]});
-  width: ${themeCssVariables.spacing[7]};
-`;
-
 const StyledPrimaryLogo = styled.div`
-  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
   height: 100%;
   width: 100%;
 `;
 
-export const Logo = ({
-  primaryLogo,
-  secondaryLogo,
-  placeholder,
-  onClick,
-}: LogoProps) => {
+// Vendas Soberana shows a single, undistorted logo: the workspace logo when there
+// is one, otherwise the app icon (upstream overlays a second logo as a badge).
+export const Logo = ({ primaryLogo, secondaryLogo, onClick }: LogoProps) => {
   const { redirectToDefaultDomain } = useRedirectToDefaultDomain();
   const defaultPrimaryLogoUrl = `${window.location.origin}/images/icons/android/android-launchericon-192-192.png`;
 
-  const primaryLogoUrl = getImageAbsoluteURI({
-    imageUrl: primaryLogo ?? defaultPrimaryLogoUrl,
+  const logoUrl = getImageAbsoluteURI({
+    imageUrl: isNonEmptyString(secondaryLogo)
+      ? secondaryLogo
+      : (primaryLogo ?? defaultPrimaryLogoUrl),
     baseUrl: REACT_APP_SERVER_BASE_URL,
   });
 
-  const secondaryLogoUrl = isNonEmptyString(secondaryLogo)
-    ? getImageAbsoluteURI({
-        imageUrl: secondaryLogo,
-        baseUrl: REACT_APP_SERVER_BASE_URL,
-      })
-    : null;
-
-  const isUsingDefaultLogo = !isDefined(primaryLogo);
+  const isUsingDefaultLogo =
+    !isDefined(primaryLogo) && !isNonEmptyString(secondaryLogo);
 
   return (
     <StyledContainer onClick={() => onClick?.()}>
@@ -80,30 +54,10 @@ export const Logo = ({
           to={AppPath.SignInUp}
           onClick={redirectToDefaultDomain}
         >
-          <StyledPrimaryLogo
-            style={{ backgroundImage: `url(${primaryLogoUrl})` }}
-          />
+          <StyledPrimaryLogo style={{ backgroundImage: `url(${logoUrl})` }} />
         </UndecoratedLink>
       ) : (
-        <StyledPrimaryLogo
-          style={{ backgroundImage: `url(${primaryLogoUrl})` }}
-        />
-      )}
-      {isDefined(secondaryLogoUrl) ? (
-        <StyledSecondaryLogoContainer>
-          <StyledSecondaryLogo src={secondaryLogoUrl} />
-        </StyledSecondaryLogoContainer>
-      ) : (
-        isDefined(placeholder) && (
-          <StyledSecondaryLogoContainer>
-            <Avatar
-              size="lg"
-              placeholder={placeholder}
-              type="squared"
-              placeholderColorSeed={placeholder}
-            />
-          </StyledSecondaryLogoContainer>
-        )
+        <StyledPrimaryLogo style={{ backgroundImage: `url(${logoUrl})` }} />
       )}
     </StyledContainer>
   );

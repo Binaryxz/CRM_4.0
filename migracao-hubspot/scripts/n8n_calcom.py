@@ -18,7 +18,7 @@ const resp = p.responses || {};
 const phone = String(att.phoneNumber || (resp.attendeePhoneNumber && resp.attendeePhoneNumber.value) || (resp.phone && resp.phone.value) || '').replace(/\D/g,'');
 const org = ((p.organizer || {}).email || '').toLowerCase();
 // Cal.com organizer e-mail -> CRM "Responsável" option
-const OWNERS = { 'aline.vieira@binaryxz.com':'ALINE_CRISTINA_VIEIRA', 'gsantos@binaryxz.com':'GABRIEL_SANTOS', 'natalia.farias@binaryxz.com':'NATALIA_FARIAS', 'bianca.reis@binaryxz.com':'BIANCA_REIS' };
+const OWNERS = { 'aline.viera@binaryxz.com':'ALINE_CRISTINA_VIEIRA', 'aline.vieira@binaryxz.com':'ALINE_CRISTINA_VIEIRA', 'gsantos@binaryxz.com':'GABRIEL_SANTOS', 'natalia.farias@binaryxz.com':'NATALIA_FARIAS', 'bianca.reis@binaryxz.com':'BIANCA_REIS' };
 const meet = (p.metadata && p.metadata.videoCallUrl) || (p.videoCallData && p.videoCallData.url) || (typeof p.location === 'string' && p.location.startsWith('http') ? p.location : '');
 return [{ json: { event: ev, uid: p.uid || p.bookingId || '', title: p.title || 'Reunião', start: p.startTime, end: p.endTime,
   email: (att.email || '').toLowerCase(), name: att.name || '', phone9: phone.slice(-9), owner: OWNERS[org] || null, organizer: org, meet,

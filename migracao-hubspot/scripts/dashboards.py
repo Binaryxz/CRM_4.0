@@ -81,6 +81,29 @@ def dashboards():
         bar('Ligações por responsável (mês)','ligacao','COUNT','id','responsavel',[rel('dataHora','THIS_1_MONTH')],horizontal=True,color='green',order='VALUE_DESC',pos=(22,6,6,6)),
         bar('Perdidos na semana por motivo',O,'COUNT','id','hsClosedLostReason',[LOST,rel('dataNegocioPerdido','THIS_1_WEEK')],horizontal=True,color='red',order='VALUE_DESC',pos=(28,0,6,12)),
     ]
+    # weekly funnel (object "Indicador semanal", refreshed hourly by n8n): conversion and time series
+    I='indicadorSemanal'
+    GERAL=('recorte','TEXT','CONTAINS','Geral'); CAMP=('recorte','TEXT','CONTAINS','Campanha'); RESPC=('recorte','TEXT','CONTAINS','Responsável')
+    COM=('valorRecorte','TEXT','DOES_NOT_CONTAIN','sem campanha')
+    SEM=lambda spec:('semana','DATE','IS_RELATIVE',spec+';;America/Sao_Paulo;;MONDAY;;')
+    L26=SEM('PAST_26_WEEK')
+    operacao+=[
+        kpi('Conversão da semana: responderam (%)',I,'AVG','taxaResposta',[GERAL,SEM('THIS_1_WEEK')],pos=(34,0,2,3)),
+        kpi('Conversão da semana: lead → reunião (%)',I,'AVG','taxaReuniao',[GERAL,SEM('THIS_1_WEEK')],pos=(34,3,2,3)),
+        kpi('Conversão da semana: lead → proposta (%)',I,'AVG','taxaProposta',[GERAL,SEM('THIS_1_WEEK')],pos=(34,6,2,3)),
+        kpi('Conversão da semana: lead → ganho (%)',I,'AVG','taxaGanho',[GERAL,SEM('THIS_1_WEEK')],pos=(34,9,2,3)),
+        line('Série semanal: leads novos',I,'SUM','leadsNovos','semana','WEEK',[GERAL,L26],color='blue',pos=(36,0,6,6)),
+        line('Série semanal: taxa de resposta (%)',I,'AVG','taxaResposta','semana','WEEK',[GERAL,L26],color='turquoise',pos=(36,6,6,6)),
+        line('Série semanal: reuniões (Apresentação+)',I,'SUM','reunioes','semana','WEEK',[GERAL,L26],color='purple',pos=(42,0,6,6)),
+        line('Série semanal: taxa lead → reunião (%)',I,'AVG','taxaReuniao','semana','WEEK',[GERAL,L26],color='orange',pos=(42,6,6,6)),
+        line('Série semanal: ganhos',I,'SUM','ganhos','semana','WEEK',[GERAL,L26],color='green',pos=(48,0,6,6)),
+        line('Série semanal: taxa lead → ganho (%)',I,'AVG','taxaGanho','semana','WEEK',[GERAL,L26],color='crimson',pos=(48,6,6,6)),
+        bar('Campanhas campeãs: leads',I,'SUM','leadsNovos','valorRecorte',[CAMP,COM],horizontal=True,color='blue',order='VALUE_DESC',pos=(54,0,6,4)),
+        bar('Campanhas campeãs: reuniões',I,'SUM','reunioes','valorRecorte',[CAMP,COM],horizontal=True,color='purple',order='VALUE_DESC',pos=(54,4,6,4)),
+        bar('Campanhas campeãs: ganhos',I,'SUM','ganhos','valorRecorte',[CAMP,COM],horizontal=True,color='green',order='VALUE_DESC',pos=(54,8,6,4)),
+        line('Leads por campanha por semana',I,'SUM','leadsNovos','semana','WEEK',[CAMP,COM,L26],color='sky',pos=(60,0,6,6)),
+        bar('Reuniões por responsável (26 semanas)',I,'SUM','reunioes','valorRecorte',[RESPC,L26],horizontal=True,color='orange',order='VALUE_DESC',pos=(60,6,6,6)),
+    ]
     estrategico=[
         kpi('Receita ganha no ano',O,'SUM','amount',[WON,rel('closeDate','THIS_1_YEAR')],prefix='R$ ',pos=(0,0,2,3)),
         kpi('Receita ganha no mês',O,'SUM','amount',[WON,rel('closeDate','THIS_1_MONTH')],prefix='R$ ',pos=(0,3,2,3)),

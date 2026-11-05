@@ -1,15 +1,15 @@
 # Builds the n8n flow "[Vendas Soberana] Estágio diário pelas conversas": every day at 19:00
 # (Sao Paulo) it reads the Chatwoot conversations of the new / newsales / NewSales3 inboxes with
-# activity in the last 26 h (straight from the Chatwoot database), finds the contact's open deal
+# activity in the last 26 h (new, newsales, NewSales-desativada, NewSales3, NovoSales) (straight from the Chatwoot database), finds the contact's open deal
 # in the Pipeline de vendas, asks DeepSeek for the FACTS only and applies the fixed rules of
 # docs/migracao-hubspot/criterio-estagios.md (same rules as etapa_v2.py). A secret webhook runs it
 # on demand; with ?dry=1 it only reports.
 # usage: n8n_etapa_diaria.py > flow.json
 import json,uuid,sys,secrets,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from etapa_v2 import SYSTEM
+from etapa_v3 import SYSTEM
 U=lambda:str(uuid.uuid4())
-INBOXES=[59,58,107]
+INBOXES=[59,58,106,107,66]  # new, newsales, NewSales-desativada, NewSales3, NovoSales
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 PG={'postgres':{'id':'jQ9VGM9AERXCIV5p','name':'Postgres account'}}
 DS={'deepSeekApi':{'id':'GbWJw5k4022zpqkv','name':'DeepSeek account'}}
@@ -29,7 +29,7 @@ convs as (
                    where g.taggable_type='Conversation' and g.taggable_id=c.id and g.context='labels'),'') labels
   from conversations c join recent r on r.contact_id=c.contact_id
   where c.account_id=2 and c.inbox_id in ({",".join(map(str,INBOXES))}))
-select v.contact_id,
+select v.contact_id, (select phone_number from contacts where id=v.contact_id) phone,
        string_agg(distinct nullif(v.labels,''), ',') labels,
        extract(epoch from min(v.created_at))::bigint first_at,
        (select extract(epoch from max(m.created_at))::bigint from messages m join convs x on x.id=m.conversation_id
@@ -92,12 +92,22 @@ if (!waiting && ['LEAD','CONEXAO','AGENDAR_REUNIAO'].includes(s) && idle > 30) {
 if (!waiting && ['APRESENTACAO','DEFININDO_ESCOPO','PRE_PROPOSTA_ENVIADA','NEGOCIACAO'].includes(s) && idle > 90) { why += `; sem resposta ha ${Math.floor(idle)} dias`; s='MQL_INATIVO'; }
 const reengaged = idle <= 30 && ORDER.indexOf(s) >= ORDER.indexOf('AGENDAR_REUNIAO');
 if (labels.some(l => l.startsWith('perdido')) && s!=='ACCOUNT_MANAGEMENT' && !reengaged) { s='NEGOCIO_PERDIDO'; why='etiqueta perdido'; }
+const textsAll = (r.msgs||[]).filter(m => !m.tpl).map(m => norm(m.text));
+const money = (k) => { const v = raw[k] || {}; const n = Number(v.valor); const ev = norm(v.evidencia);
+  return (n > 0 && ev.length >= 4 && /\d/.test(ev) && textsAll.some(t => t.includes(ev.slice(0,60)))) ? n : null; };
+const vp = money('valor_proposta'), vf = money('valor_fechado');
 const cur = opp.stage;
 if (LOCKED.includes(cur) && s!==cur && s!=='ACCOUNT_MANAGEMENT') { s=cur; why='travado: '+cur; }
 if (cur==='NEGOCIO_PERDIDO' && s!=='NEGOCIO_PERDIDO' && !reengaged && s!=='ACCOUNT_MANAGEMENT') { s=cur; why='perdido sem reengajamento'; }
 const ev = ['fechou','recusa','contrato_enviado','negociando_condicoes','proposta_enviada','escopo_discutido','reuniao','lead_respondeu'].map(k=>f['ev_'+k]).find(Boolean) || null;
 const msgs = (r.msgs||[]).filter(m => !m.private);
-return { json: { negocio: opp.id, nome: opp.name, de: cur, para: s, muda: s!==cur, motivo: why, evidencia: ev, descartados: dropped,
+let valor = null, fechamento = null;
+const curValue = ((opp.amount||{}).amountMicros||0)/1e6;
+if (s==='ACCOUNT_MANAGEMENT' && (vf||vp)) valor = vf||vp;
+else if (['PRE_PROPOSTA_ENVIADA','NEGOCIACAO','CONTRATO'].includes(s) && vp && !curValue) valor = vp;
+if (s==='ACCOUNT_MANAGEMENT' && cur!=='ACCOUNT_MANAGEMENT') { const d = parse(raw.data_fechamento); fechamento = new Date(((d && d < now) ? d : now)*1000).toISOString(); }
+const update = { stage: s }; if (valor) update.amount = { amountMicros: Math.round(valor*1e6), currencyCode: 'BRL' }; if (fechamento) update.closeDate = fechamento;
+return { json: { negocio: opp.id, nome: opp.name, de: cur, para: s, muda: s!==cur || !!valor || !!fechamento, update, valor, fechamento, motivo: why, evidencia: ev, descartados: dropped,
   dias_sem_resposta: Math.floor(idle), responder: msgs.length>0 && msgs[msgs.length-1].type===0, pendente: raw.pergunta_pendente || null } };
 '''
 def http(name,method,url,pos,cred,body=None,qs=None,auth='genericCredentialType'):
@@ -124,7 +134,7 @@ const q=($input.first().json.query)||{{}};
 return [{{json:{{dry: q.dry==='1'}}}}];""",[220,100],'runOnceForAllItems'),
  {'id':U(),'name':'Chatwoot: conversas do dia','type':'n8n-nodes-base.postgres','typeVersion':2.5,'position':[440,100],'credentials':PG,
   'parameters':{'operation':'executeQuery','query':SQL,'options':{}}},
- http('CRM: contato','GET',"={{ '"+BASE+"/people?limit=1&filter=' + encodeURIComponent('chatwootContatoId[eq]:\"' + $json.contact_id + '\"') }}",[660,100],CRM),
+ http('CRM: contato','GET',"={{ '"+BASE+"/people?limit=1&filter=' + encodeURIComponent('or(chatwootContatoId[eq]:\"' + $json.contact_id + '\",phones.primaryPhoneNumber[like]:\"%' + (String($json.phone||'').replace(/\\D/g,'').slice(-9) || 'sem-telefone') + '\")') }}",[660,100],CRM),
  http('CRM: negócio aberto','GET',"={{ '"+BASE+"/opportunities?limit=1&order_by=updatedAt[DescNullsLast]&filter=' + encodeURIComponent('pointOfContactId[eq]:\"' + ((($json.data||{}).people||[])[0]||{id:'00000000-0000-0000-0000-000000000000'}).id + '\",pipeline[eq]:PIPELINE_DE_VENDAS') }}",[880,100],CRM),
  {'id':U(),'name':'Tem negócio?','type':'n8n-nodes-base.if','typeVersion':2,'position':[1000,100],
   'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},'combinator':'and','conditions':[
@@ -137,7 +147,7 @@ return [{{json:{{dry: q.dry==='1'}}}}];""",[220,100],'runOnceForAllItems'),
   'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},'combinator':'and','conditions':[
     {'id':U(),'leftValue':'={{ $json.muda === true }}','rightValue':'','operator':{'type':'boolean','operation':'true','singleValue':True}},
     {'id':U(),'leftValue':"={{ $('Modo').first().json.dry }}",'rightValue':'','operator':{'type':'boolean','operation':'false','singleValue':True}}]},'options':{}}},
- http('CRM: atualiza estágio','PATCH',"={{ '"+BASE+"/opportunities/' + $json.negocio }}",[1980,0],CRM,"={{ JSON.stringify({stage:$json.para}) }}"),
+ http('CRM: atualiza estágio','PATCH',"={{ '"+BASE+"/opportunities/' + $json.negocio }}",[1980,0],CRM,"={{ JSON.stringify($json.update) }}"),
  code('Relatório',"""const all=$('Aplica critério').all().map(i=>i.json);
 const ch=all.filter(x=>x.muda);
 return [{json:{dry:$('Modo').first().json.dry, analisados:all.length, mudancas:ch.length, sem_negocio:all.filter(x=>x.skip).length, detalhes:ch}}];""",[2200,100],'runOnceForAllItems'),

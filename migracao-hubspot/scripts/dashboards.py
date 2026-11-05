@@ -84,7 +84,7 @@ def dashboards():
     # weekly funnel (object "Indicador semanal", refreshed hourly by n8n): conversion and time series
     I='indicadorSemanal'
     GERAL=('recorte','TEXT','CONTAINS','Geral'); CAMP=('recorte','TEXT','CONTAINS','Campanha'); RESPC=('recorte','TEXT','CONTAINS','Responsável')
-    COM=('valorRecorte','TEXT','DOES_NOT_CONTAIN','sem campanha')
+    COM=('valorRecorte','TEXT','DOES_NOT_CONTAIN','sem ')  # drops "(sem campanha)" and "sem código · ..." 
     SEM=lambda spec:('semana','DATE','IS_RELATIVE',spec+';;America/Sao_Paulo;;MONDAY;;')
     L26=SEM('PAST_26_WEEK')
     operacao+=[
@@ -106,7 +106,7 @@ def dashboards():
     ]
     # TEMPO REAL: straight from the deals (no refresh delay), leads from newsales / NewSales3 only
     CX=('caixaChatwoot','TEXT','CONTAINS','newsales')   # matches "newsales" and "NewSales3"
-    TEMCAMP=('campanha','TEXT','IS_NOT_EMPTY','')
+    TEMCAMP=('campanha','TEXT','DOES_NOT_CONTAIN','sem ')  # real campaign codes only
     MEETPLUS=SEL('stage',['APRESENTACAO','DEFININDO_ESCOPO','PRE_PROPOSTA_ENVIADA','ALTERACAO_DO_ESCOPO','NEGOCIACAO','RELACIONAMENTO','CONTRATO','ACCOUNT_MANAGEMENT','NEGOCIO_FECHADO'])
     operacao+=[
         kpi('Tempo real · newsales + NewSales3: leads hoje',O,'COUNT','id',[CX,rel(C,'THIS_1_DAY')],pos=(66,0,2,4)),

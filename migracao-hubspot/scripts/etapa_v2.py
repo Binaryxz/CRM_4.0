@@ -148,7 +148,7 @@ if __name__=='__main__':
     if cmd=='facts':
         sc,deals=scope(); done=facts(); todo=[(d,cs) for d,cs in sc.items() if d not in done or 'erro' in done[d]]
         print(f'{len(sc)} negocios no escopo (2026) | {len(todo)} a extrair',flush=True)
-        with open(OUT,'a') as f, ThreadPoolExecutor(6) as pool:
+        with open(OUT,'a') as f, ThreadPoolExecutor(2) as pool:
             for n,r in enumerate(pool.map(lambda t:ask(*t),todo),1):
                 f.write(json.dumps(r,ensure_ascii=False)+'\n'); f.flush()
                 if n%100==0: print(time.strftime('%H:%M:%S'),n,'/',len(todo),flush=True)

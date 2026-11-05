@@ -2,8 +2,12 @@
 # install demo dashboard (it embeds tradingview.com). Re-running recreates them.
 import json,sys,os,uuid
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D)
-from ugql import ugql
 from gql import gql
+try:
+    from ugql import ugql
+    open(D+'/.user_token').close()
+except Exception:
+    ugql=gql  # no user session in this container: the workspace API key is enough for dashboards
 def G(q,v=None,ep='graphql'):
     r=ugql(q,v,ep=ep)
     if r.get('errors'): raise RuntimeError(json.dumps(r['errors'])[:600])
@@ -85,7 +89,23 @@ def dashboards():
                  bar('Negócios abertos por responsável',O,'COUNT','id','responsavel',[OPEN],horizontal=True,color='purple',order='VALUE_DESC',pos=(8,6,6,6)),
                  bar('Conversas do Chatwoot por agente','conversaChatwoot','COUNT','id','agente',horizontal=True,color='turquoise',order='VALUE_DESC',pos=(14,0,6,6)),
                  line('Ligações por semana','ligacao','COUNT','id','dataHora','WEEK',color='crimson',pos=(14,6,6,6))]
-    return [('Funis de vendas',funis),('Receita',receita),('Estratégico',estrategico),('Operacional',operacional)]
+    THIS_WEEK=('createdAt','DATE_TIME','IS_RELATIVE','THIS_1_WEEK;;America/Sao_Paulo;;MONDAY;;')
+    LOST=SEL('stage',['NEGOCIO_PERDIDO'])
+    VENDAS=SEL('pipeline',['PIPELINE_DE_VENDAS'])
+    operacional=[kpi('Negócios novos na semana',O,'COUNT','id',[THIS_WEEK],pos=(0,0,2,3)),
+                 kpi('Contatos novos na semana','person','COUNT','id',[THIS_WEEK],pos=(0,3,2,3))]+[
+                 (t,o,c,(r+2,col,rs,cs)) for t,o,c,(r,col,rs,cs) in operacional]+[
+                 bar('Negócios abertos por etapa · Pipeline de vendas',O,'COUNT','id','stage',[VENDAS,OPEN],color='green',pos=(22,0,6,12))]
+    historico=[line('Negócios criados por mês (Pipeline de vendas)',O,'COUNT','id','dataCriacaoHubspot','MONTH',[VENDAS],color='blue',pos=(0,0,6,12)),
+               bar('Valor ganho por mês (data de fechamento)',O,'SUM','amount','closeDate',[WON],gran='MONTH',color='green',order='FIELD_ASC',pos=(6,0,6,6)),
+               bar('Negócios ganhos por mês',O,'COUNT','id','closeDate',[WON],gran='MONTH',color='turquoise',order='FIELD_ASC',pos=(6,6,6,6)),
+               bar('Negócios perdidos por mês',O,'COUNT','id','dataNegocioPerdido',[LOST],gran='MONTH',color='red',order='FIELD_ASC',pos=(12,0,6,6)),
+               bar('Motivos de perda',O,'COUNT','id','hsClosedLostReason',[LOST],horizontal=True,color='orange',order='VALUE_DESC',pos=(12,6,6,6)),
+               pie('Ganhos por origem',O,'COUNT','id','origem',[WON],color='purple',pos=(18,0,6,6)),
+               line('Valor ganho acumulado',O,'SUM','amount','closeDate','MONTH',[WON],color='crimson',cumulative=True,pos=(18,6,6,6)),
+               line('Contatos criados por mês','person','COUNT','id','createdAt','MONTH',color='sky',pos=(24,0,6,6)),
+               line('Conversas do Chatwoot por mês','conversaChatwoot','COUNT','id','inicio','MONTH',color='orange',pos=(24,6,6,6))]
+    return [('Funis de vendas',funis),('Receita',receita),('Estratégico',estrategico),('Operacional',operacional),('Histórico',historico)]
 def create(title,widgets):
     old=G('query($f:DashboardFilterInput){dashboards(filter:$f){edges{node{id pageLayoutId}}}}',{'f':{'title':{'eq':title}}})['dashboards']['edges']
     for e in old: G('mutation($id:UUID!){destroyDashboard(id:$id){id}}',{'id':e['node']['id']})

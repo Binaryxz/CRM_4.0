@@ -66,7 +66,8 @@ const f = {}; const dropped = [];
 for (const k of FACTS) {
   const v = raw[k] || {}; const val = v.valor; const ev = norm(v.evidencia);
   const positive = !(val === false || val == null || val === 'nenhuma');
-  const ok = positive && ev.length >= 8 && texts.some(t => t.includes(ev.slice(0,60)));
+  let ok = positive && ev.length >= 8 && texts.some(t => t.includes(ev.slice(0,60)));
+  if (ok && k === 'reuniao' && !/(reuni|agend|horari|\bhora|\bcall\b|meet|videocham|chamada|amanha|segunda|terca|quarta|quinta|sexta|sabado|\b\d{1,2} ?h\b|\b\d{1,2}:\d{2}|as \d{1,2}\b|falamos|conversa(r|mos)|ligar|ligacao|apresenta)/.test(ev)) ok = false;
   f[k] = (ok || !positive) ? val : (typeof val === 'boolean' ? false : 'nenhuma');
   f['ev_'+k] = ok ? v.evidencia : null; if (positive && !ok) dropped.push(k);
 }

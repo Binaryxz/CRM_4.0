@@ -24,6 +24,8 @@ Conferências feitas por código, sem depender da IA:
 - **Evidência literal:** o trecho citado precisa existir na conversa; se não existir, o fato é descartado.
 - **Mensagens padrão:** texto do vendedor enviado em 10 ou mais conversas (tabela de preço,
   apresentação, follow-up automático) é marcado e nunca serve de evidência.
+- **Reunião precisa falar de agenda:** a evidência de reunião tem que conter termos de agendamento
+  (reunião, horário, call, dia da semana, "às 12", link do Meet...). Pergunta de preço não conta.
 - **Datas:** dias sem resposta e primeiro contato vêm dos horários das mensagens no Chatwoot.
 
 ## 2. Regras (aplicadas por código, nesta ordem; vale a primeira que bater)
@@ -54,5 +56,8 @@ Conferências feitas por código, sem depender da IA:
 - Só muda se o estágio calculado for diferente do atual. Todo lote gera backup (de → para, motivo, evidência).
 
 ## 5. Validação
+Execução de 05/11/2026: amostra de 18 mudanças lidas manualmente, 16 corretas (89%). Os 2 erros
+(pergunta de preço tratada como agendamento) motivaram a regra "reunião precisa falar de agenda".
+
 Antes de aplicar, uma amostra aleatória de negócios é lida conversa por conversa e comparada
 com o resultado das regras. A taxa de acerto vai no relatório da execução.

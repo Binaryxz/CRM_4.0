@@ -87,6 +87,7 @@ def ask(deal_id,convs):
             return {'deal':deal_id,**f}
         except Exception as e: err=str(e); time.sleep(5*(attempt+1))
     return {'deal':deal_id,'erro':err}
+SCHED=re.compile(r'(reuni|agend|horari|\bhora|\bcall\b|meet|videocham|chamada|amanha|segunda|terca|quarta|quinta|sexta|sabado|\b\d{1,2} ?h\b|\b\d{1,2}:\d{2}|as \d{1,2}\b|falamos|conversa(r|mos)|ligar|ligacao|apresenta)')
 def verified(f,convs):
     # keep a fact only if its evidence is literally in a non-template message of the conversation
     texts=[norm(m.get('text')) for c in convs for m in c['messages'] if not is_template(m)]
@@ -95,6 +96,7 @@ def verified(f,convs):
         v=f.get(k) or {}; val=v.get('valor'); ev=norm(v.get('evidencia'))
         positive=val not in (False,None,'nenhuma')
         ok=positive and len(ev)>=8 and any(ev[:60] in t for t in texts)
+        if ok and k=='reuniao' and not SCHED.search(ev): ok=False  # a meeting claim must quote scheduling words
         out[k]=val if (ok or not positive) else (False if isinstance(val,bool) else 'nenhuma')
         if positive and not ok: dropped.append(k)
         out['ev_'+k]=v.get('evidencia') if ok else None

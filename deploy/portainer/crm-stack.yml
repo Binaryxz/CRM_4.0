@@ -33,6 +33,7 @@ services:
       IS_BILLING_ENABLED: "false"
       SIGN_IN_PREFILLED: "false"
       LOGIC_FUNCTION_TYPE: LOCAL
+      NODE_OPTIONS: --max-old-space-size=800
     networks: [RedeBinary]
     deploy:
       resources:
@@ -54,10 +55,11 @@ services:
       <<: *twenty_env
       DISABLE_DB_MIGRATIONS: "true"
       DISABLE_CRON_JOBS_REGISTRATION: "true"
+      NODE_OPTIONS: --max-old-space-size=640
     networks: [RedeBinary]
     deploy:
       resources:
-        limits: { memory: 700M }
+        limits: { memory: 900M }
 
 volumes:
   crm_storage:

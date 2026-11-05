@@ -104,6 +104,19 @@ def dashboards():
         line('Leads por campanha por semana',I,'SUM','leadsNovos','semana','WEEK',[CAMP,COM,L26],color='sky',pos=(60,0,6,6)),
         bar('Reuniões por responsável (26 semanas)',I,'SUM','reunioes','valorRecorte',[RESPC,L26],horizontal=True,color='orange',order='VALUE_DESC',pos=(60,6,6,6)),
     ]
+    # TEMPO REAL: straight from the deals (no refresh delay), leads from newsales / NewSales3 only
+    CX=('caixaChatwoot','TEXT','CONTAINS','newsales')   # matches "newsales" and "NewSales3"
+    TEMCAMP=('campanha','TEXT','IS_NOT_EMPTY','')
+    MEETPLUS=SEL('stage',['APRESENTACAO','DEFININDO_ESCOPO','PRE_PROPOSTA_ENVIADA','ALTERACAO_DO_ESCOPO','NEGOCIACAO','RELACIONAMENTO','CONTRATO','ACCOUNT_MANAGEMENT','NEGOCIO_FECHADO'])
+    operacao+=[
+        kpi('Tempo real · newsales + NewSales3: leads hoje',O,'COUNT','id',[CX,rel(C,'THIS_1_DAY')],pos=(66,0,2,4)),
+        kpi('Tempo real · newsales + NewSales3: leads na semana',O,'COUNT','id',[CX,rel(C,'THIS_1_WEEK')],pos=(66,4,2,4)),
+        kpi('Tempo real · leads com campanha na semana',O,'COUNT','id',[CX,TEMCAMP,rel(C,'THIS_1_WEEK')],pos=(66,8,2,4)),
+        bar('Tempo real · campanhas (últimos 30 dias): leads',O,'COUNT','id','campanha',[CX,TEMCAMP,rel(C,'PAST_30_DAY')],horizontal=True,color='blue',order='VALUE_DESC',pos=(68,0,6,6)),
+        bar('Tempo real · campanhas (últimos 30 dias): chegaram a reunião',O,'COUNT','id','campanha',[CX,TEMCAMP,MEETPLUS,rel(C,'PAST_30_DAY')],horizontal=True,color='purple',order='VALUE_DESC',pos=(68,6,6,6)),
+        bar('Tempo real · leads por dia e caixa (últimos 30 dias)',O,'COUNT','id',C,[CX,rel(C,'PAST_30_DAY')],gran='DAY',color='sky',order='FIELD_ASC',pos=(74,0,6,6)),
+        bar('Tempo real · etapa atual dos leads das campanhas (30 dias)',O,'COUNT','id','stage',[CX,TEMCAMP,rel(C,'PAST_30_DAY')],color='green',pos=(74,6,6,6)),
+    ]
     estrategico=[
         kpi('Receita ganha no ano',O,'SUM','amount',[WON,rel('closeDate','THIS_1_YEAR')],prefix='R$ ',pos=(0,0,2,3)),
         kpi('Receita ganha no mês',O,'SUM','amount',[WON,rel('closeDate','THIS_1_MONTH')],prefix='R$ ',pos=(0,3,2,3)),

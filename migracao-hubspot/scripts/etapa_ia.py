@@ -79,6 +79,7 @@ def changes():
         if 'etapa' not in r or r['etapa']==r['atual']: continue
         if r['atual'] in PROTECTED and r['etapa']!='ACCOUNT_MANAGEMENT': continue  # never pull a client/contract back by AI
         if r.get('confianca',0)<0.6: continue
+        if r['atual']=='NEGOCIO_PERDIDO' and r['etapa'] in ('MQL_INATIVO','LEAD'): continue  # lost is a seller decision; only real new engagement reopens it
         out.append(r)
     return out
 if __name__=='__main__':

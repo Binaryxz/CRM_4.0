@@ -37,7 +37,7 @@ if not DRY:
             "valorPonderadoCurrencyCode"=coalesce("amountCurrencyCode",'BRL') where "deletedAt" is null''')
     print('valor ponderado calculado')
 # 2. Portuguese labels
-LABELS={'name':'Nome do negócio','amount':'Valor','closeDate':'Data de fechamento','createdAt':'Data de criação','updatedAt':'Data da última atividade',
+LABELS={'name':'Nome do negócio','amount':'Valor','closeDate':'Data de fechamento','createdAt':'Data de criação','hsNotesLastUpdated':'Data da última atividade','dataCriacaoHubspot':'Data de criação',
         'pointOfContact':'Contato principal','company':'Empresa','owner':'Proprietário do negócio','stage':'Etapa','createdBy':'Criado por'}
 for n,l in LABELS.items():
     f=FIELDS.get(n)
@@ -45,7 +45,7 @@ for n,l in LABELS.items():
         try: M('mutation($i:UpdateOneFieldMetadataInput!){updateOneField(input:$i){id}}',{'i':{'id':f['id'],'update':{'label':l}}})
         except RuntimeError as e: print('  rotulo nao alterado',n,str(e)[:120])
 # 3. views
-CARD=['name','amount','responsavel','createdAt','closeDate','pointOfContact','updatedAt']
+CARD=['name','amount','responsavel','dataCriacaoHubspot','closeDate','pointOfContact','hsNotesLastUpdated']
 views={v['name']:v for v in M('{getViews{id name objectMetadataId type}}')['getViews'] if v['objectMetadataId']==obj['id']} if not DRY else \
       {r['name']:r for r in sql(f'''select v.id,v.name,v.type from core.view v where v."objectMetadataId"='{obj['id']}' and v."deletedAt" is null''')['rows']}
 def set_fields(view_id,names):
@@ -71,6 +71,6 @@ def clone_kanban(name,filters,position):
     print('visao criada:',name)
 OPEN=json.dumps(['NEGOCIO_PERDIDO','NEGOCIO_FECHADO','MQL_INATIVO'])
 clone_kanban('Acompanhamentos sugeridos',[('stage','IS_NOT',OPEN),('pipeline','IS',json.dumps(['PIPELINE_DE_VENDAS'])),
-             ('updatedAt','IS_RELATIVE','PAST_90_DAY;;America/Sao_Paulo;;MONDAY;;')],1)
+             ('hsNotesLastUpdated','IS_RELATIVE','PAST_90_DAY;;America/Sao_Paulo;;MONDAY;;')],1)
 # only one CRM user today (sellers exist only as "Responsável" options); switch to owner = me when they get logins
 clone_kanban('Meus negócios',[('pipeline','IS',json.dumps(['PIPELINE_DE_VENDAS'])),('responsavel','IS',json.dumps(['GABRIEL_SANTOS']))],2)

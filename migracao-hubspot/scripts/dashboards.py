@@ -80,7 +80,7 @@ def dashboards():
                  pie('Etiquetas do Chatwoot (negócios)',O,'COUNT','id','chatwootEtiquetas',color='orange',pos=(14,0,6,6)),
                  bar('Motivo / status da apresentação',O,'COUNT','id','statusDaApresentacao',color='sky',pos=(14,6,6,6))]
     operacional=[kpi('Tarefas abertas','task','COUNT','id',[('status','SELECT','IS_NOT',json.dumps(['DONE']))],pos=(0,0,2,3)),
-                 kpi('Tarefas atrasadas','task','COUNT','id',[('status','SELECT','IS_NOT',json.dumps(['DONE'])),('dueAt','DATE_TIME','IS_IN_PAST','')],pos=(0,3,2,3)),
+                 kpi('Tarefas atrasadas (últimos 30 dias)','task','COUNT','id',[('status','SELECT','IS_NOT',json.dumps(['DONE'])),('dueAt','DATE_TIME','IS_RELATIVE','PAST_30_DAY;;America/Sao_Paulo;;MONDAY;;')],pos=(0,3,2,3)),
                  kpi('Ligações no mês','ligacao','COUNT','id',[('dataHora','DATE_TIME','IS_RELATIVE','THIS_1_MONTH;;America/Sao_Paulo;;MONDAY;;')],pos=(0,6,2,3)),
                  kpi('Reuniões no mês','reuniao','COUNT','id',[('dataHora','DATE_TIME','IS_RELATIVE','THIS_1_MONTH;;America/Sao_Paulo;;MONDAY;;')],pos=(0,9,2,3)),
                  pie('Tarefas por status','task','COUNT','id','status',color='blue',pos=(2,0,6,4)),
@@ -92,8 +92,8 @@ def dashboards():
     THIS_WEEK=('createdAt','DATE_TIME','IS_RELATIVE','THIS_1_WEEK;;America/Sao_Paulo;;MONDAY;;')
     LOST=SEL('stage',['NEGOCIO_PERDIDO'])
     VENDAS=SEL('pipeline',['PIPELINE_DE_VENDAS'])
-    operacional=[kpi('Negócios novos na semana',O,'COUNT','id',[THIS_WEEK],pos=(0,0,2,3)),
-                 kpi('Contatos novos na semana','person','COUNT','id',[THIS_WEEK],pos=(0,3,2,3))]+[
+    operacional=[kpi('Negócios novos na semana',O,'COUNT','id',[('dataCriacaoHubspot',)+THIS_WEEK[1:]],pos=(0,0,2,3)),
+                 kpi('Contatos novos na semana','person','COUNT','id',[('dataCriacaoHubspot',)+THIS_WEEK[1:]],pos=(0,3,2,3))]+[
                  (t,o,c,(r+2,col,rs,cs)) for t,o,c,(r,col,rs,cs) in operacional]+[
                  bar('Negócios abertos por etapa · Pipeline de vendas',O,'COUNT','id','stage',[VENDAS,OPEN],color='green',pos=(22,0,6,12))]
     historico=[line('Negócios criados por mês (Pipeline de vendas)',O,'COUNT','id','dataCriacaoHubspot','MONTH',[VENDAS],color='blue',pos=(0,0,6,12)),
@@ -105,7 +105,22 @@ def dashboards():
                line('Valor ganho acumulado',O,'SUM','amount','closeDate','MONTH',[WON],color='crimson',cumulative=True,pos=(18,6,6,6)),
                line('Contatos criados por mês','person','COUNT','id','createdAt','MONTH',color='sky',pos=(24,0,6,6)),
                line('Conversas do Chatwoot por mês','conversaChatwoot','COUNT','id','inicio','MONTH',color='orange',pos=(24,6,6,6))]
-    return [('Funis de vendas',funis),('Receita',receita),('Estratégico',estrategico),('Operacional',operacional),('Histórico',historico)]
+    WEEK=lambda f:(f,'DATE_TIME','IS_RELATIVE','THIS_1_WEEK;;America/Sao_Paulo;;MONDAY;;')
+    TODO=('status','SELECT','IS_NOT',json.dumps(['DONE']))
+    RECENT_LATE=('dueAt','DATE_TIME','IS_RELATIVE','PAST_30_DAY;;America/Sao_Paulo;;MONDAY;;')
+    NEXT4=('dueAt','DATE_TIME','IS_RELATIVE','NEXT_4_WEEK;;America/Sao_Paulo;;MONDAY;;')
+    inicio=[kpi('Contatos criados (semana)','person','COUNT','id',[WEEK('dataCriacaoHubspot')],pos=(0,0,2,3)),
+            kpi('Valor do pipeline em aberto',O,'SUM','amount',[OPEN],prefix='R$ ',pos=(0,3,2,3)),
+            kpi('Valor ponderado do pipeline',O,'SUM','valorPonderado',[OPEN],prefix='R$ ',pos=(0,6,2,3)),
+            kpi('Receita de negócios ganhos (mês)',O,'SUM','amount',[WON,('closeDate','DATE_TIME','IS_RELATIVE','THIS_1_MONTH;;America/Sao_Paulo;;MONDAY;;')],prefix='R$ ',pos=(0,9,2,3)),
+            kpi('Tarefas abertas','task','COUNT','id',[TODO],pos=(2,0,2,3)),
+            kpi('Precisa de atenção: atrasadas (últimos 30 dias)','task','COUNT','id',[TODO,RECENT_LATE],pos=(2,3,2,3)),
+            kpi('Reuniões na semana','reuniao','COUNT','id',[WEEK('dataHora')],pos=(2,6,2,3)),
+            kpi('Negócios novos (semana)',O,'COUNT','id',[WEEK('dataCriacaoHubspot')],pos=(2,9,2,3)),
+            bar('Tarefas a vencer (próximas 4 semanas)','task','COUNT','id','dueAt',[TODO,NEXT4],gran='DAY',color='orange',order='FIELD_ASC',pos=(4,0,6,6)),
+            bar('Atrasadas nos últimos 30 dias por responsável','task','COUNT','id','responsavel',[TODO,RECENT_LATE],horizontal=True,color='blue',order='VALUE_DESC',pos=(4,6,6,6)),
+            bar('Pipeline de vendas: negócios abertos por etapa',O,'COUNT','id','stage',[VENDAS,OPEN],color='green',pos=(10,0,6,12))]
+    return [('Início',inicio),('Funis de vendas',funis),('Receita',receita),('Estratégico',estrategico),('Operacional',operacional),('Histórico',historico)]
 def create(title,widgets):
     old=G('query($f:DashboardFilterInput){dashboards(filter:$f){edges{node{id pageLayoutId}}}}',{'f':{'title':{'eq':title}}})['dashboards']['edges']
     for e in old: G('mutation($id:UUID!){destroyDashboard(id:$id){id}}',{'id':e['node']['id']})
@@ -118,6 +133,8 @@ def create(title,widgets):
           {'i':{'pageLayoutTabId':tab,'title':t,'type':'GRAPH','objectMetadataId':OBJ[o],'gridPosition':{'row':r,'column':col,'rowSpan':rs,'columnSpan':cs},'configuration':c}},ep='metadata')
     print('dashboard ok:',title,len(widgets),'gráficos')
 if __name__=='__main__':
-    for t,w in dashboards(): create(t,w)
+    only=[a for a in sys.argv[1:]]
+    for t,w in dashboards():
+        if not only or t in only: create(t,w)
     demo=G('query($f:DashboardFilterInput){dashboards(filter:$f){edges{node{id}}}}',{'f':{'title':{'eq':'My First Dashboard'}}})['dashboards']['edges']
     for e in demo: G('mutation($id:UUID!){destroyDashboard(id:$id){id}}',{'id':e['node']['id']}); print('dashboard de exemplo (tradingview) removido')

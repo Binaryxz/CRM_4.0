@@ -1,2 +1,5 @@
 __pycache__/
 dedupe_*.json
+.user_token
+.user_refresh
+.*

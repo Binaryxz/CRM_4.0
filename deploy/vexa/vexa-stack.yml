@@ -1,0 +1,140 @@
+# Portainer (Docker Swarm) stack "vexa": meeting bot (Vexa Lite), local Portuguese transcription
+# (faster-whisper on CPU), recordings storage (versitygw), its Postgres, and the Binary XZ copiloto.
+# Nothing is published on the host: n8n reaches the copiloto on RedeBinary (http://vexa_copiloto:3000),
+# sellers open the copiloto page at https://chat.binaryxz.com/copiloto?t=<PAGE_TOKEN> through Traefik.
+# Needs the 4 vCPU / 16 GB server. Variables in ${...} are set in the Portainer stack environment
+# (see deploy/vexa/README.md). copiloto_index_v1 and copiloto_kb_v1 are swarm configs created beforehand.
+version: "3.8"
+
+services:
+  pg:
+    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    environment:
+      POSTGRES_DB: vexa
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${VEXA_DB_PASSWORD}
+      TZ: UTC
+      PGTZ: UTC
+    command: ["postgres", "-c", "idle_in_transaction_session_timeout=60000"]
+    volumes:
+      - vexa_pgdata:/var/lib/postgresql/data
+    networks: [interna]
+    deploy:
+      resources:
+        limits: { memory: 512M }
+
+  storage:
+    image: versity/versitygw:v1.10.0@sha256:89cad13cc981986ee284cbafea4613f9533ce6fd5f37a2c96c4c4fb8adb3a316
+    environment:
+      ROOT_ACCESS_KEY: ${VEXA_STORAGE_KEY}
+      ROOT_SECRET_KEY: ${VEXA_STORAGE_SECRET}
+    # posix backend: the "vexa" bucket is the directory data/vexa
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /srv/vexa-storage/data/vexa /srv/vexa-storage/iam && exec versitygw --port :9000 --health /health --iam-dir /srv/vexa-storage/iam --quiet posix /srv/vexa-storage/data"]
+    volumes:
+      - vexa_storage:/srv/vexa-storage
+    networks: [interna]
+    deploy:
+      resources:
+        limits: { memory: 256M }
+
+  whisper:
+    # last CPU build of faster-whisper-server (same pin as Vexa's deploy/lite); multilingual model for Portuguese
+    image: fedirz/faster-whisper-server:latest-cpu@sha256:760e5e43d427dc6cfbbc4731934b908b7de9c7e6d5309c6a1f0c8c923a5b6030
+    environment:
+      WHISPER__MODEL: ${WHISPER_MODEL:-Systran/faster-whisper-small}
+      WHISPER__INFERENCE_DEVICE: cpu
+      WHISPER__COMPUTE_TYPE: int8
+      WHISPER__TTL: "-1"
+    volumes:
+      - vexa_whisper_models:/root/.cache/huggingface
+    networks: [interna]
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 3G }
+
+  vexa:
+    image: vexaai/vexa-lite:${VEXA_IMAGE_TAG:-v0.12.29}
+    environment:
+      DB_HOST: pg
+      DB_PORT: "5432"
+      DB_NAME: vexa
+      DB_USER: postgres
+      DB_PASSWORD: ${VEXA_DB_PASSWORD}
+      ADMIN_API_TOKEN: ${VEXA_ADMIN_TOKEN}
+      ADMIN_TOKEN: ${VEXA_ADMIN_TOKEN}
+      # the bot appends /v1/audio/transcriptions; faster-whisper-server needs no token, any value works
+      TRANSCRIPTION_SERVICE_URL: http://whisper:8000
+      TRANSCRIPTION_SERVICE_TOKEN: local
+      DEFAULT_TRANSCRIPTION_LANGUAGE: pt
+      RECORDING_ENABLED: "true"
+      MINIO_ENDPOINT: storage:9000
+      MINIO_ACCESS_KEY: ${VEXA_STORAGE_KEY}
+      MINIO_SECRET_KEY: ${VEXA_STORAGE_SECRET}
+      MINIO_BUCKET: vexa
+      MINIO_SECURE: "false"
+      VEXA_PUBLIC_API_URL: http://vexa:8056
+      TERMINAL_PUBLIC_URL: http://vexa:3001
+    volumes:
+      - vexa_state:/var/lib/vexa/state
+      # Chromium needs a large /dev/shm (docker run --shm-size=2g)
+      - type: tmpfs
+        target: /dev/shm
+        tmpfs: { size: 2147483648 }
+    networks: [interna, RedeBinary]
+    deploy:
+      resources:
+        limits: { cpus: "3", memory: 6G }
+
+  copiloto:
+    image: node:22.22.0-alpine
+    command: ["node", "/app/index.js"]
+    environment:
+      VEXA_URL: http://vexa:8056
+      VEXA_API_KEY: ${VEXA_API_KEY}
+      IA_URL: ${IA_URL}
+      IA_KEY: ${IA_KEY}
+      PAGE_TOKEN: ${COPILOTO_PAGE_TOKEN}
+      API_TOKEN: ${COPILOTO_API_TOKEN}
+      END_WEBHOOK: ${COPILOTO_END_WEBHOOK}
+      END_KEY: ${COPILOTO_END_KEY}
+      KB_DIR: /kb
+      DATA_DIR: /data
+      BASE_PATH: /copiloto
+      PORT: "3000"
+    configs:
+      - source: copiloto_index_v1
+        target: /app/index.js
+      - source: copiloto_kb_v1
+        target: /kb/base.md
+    volumes:
+      - vexa_copiloto:/data
+    networks: [interna, RedeBinary]
+    deploy:
+      resources:
+        limits: { memory: 256M }
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=RedeBinary
+        - traefik.http.routers.copiloto.rule=Host(`chat.binaryxz.com`) && PathPrefix(`/copiloto`)
+        - traefik.http.routers.copiloto.entrypoints=websecure
+        - traefik.http.routers.copiloto.tls.certresolver=letsencryptresolver
+        - traefik.http.services.copiloto.loadbalancer.server.port=3000
+
+configs:
+  copiloto_index_v1:
+    external: true
+  copiloto_kb_v1:
+    external: true
+
+volumes:
+  vexa_pgdata:
+  vexa_storage:
+  vexa_whisper_models:
+  vexa_state:
+  vexa_copiloto:
+
+networks:
+  interna:
+    driver: overlay
+  RedeBinary:
+    external: true

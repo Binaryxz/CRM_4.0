@@ -4,10 +4,9 @@
 # records a Reunião in the CRM linked to deal/contact/company, and moves deals still before
 # "Apresentação" to it (that stage's CRM workflow creates the follow-up tasks, as in HubSpot).
 #
-# Google: one n8n credential per seller of type "Google Service Account API" (googleApi) with
-# "Impersonate a User" = the seller's e-mail and scope https://www.googleapis.com/auth/calendar.events
-# (domain-wide delegation in the Google Workspace admin). OAuth2 credentials ("Google Calendar OAuth2
-# API", one per seller logged in) also work: pass type googleCalendarOAuth2Api in SELLERS.
+# Google: one n8n credential per seller of type "Google Calendar OAuth2 API" (googleCalendarOAuth2Api),
+# each seller signs in once with "Sign in with Google". A Workspace service account with domain-wide
+# delegation ("Google Service Account API", type googleApi) also works: change the type in SELLERS.
 #
 # usage: n8n_agendar.py <webhook path> <x-vs-key> > flow.json
 #   then import in n8n, pick the Google credential on each "Google: ..." node, activate.
@@ -18,8 +17,8 @@ B='https://sales.app.runonflux.io/rest'
 path,key=sys.argv[1],sys.argv[2]
 # CRM "Responsável" option -> seller e-mail and n8n credential (type, id, name). Fill the ids after creating the credentials.
 SELLERS={
- 'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'cred':('googleApi','GOOGLE_GABRIEL','Google Agenda - Gabriel')},
- 'ALINE_CRISTINA_VIEIRA': {'email':'aline.viera@binaryxz.com',  'cred':('googleApi','GOOGLE_ALINE','Google Agenda - Aline')},
+ 'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'cred':('googleCalendarOAuth2Api','GOOGLE_GABRIEL','Google Agenda - Gabriel')},
+ 'ALINE_CRISTINA_VIEIRA': {'email':'aline.viera@binaryxz.com',  'cred':('googleCalendarOAuth2Api','GOOGLE_ALINE','Google Agenda - Aline')},
 }
 DEFAULT='GABRIEL_SANTOS'  # deals with no owner (or an owner without a calendar) go to this calendar
 

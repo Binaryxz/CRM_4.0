@@ -64,19 +64,25 @@ export PG_DATABASE_REPLICA_TIMEOUT_MS="${PG_DATABASE_REPLICA_TIMEOUT_MS:-60000}"
 export NODE_PORT="${APP_PORT:-3000}"
 
 if [ "${DISABLE_DB_MIGRATIONS:-false}" != "true" ]; then
+  # A connection that never answers (database suspended, IP not allowed) used to
+  # hang here forever with nothing in the log; give up after 20 s and say why.
+  db_host=$(node -e "try { console.log(new URL(process.env.PG_DATABASE_URL).host) } catch (error) { console.log('invalid PG_DATABASE_URL') }")
+  echo "Checking database connection to $db_host"
   has_schema=$(node -e "
     const { Client } = require('pg');
-    const client = new Client({ connectionString: process.env.PG_DATABASE_URL });
+    const client = new Client({ connectionString: process.env.PG_DATABASE_URL, connectionTimeoutMillis: 20000, query_timeout: 20000 });
     client.connect()
       .then(() => client.query(\"SELECT to_regclass('core.workspace') IS NOT NULL AS exists\"))
       .then((result) => { console.log(result.rows[0].exists ? 't' : 'f'); return client.end(); })
-      .catch((error) => { console.error(error.message); process.exit(1); });
+      .catch((error) => { console.error('Database connection failed: ' + error.message); process.exit(1); });
   ")
+  echo "Database reachable (core schema present: $has_schema)"
   if [ "$has_schema" = "f" ]; then
     # Checks a core table, not just the schema, so a first run interrupted mid-setup is retried.
     echo "Database not initialized, running initial setup"
     yarn database:init:prod
   fi
+  echo "Running upgrade commands"
   yarn command:prod cache:flush || echo "Warning: cache flush failed"
   yarn command:prod upgrade || echo "Warning: upgrade finished with errors"
   yarn command:prod cache:flush || echo "Warning: cache flush failed"
@@ -91,6 +97,7 @@ node dist/queue-worker/queue-worker &
 worker_pid=$!
 trap 'kill $worker_pid 2>/dev/null || true' EXIT
 
+echo "Starting server and worker"
 node dist/main &
 server_pid=$!
 wait -n $worker_pid $server_pid

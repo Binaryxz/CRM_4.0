@@ -77,14 +77,15 @@ for (const s of segs) {
 const mmss = t => { t = Math.max(0, Math.round(+t || 0)); return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); };
 const transcript = lines.map(l => `[${mmss(l.start)}] ${l.who}: ${l.text}`).join('\n');
 const qa = (b.qa || []).filter(q => q.answer).map(q => `- **${q.who || 'Participante'}** (${q.origin}): ${q.question}\n  - Bot: ${q.answer}${q.inBase === false ? ' _(fora da base)_' : ''}`).join('\n');
-return [{ json: { nativeId: b.nativeId, meetingUrl: b.meetingUrl || ('https://meet.google.com/' + b.nativeId), transcript, qa, falas: segs.length } }];
+return [{ json: { nativeId: b.nativeId, meetingUrl: b.meetingUrl || ('https://meet.google.com/' + b.nativeId), transcript, qa, falas: segs.length,
+  recordingUrl: b.recordingUrl || null, language: b.language || null } }];
 '''.replace('%KEY%',key)
     PROMPT=r'''
 const d = $('Dados da call').first().json;
 const r = ((($json.data || {}).reunioes) || [])[0] || null;
 const text = d.transcript.length > 180000 ? d.transcript.slice(0, 180000) + '\n[transcrição cortada]' : d.transcript;
 return [{ json: { reuniao: r, body: { model: 'deepseek-chat', temperature: 0.2, response_format: { type: 'json_object' }, messages: [
-  { role: 'system', content: 'Você resume reuniões de vendas da Binary XZ (desenvolvimento de software). Escreva em português do Brasil, objetivo. ' +
+  { role: 'system', content: 'Você resume reuniões de vendas da Binary XZ (desenvolvimento de software). A transcrição pode estar em português, inglês ou espanhol; escreva o resumo sempre em português do Brasil, objetivo. ' +
     'Use só o que foi dito na transcrição; não invente valores, prazos ou nomes. Responda em JSON: ' +
     '{"resumo": "3 a 6 frases", "necessidades": ["..."], "objecoes": ["..."], "proximos_passos": ["quem faz o quê e quando"], ' +
     '"valores_citados": ["..."], "temperatura": "quente|morno|frio", "motivo_temperatura": "1 frase"}' },
@@ -100,9 +101,13 @@ const resumoMd = `## Resumo da call (IA)\n${ia.resumo || ''}\n` + list('Necessid
   list('Próximos passos', ia.proximos_passos) + list('Valores citados', ia.valores_citados) +
   (ia.temperatura ? `\n**Temperatura:** ${ia.temperatura}${ia.motivo_temperatura ? ' — ' + ia.motivo_temperatura : ''}\n` : '');
 const old = r && r.descricao && r.descricao.markdown ? r.descricao.markdown + '\n\n' : '';
-const nota = `# Transcrição da call\n${d.meetingUrl}\n\n` + (d.qa ? `## Perguntas respondidas pelo bot\n${d.qa}\n\n` : '') + `## Transcrição\n${d.transcript || '(vazia)'}`;
+const LANG = { pt: 'português', en: 'inglês', es: 'espanhol' };
+const nota = `# Transcrição da call\n${d.meetingUrl}\n` + (d.language ? `Idioma: ${LANG[d.language] || d.language}\n` : '') +
+  (d.recordingUrl ? `Gravação: ${d.recordingUrl}\n` : '') + '\n' + (d.qa ? `## Perguntas respondidas pelo bot\n${d.qa}\n\n` : '') + `## Transcrição\n${d.transcript || '(vazia)'}`;
 return [{ json: { reuniaoId: r ? r.id : null, negocioId: r ? r.negocioId : null, pessoaId: r ? r.pessoaId : null, title: 'Transcrição — ' + (r ? r.name : d.nativeId),
   descricao: { markdown: old + resumoMd, blocknote: null },
+  reuniaoPatch: Object.assign({ descricao: { markdown: old + resumoMd, blocknote: null } },
+    d.recordingUrl ? { gravacao: { primaryLinkUrl: d.recordingUrl, primaryLinkLabel: 'Ouvir gravação', secondaryLinks: [] } } : {}),
   noteBody: { title: 'Transcrição — ' + (r ? r.name : d.nativeId), bodyV2: { markdown: nota, blocknote: null } } } }];
 '''
     TARGETS=r'''
@@ -126,7 +131,7 @@ return t.map(x => ({ json: x }));
      {'id':U(),'name':'Achou a reunião?','type':'n8n-nodes-base.if','typeVersion':2,'position':[1200,0],'parameters':{'conditions':{
        'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},'combinator':'and',
        'conditions':[{'id':U(),'leftValue':'={{ $json.reuniaoId }}','rightValue':'','operator':{'type':'string','operation':'notEmpty','singleValue':True}}]},'options':{}}},
-     http('CRM: resumo na reunião','PATCH',"={{ '"+B+"/reunioes/' + $json.reuniaoId }}",[1400,-100],"={{ JSON.stringify({descricao:$json.descricao}) }}"),
+     http('CRM: resumo na reunião','PATCH',"={{ '"+B+"/reunioes/' + $json.reuniaoId }}",[1400,-100],"={{ JSON.stringify($json.reuniaoPatch) }}"),
      http('CRM: nota com transcrição','POST',B+'/notes',[1600,0],
           "={{ JSON.stringify($('Monta resumo').first().json.noteBody) }}"),
      code('Vínculos da nota',TARGETS,[1800,0]),

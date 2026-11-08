@@ -65,3 +65,24 @@ for name,label,desc in [('semanaAtual','Semana atual','Semana de terça a terça
                         ('semanaPassada','Semana passada','Última semana completa (terça a terça)')]:
     add(r,name,label,'BOOLEAN',desc,'IconCalendarCheck',{'defaultValue':False})
 print('ok')
+
+# "Funil por caixa": leads that came in through NovoSales / NewSales3 vs meetings scheduled, per week
+# (Tuesday to Tuesday) and as semester/year totals, with the conversion rate.
+f=obj('funilCaixa','funisCaixa','Funil por caixa','Funil por caixa','IconFilter',
+      'Leads novos nas caixas NovoSales e NewSales3 x agendamentos e taxa de conversão. Gerado todo dia pela rotina.')
+for name,label,typ,desc,icon in [
+    ('caixa','Caixa','TEXT','NovoSales, NewSales3 ou Total (as duas)','IconInbox'),
+    ('semanaInicio','Início (terça)','DATE','Terça-feira em que a semana começa (vazio nos totais)','IconCalendar'),
+    ('semanaFim','Fim (terça)','DATE','Terça-feira seguinte (não incluída)','IconCalendar'),
+    ('leads','Leads novos','NUMBER','Contatos que mandaram a 1ª mensagem por esta caixa no período','IconUsers'),
+    ('agendamentos','Agendamentos','NUMBER','Desses leads, quantos tiveram reunião agendada (convite do Meet) no período','IconCalendarEvent'),
+    ('taxaConversao','Taxa de conversão (%)','NUMBER','Agendamentos / leads','IconPercentage'),
+    ('atualizadoEm','Atualizado em','DATE_TIME','Última atualização pela rotina','IconRefresh')]:
+    add(f,name,label,typ,desc,icon)
+add(f,'periodo','Período','SELECT','Semana (uma linha por semana) ou total do semestre/ano','IconCalendarStats',
+    {'options':[{'value':v,'label':l,'color':c,'position':i} for i,(v,l,c) in
+                enumerate([('SEMANA','Semana','blue'),('SEMESTRE','Semestre (26 semanas)','green'),('ANO','Ano (52 semanas)','purple')])]})
+for name,label,desc in [('semanaAtual','Semana atual','Semana de terça a terça em andamento'),
+                        ('semanaPassada','Semana passada','Última semana completa (terça a terça)')]:
+    add(f,name,label,'BOOLEAN',desc,'IconCalendarCheck',{'defaultValue':False})
+print('ok funil')

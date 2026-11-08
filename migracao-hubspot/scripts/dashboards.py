@@ -117,6 +117,14 @@ def dashboards():
         bar('Tempo real · leads por dia e caixa (últimos 30 dias)',O,'COUNT','id',C,[CX,rel(C,'PAST_30_DAY')],gran='DAY',color='sky',order='FIELD_ASC',pos=(74,0,6,6)),
         bar('Tempo real · etapa atual dos leads das campanhas (30 dias)',O,'COUNT','id','stage',[CX,TEMCAMP,rel(C,'PAST_30_DAY')],color='green',pos=(74,6,6,6)),
     ]
+    # SÉRIE HISTÓRICA: todo o período, sem corte de data (para mudar o período, edite o filtro do gráfico)
+    operacao+=[
+        line('Série histórica · leads novos por semana (todo o período)',I,'SUM','leadsNovos','semana','WEEK',[GERAL],color='blue',pos=(80,0,6,6)),
+        line('Série histórica · reuniões por semana (todo o período)',I,'SUM','reunioes','semana','WEEK',[GERAL],color='purple',pos=(80,6,6,6)),
+        line('Série histórica · taxa lead → reunião por semana (%)',I,'AVG','taxaReuniao','semana','WEEK',[GERAL],color='orange',pos=(86,0,6,6)),
+        line('Série histórica · ganhos por semana (todo o período)',I,'SUM','ganhos','semana','WEEK',[GERAL],color='green',pos=(86,6,6,6)),
+        line('Série histórica · leads novos por mês (todo o período)',O,'COUNT','id',C,'MONTH',color='sky',pos=(92,0,6,12)),
+    ]
     estrategico=[
         kpi('Receita ganha no ano',O,'SUM','amount',[WON,rel('closeDate','THIS_1_YEAR')],prefix='R$ ',pos=(0,0,2,3)),
         kpi('Receita ganha no mês',O,'SUM','amount',[WON,rel('closeDate','THIS_1_MONTH')],prefix='R$ ',pos=(0,3,2,3)),
@@ -138,6 +146,12 @@ def dashboards():
         pie('Status do lead (Lead/MQL/SAL/SQL)',O,'COUNT','id','statusDoLead',color='blue',pos=(28,4,6,4)),
         pie('Valor em aberto por pipeline',O,'SUM','amount','pipeline',[OPEN],color='turquoise',pos=(28,8,6,4)),
         line('Receita ganha acumulada',O,'SUM','amount','closeDate','MONTH',[WON],color='crimson',cumulative=True,pos=(34,0,6,12)),
+        # SÉRIE HISTÓRICA: todo o período, sem corte de data
+        line('Série histórica · leads criados por mês (todo o período)',O,'COUNT','id',C,'MONTH',color='blue',pos=(40,0,6,6)),
+        bar('Série histórica · receita ganha por mês (todo o período)',O,'SUM','amount','closeDate',[WON],gran='MONTH',color='green',order='FIELD_ASC',pos=(40,6,6,6)),
+        bar('Série histórica · negócios ganhos por mês (todo o período)',O,'COUNT','id','closeDate',[WON],gran='MONTH',color='turquoise',order='FIELD_ASC',pos=(46,0,6,6)),
+        bar('Série histórica · negócios perdidos por mês (todo o período)',O,'COUNT','id','dataNegocioPerdido',[LOST],gran='MONTH',color='red',order='FIELD_ASC',pos=(46,6,6,6)),
+        line('Série histórica · reuniões realizadas por mês (todo o período)','reuniao','COUNT','id','dataHora','MONTH',color='purple',pos=(52,0,6,12)),
     ]
     return [('Operação',operacao),('Estratégico',estrategico)]
 OLD=['Início','Funis de vendas','Receita','Operacional','Histórico']

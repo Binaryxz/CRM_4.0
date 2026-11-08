@@ -21,6 +21,9 @@ if not folder:
              {'i':{'type':'FOLDER','name':'Ranking','icon':'IconTrophy','position':pos if pos is not None else 14}})['createNavigationMenuItem']
     print('pasta Ranking criada')
 fid=folder['id']
+for i in ws:  # painel recriado: o atalho antigo aponta para um id que não existe mais
+    if i['type']=='RECORD' and i['folderId']==fid and i['targetRecordId']!=dash_id:
+        M('mutation($id:UUID!){deleteNavigationMenuItem(id:$id){id}}',{'id':i['id']}); print('atalho antigo removido')
 if not any(i['type']=='RECORD' and i['targetRecordId']==dash_id for i in ws):
     M('mutation($i:CreateNavigationMenuItemInput!){createNavigationMenuItem(input:$i){id}}',
       {'i':{'type':'RECORD','targetRecordId':dash_id,'targetObjectMetadataId':OBJ['dashboard'],'folderId':fid,'position':0,

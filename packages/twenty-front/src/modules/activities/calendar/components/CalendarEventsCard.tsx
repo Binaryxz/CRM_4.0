@@ -4,6 +4,7 @@ import { useLingui } from '@lingui/react/macro';
 import { format, getYear } from 'date-fns';
 
 import { CalendarMonthCard } from '@/activities/calendar/components/CalendarMonthCard';
+import { ScheduleMeetingButtons } from '@/activities/calendar/components/ScheduleMeetingButtons';
 import { TIMELINE_CALENDAR_EVENTS_DEFAULT_PAGE_SIZE } from '@/activities/calendar/constants/Calendar';
 import { CalendarContext } from '@/activities/calendar/contexts/CalendarContext';
 import { getTimelineCalendarEventsFromCompanyId } from '@/activities/calendar/graphql/queries/getTimelineCalendarEventsFromCompanyId';
@@ -107,6 +108,8 @@ export const CalendarEventsCard = () => {
   if (!firstQueryLoading && !timelineCalendarEvents?.length) {
     // TODO: change animated placeholder
     return (
+      <>
+      <ScheduleMeetingButtons />
       <AnimatedPlaceholderEmptyContainer
         // oxlint-disable-next-line react/jsx-props-no-spreading
         {...EMPTY_PLACEHOLDER_TRANSITION_PROPS}
@@ -121,6 +124,7 @@ export const CalendarEventsCard = () => {
           </AnimatedPlaceholderEmptySubTitle>
         </AnimatedPlaceholderEmptyTextContainer>
       </AnimatedPlaceholderEmptyContainer>
+      </>
     );
   }
 
@@ -130,6 +134,7 @@ export const CalendarEventsCard = () => {
         calendarEventsByDayTime,
       }}
     >
+      <ScheduleMeetingButtons />
       <StyledContainer>
         {monthTimes.map((monthTime) => {
           const monthDayTimes = daysByMonthTime[monthTime] || [];

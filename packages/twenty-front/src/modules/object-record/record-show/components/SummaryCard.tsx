@@ -1,3 +1,4 @@
+import { ScheduleMeetingButton } from '@/activities/calendar/components/ScheduleMeetingButtons';
 import { allowRequestsToTwentyIconsState } from '@/client-config/states/allowRequestsToTwentyIcons';
 import { useLabelIdentifierFieldMetadataItem } from '@/object-metadata/hooks/useLabelIdentifierFieldMetadataItem';
 import { useObjectMetadataItem } from '@/object-metadata/hooks/useObjectMetadataItem';
@@ -77,6 +78,7 @@ export const SummaryCard = ({
   });
 
   return (
+    <>
     <ShowPageSummaryCard
       isMobile={isMobile}
       id={objectRecordId}
@@ -121,5 +123,13 @@ export const SummaryCard = ({
           : undefined
       }
     />
+    {!isInSidePanel && (
+      <ScheduleMeetingButton
+        objectNameSingular={objectNameSingular}
+        recordId={objectRecordId}
+        centered
+      />
+    )}
+    </>
   );
 };

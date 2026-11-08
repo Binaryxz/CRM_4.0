@@ -19,15 +19,12 @@ U=lambda:str(uuid.uuid4())
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 B='https://sales.app.runonflux.io/rest'
 path,key=sys.argv[1],sys.argv[2]
-# CRM "Responsável" option -> Cal.com username and event type slug (sellers without Cal.com: calUser None)
-SELLERS={
- 'GABRIEL_SANTOS':        {'name':'Gabriel','calUser':'gabriel-oliveira-santos-enmyg1','slug':'reuniao-binary-xz'},
- 'ALINE_CRISTINA_VIEIRA': {'name':'Aline','calUser':None,'slug':'reuniao-binary-xz'},
-}
-DEFAULT='GABRIEL_SANTOS'
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from agenda_config import SELLERS,DEFAULT
 
 PARSE=r'''
-const b = $json.body || {};
+let b = $json.body || {};
+if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
 const h = $json.headers || {};
 if ((h['x-vs-key'] || b.key) !== '%KEY%') throw new Error('chave inválida');
 const pad = n => String(n).padStart(2,'0');
@@ -39,7 +36,9 @@ const hh = m ? pad(m[1]) : '00', mm = m ? pad(m[2] || 0) : '00';
 // São Paulo has no daylight saving since 2019: fixed -03:00
 const start = bad ? null : new Date(`${day}T${hh}:${mm}:00-03:00`).toISOString();
 const formEmail = String(b.email || '').trim().toLowerCase();
+const guests = String(b.participantes || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
 return [{ json: { dealId: b.dealId, agenda: String(b.agenda || ''), titulo: String(b.titulo || '').trim(), obs: String(b.observacoes || '').trim(),
+  notasInternas: String(b.notasInternas || '').trim(), guests,
   formEmail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formEmail) ? formEmail : '',
   day, hhmm: `${hh}:${mm}`, start, bad } }];
 '''.replace('%KEY%',key)
@@ -90,6 +89,7 @@ const booking = { start: d.start, username: p.user, eventTypeSlug: p.slug,
   attendee: { name: p.nome || p.email, email: p.email, timeZone: 'America/Sao_Paulo', language: 'pt' },
   metadata: { dealId: String(p.deal.id), origem: 'crm-botao', titulo: p.titulo } };
 if (d.obs) booking.bookingFieldsResponses = { notes: d.obs };
+if (d.guests.length) booking.guests = d.guests;
 return [{ json: { booking } }];
 '''
 
@@ -118,7 +118,7 @@ const mensagem = [
   `O convite também foi enviado para ${p.email}. Até lá!`,
 ].filter(Boolean).join('\n');
 return [{ json: { ok: true, mensagem: (p.aviso ? p.aviso + '\n\n' : '') + mensagem, meet, bookingUid: bk.uid || null,
-  nota: { title: 'Convite da reunião — ' + quando, bodyV2: { markdown: `${p.titulo}\n\n${mensagem}`, blocknote: null } } } }];
+  nota: { title: 'Convite da reunião — ' + quando, bodyV2: { markdown: `${p.titulo}\n\n${mensagem}` + (d.notasInternas ? `\n\n**Notas internas:**\n${d.notasInternas}` : ''), blocknote: null } } } }];
 '''
 
 BUSY=r'''
@@ -146,7 +146,8 @@ def code(name,js,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.code'
 def iff(name,expr,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.if','typeVersion':2,'position':pos,'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},
     'combinator':'and','conditions':[{'id':U(),'leftValue':expr,'rightValue':'','operator':{'type':'boolean','operation':'true','singleValue':True}}]},'options':{}}}
 def respond(name,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.respondToWebhook','typeVersion':1.1,'position':pos,
-    'parameters':{'respondWith':'json','responseBody':'={{ JSON.stringify({ok:$json.ok, mensagem:$json.mensagem, meet:$json.meet || null}) }}','options':{}}}
+    'parameters':{'respondWith':'json','responseBody':'={{ JSON.stringify({ok:$json.ok, mensagem:$json.mensagem, meet:$json.meet || null}) }}',
+                  'options':{'responseHeaders':{'entries':[{'name':'Access-Control-Allow-Origin','value':'*'}]}}}}
 SLOTS=("={{ 'https://api.cal.com/v2/slots?username=' + $json.user + '&eventTypeSlug=' + $json.slug + '&start=' + $('Dados do formulário').first().json.day"
        " + '&end=' + new Date(new Date($('Dados do formulário').first().json.day + 'T12:00:00Z').getTime() + 14 * 864e5).toISOString().slice(0,10) + '&timeZone=America/Sao_Paulo' }}")
 nodes=[

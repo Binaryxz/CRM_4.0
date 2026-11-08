@@ -9,7 +9,8 @@ import json,uuid,sys,secrets,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from etapa_v3 import SYSTEM
 U=lambda:str(uuid.uuid4())
-INBOXES=[59,58,106,107,66]  # new, newsales, NewSales-desativada, NewSales3, NovoSales
+INBOXES=[59,58,106,107,66,108,109,101]  # conta 2: new, newsales, NewSales-desativada, NewSales3, NovoSales, Instagram;
+# conta 3: Technology; conta 8: Sales (Irlanda). Inbox ids are unique across Chatwoot accounts.
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 PG={'postgres':{'id':'jQ9VGM9AERXCIV5p','name':'Postgres account'}}
 DS={'deepSeekApi':{'id':'GbWJw5k4022zpqkv','name':'DeepSeek account'}}
@@ -18,17 +19,17 @@ hook_path=sys.argv[1]; hook_key=sys.argv[2]
 SQL=f'''
 with tpl as (
   select left(lower(regexp_replace(m.content,'[[:space:]]+',' ','g')),160) k from messages m join conversations c on c.id=m.conversation_id
-  where c.account_id=2 and c.inbox_id in ({",".join(map(str,INBOXES))}) and m.message_type=1 and m.created_at >= now() - interval '180 days' and m.content is not null
+  where c.inbox_id in ({",".join(map(str,INBOXES))}) and m.message_type=1 and m.created_at >= now() - interval '180 days' and m.content is not null
   group by 1 having count(distinct m.conversation_id) >= 10),
 recent as (
   select distinct c.contact_id from conversations c
-  where c.account_id=2 and c.inbox_id in ({",".join(map(str,INBOXES))}) and c.last_activity_at >= now() - interval '26 hours'),
+  where c.inbox_id in ({",".join(map(str,INBOXES))}) and c.last_activity_at >= now() - interval '26 hours'),
 convs as (
   select c.id, c.display_id, c.contact_id, c.created_at,
          coalesce((select string_agg(t.name, ',') from taggings g join tags t on t.id=g.tag_id
                    where g.taggable_type='Conversation' and g.taggable_id=c.id and g.context='labels'),'') labels
   from conversations c join recent r on r.contact_id=c.contact_id
-  where c.account_id=2 and c.inbox_id in ({",".join(map(str,INBOXES))}))
+  where c.inbox_id in ({",".join(map(str,INBOXES))}))
 select v.contact_id, (select phone_number from contacts where id=v.contact_id) phone,
        string_agg(distinct nullif(v.labels,''), ',') labels,
        extract(epoch from min(v.created_at))::bigint first_at,
@@ -135,7 +136,7 @@ return [{{json:{{dry: q.dry==='1'}}}}];""",[220,100],'runOnceForAllItems'),
  {'id':U(),'name':'Chatwoot: conversas do dia','type':'n8n-nodes-base.postgres','typeVersion':2.5,'position':[440,100],'credentials':PG,
   'parameters':{'operation':'executeQuery','query':SQL,'options':{}}},
  http('CRM: contato','GET',"={{ '"+BASE+"/people?limit=1&filter=' + encodeURIComponent('or(chatwootContatoId[eq]:\"' + $json.contact_id + '\",phones.primaryPhoneNumber[like]:\"%' + (String($json.phone||'').replace(/\\D/g,'').slice(-9) || 'sem-telefone') + '\")') }}",[660,100],CRM),
- http('CRM: negócio aberto','GET',"={{ '"+BASE+"/opportunities?limit=1&order_by=updatedAt[DescNullsLast]&filter=' + encodeURIComponent('pointOfContactId[eq]:\"' + ((($json.data||{}).people||[])[0]||{id:'00000000-0000-0000-0000-000000000000'}).id + '\",pipeline[eq]:PIPELINE_DE_VENDAS') }}",[880,100],CRM),
+ http('CRM: negócio aberto','GET',"={{ '"+BASE+"/opportunities?limit=1&order_by=updatedAt[DescNullsLast]&filter=' + encodeURIComponent('pointOfContactId[eq]:\"' + ((($json.data||{}).people||[])[0]||{id:'00000000-0000-0000-0000-000000000000'}).id + '\",pipeline[in]:[PIPELINE_DE_VENDAS,PIPELINE_IRLANDA_INBOUND,PIPELINE_IRLANDA_SOCIAL_SELLING,PIPELINE_BRASIL_SOCIAL_SELLING]') }}",[880,100],CRM),
  {'id':U(),'name':'Tem negócio?','type':'n8n-nodes-base.if','typeVersion':2,'position':[1000,100],
   'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},'combinator':'and','conditions':[
     {'id':U(),'leftValue':'={{ ((($json.data||{}).opportunities)||[]).length > 0 }}','rightValue':'','operator':{'type':'boolean','operation':'true','singleValue':True}}]},'options':{}}},

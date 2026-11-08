@@ -32,6 +32,10 @@ add_field(oid,'categoria','Categoria','SELECT','Assunto do artigo','IconTag',
           {'options':[{'value':v,'label':l,'color':c,'position':i} for i,(v,l,c) in enumerate(CATS)],'defaultValue':"'OUTRO'"})
 add_field(oid,'ativo','Ativo','BOOLEAN','Desligue para o Felipe ignorar o artigo sem apagar','IconToggleRight',{'defaultValue':True})
 add_field(oid,'fonte','Fonte','TEXT','De onde veio (site, PDF, playbook…)','IconLink')
+add_field(oid,'tipo','Tipo','SELECT','Conhecimento: o que o Felipe sabe. Instrução: como ele deve se comportar (vira parte do prompt)','IconAdjustments',
+          {'options':[{'value':'CONHECIMENTO','label':'Conhecimento','color':'blue','position':0},
+                      {'value':'INSTRUCAO','label':'Instrução (prompt)','color':'red','position':1}],'defaultValue':"'CONHECIMENTO'"})
+add_field(oid,'textoArquivos','Texto dos arquivos','TEXT','Preenchido automaticamente com o texto dos arquivos anexados na aba Files (PDF, TXT, CSV, XLSX)','IconFileText')
 
 def rest(method,path,body=None):
     r=urllib.request.Request('https://sales.app.runonflux.io/rest/'+path,method=method,headers={'Authorization':'Bearer '+T,'Content-Type':'application/json'},

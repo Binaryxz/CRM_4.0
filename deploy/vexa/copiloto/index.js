@@ -29,7 +29,7 @@ const WAKE = new RegExp(env('WAKE_REGEX', '\\b(felipe|binary)\\b[\\s,:.!?-]*(.*)
 const CHAT_WAKE = new RegExp(env('CHAT_WAKE_REGEX', '^\\s*@?(felipe|binary|bot)\\b[\\s,:.!?-]*(.+)$'), 'is');
 // transcription language: detected per window among these codes, first one is the fallback
 const LANGS = env('LANGUAGES', 'pt,en,es').split(',').map(x => x.trim()).filter(Boolean);
-const LEAVE_ALONE_MS = +env('LEAVE_ALONE_MS', 60000);       // leave 1 min after everyone else left
+const LEAVE_ALONE_MS = +env('LEAVE_ALONE_MS', 300000);      // leave 5 min after everyone else left
 const NO_ONE_JOINED_MS = +env('NO_ONE_JOINED_MS', 900000);  // leave if nobody shows up in 15 min
 const MAX_BOT_MS = +env('MAX_BOT_MS', 4 * 3600e3);
 // CRM knowledge base (object "Base de conhecimento", only Ativo = sim)
@@ -44,7 +44,7 @@ const END_KEY = env('END_KEY', '');
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const meetings = new Map(); // key platform/native_id -> state
-let kb = { text: '', files: [], loadedAt: 0 };
+let kb = { text: '', instructions: '', files: [], loadedAt: 0 };
 
 async function crmArticles() {
   if (!CRM_KEY) return null;
@@ -62,19 +62,24 @@ async function crmArticles() {
 }
 
 async function loadKb() {
-  let text = '', files = [], arts = null;
+  let text = '', instructions = '', files = [], arts = null;
   try {
     files = fs.readdirSync(KB_DIR).filter(f => /\.(md|txt)$/i.test(f)).sort();
   } catch { files = []; }
   try { arts = await crmArticles(); } catch (e) { log('base do CRM indisponível:', e.message); }
   if (arts && arts.length) {
-    for (const a of arts) text += `\n\n### ${a.name || 'Artigo'}\n\n${a.conteudo || ''}`;
+    for (const a of arts) {
+      const body = [a.conteudo, a.textoArquivos].filter(Boolean).join('\n\n');
+      // "Instrução (prompt)" articles shape how Felipe behaves; the rest is what he knows
+      if (a.tipo === 'INSTRUCAO') instructions += `\n${body}`;
+      else text += `\n\n### ${a.name || 'Artigo'}\n\n${body}`;
+    }
   } else {
     // CRM not configured or unreachable: fall back to the files in /kb
     for (const f of files) text += `\n\n### Fonte: ${f}\n\n` + fs.readFileSync(path.join(KB_DIR, f), 'utf8');
   }
   if (text.length > KB_MAX_CHARS) text = text.slice(0, KB_MAX_CHARS) + '\n[base truncada]';
-  if (text) kb = { text, files: arts && arts.length ? arts.map(a => a.name) : files, source: arts && arts.length ? 'CRM' : 'arquivos', loadedAt: Date.now() };
+  if (text) kb = { text, instructions: instructions.trim(), files: arts && arts.length ? arts.map(a => a.name) : files, source: arts && arts.length ? 'CRM' : 'arquivos', loadedAt: Date.now() };
   log('base de conhecimento:', kb.source, kb.files.length, 'itens,', kb.text.length, 'caracteres');
 }
 
@@ -116,7 +121,8 @@ async function ask(m, question, origin, who) {
         { role: 'system', content: `Você é ${BOT_NAME}, assistente técnico da Binary XZ numa reunião de vendas. Responda no mesmo idioma da pergunta (português, inglês ou espanhol), ` +
           'de forma direta e curta (no máximo 600 caracteres), usando SOMENTE as informações da BASE DE CONHECIMENTO. ' +
           'Se a resposta não estiver na base, não invente: diga que o time vai confirmar e retornar. Nunca cite preços ou prazos que não estejam na base. ' +
-          'Responda em JSON: {"resposta": "...", "na_base": true|false}' },
+          'Responda em JSON: {"resposta": "...", "na_base": true|false}' +
+          (kb.instructions ? '\n\nINSTRUÇÕES DA EQUIPE (siga sempre, sem contrariar as regras acima):\n' + kb.instructions : '') },
         { role: 'user', content: `BASE DE CONHECIMENTO:\n${kb.text || '(vazia)'}\n\nTRECHO RECENTE DA REUNIÃO:\n${recent}\n\nPERGUNTA (${origin === 'chat' ? 'chat' : 'falada'} por ${who || 'participante'}): ${question}` },
       ] }) });
     const j = await r.json();

@@ -4,18 +4,17 @@
 # records a Reunião in the CRM linked to deal/contact/company, and moves deals still before
 # "Apresentação" to it (that stage's CRM workflow creates the follow-up tasks, as in HubSpot).
 #
-# Google: one n8n credential per seller of type "Google Calendar OAuth2 API" (googleCalendarOAuth2Api),
-# each seller signs in once with "Sign in with Google". A Workspace service account with domain-wide
-# delegation ("Google Service Account API", type googleApi) also works: change the type in SELLERS.
+# Google: no credential in n8n. Each seller connects their Google account in the CRM itself
+# (Settings → Accounts → Connect Google); the CRM endpoint POST /vs/agenda/eventos (module vs-agenda,
+# guarded by VS_AGENDA_KEY) creates the event on the owner's calendar with that connection.
 #
-# usage: n8n_agendar.py <webhook path> <x-vs-key> > flow.json
-#   then import in n8n, pick the Google credential on each "Google: ..." node, activate.
+# usage: n8n_agendar.py <webhook path> <x-vs-key> <VS_AGENDA_KEY> > flow.json
 import json,uuid,sys
 U=lambda:str(uuid.uuid4())
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 B='https://sales.app.runonflux.io/rest'
-path,key=sys.argv[1],sys.argv[2]
-# CRM "Responsável" option -> seller e-mail and n8n credential (type, id, name). Fill the ids after creating the credentials.
+path,key,agenda_key=sys.argv[1],sys.argv[2],sys.argv[3]
+# CRM "Responsável" option -> seller e-mail (must be the Google account the seller connected in the CRM)
 SELLERS={
  'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'cred':('googleCalendarOAuth2Api','GOOGLE_GABRIEL','Google Agenda - Gabriel')},
  'ALINE_CRISTINA_VIEIRA': {'email':'aline.viera@binaryxz.com',  'cred':('googleCalendarOAuth2Api','GOOGLE_ALINE','Google Agenda - Aline')},
@@ -56,13 +55,14 @@ const event = { summary, description,
   attendees: email ? [{ email }] : [],
   conferenceData: { createRequest: { requestId: $execution.id + '-' + Date.now(), conferenceSolutionKey: { type: 'hangoutsMeet' } } },
   reminders: { useDefault: true } };
-return [{ json: { owner, ownerEmail: SELLERS[owner].email, event, deal, person, email, summary } }];
+const crmEvent = { ownerEmail: SELLERS[owner].email, summary, description, start: d.start, end: d.end, timeZone: 'America/Sao_Paulo', attendees: email ? [email] : [] };
+return [{ json: { owner, ownerEmail: SELLERS[owner].email, event, crmEvent, deal, person, email, summary } }];
 '''.replace('%SELLERS%',json.dumps({k:{'email':v['email']} for k,v in SELLERS.items()})).replace('%DEFAULT%',DEFAULT)
 
 BUILD_MEETING=r'''
 const b = $('Monta evento').first().json;
 const ev = $json;
-if (!ev || !ev.id) throw new Error('Google não criou o evento: ' + JSON.stringify(ev).slice(0,500));
+if (!ev || !ev.id) throw new Error('O CRM/Google não criou o evento: ' + JSON.stringify(ev).slice(0,500));
 const meet = ev.hangoutLink || ((ev.conferenceData || {}).entryPoints || []).filter(e => e.entryPointType === 'video').map(e => e.uri)[0] || '';
 const d = $('Dados do formulário').first().json;
 const ORDER = ['TARGET_OUTBOUND','MQL_INATIVO','LEAD','CONEXAO','MAPEAMENTO','AGENDAR_REUNIAO','APRESENTACAO'];
@@ -77,22 +77,20 @@ return [{ json: { meeting, advance, meet, eventId: ev.id } }];
 '''
 
 def http(name,method,url,pos,body=None,cred=CRM,auth='genericCredentialType',extra=None):
-    p={'method':method,'url':url,'authentication':auth,'options':{'timeout':60000}}
+    p={'method':method,'url':url,'options':{'timeout':60000}}
+    if auth: p['authentication']=auth
     if auth=='genericCredentialType': p['genericAuthType']='httpHeaderAuth'
     if body: p.update({'sendBody':True,'specifyBody':'json','jsonBody':body})
     if extra: p.update(extra)
-    return {'id':U(),'name':name,'type':'n8n-nodes-base.httpRequest','typeVersion':4.2,'position':pos,'credentials':cred,
-            'retryOnFail':True,'maxTries':3,'waitBetweenTries':3000,'parameters':p}
+    n={'id':U(),'name':name,'type':'n8n-nodes-base.httpRequest','typeVersion':4.2,'position':pos,
+       'retryOnFail':True,'maxTries':3,'waitBetweenTries':3000,'parameters':p}
+    if cred: n['credentials']=cred
+    return n
 def code(name,js,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.code','typeVersion':2,'position':pos,'parameters':{'jsCode':js}}
 def iff(name,expr,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.if','typeVersion':2,'position':pos,'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},
     'combinator':'and','conditions':[{'id':U(),'leftValue':expr,'rightValue':'','operator':{'type':'boolean','operation':'true','singleValue':True}}]},'options':{}}}
 
-GCAL='https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1&sendUpdates=all'
-owners=list(SELLERS)
-switch={'id':U(),'name':'Agenda do responsável','type':'n8n-nodes-base.switch','typeVersion':3.2,'position':[1000,0],
-  'parameters':{'rules':{'values':[{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'strict','version':2},'combinator':'and',
-     'conditions':[{'id':U(),'leftValue':'={{ $json.owner }}','rightValue':o,'operator':{'type':'string','operation':'equals'}}]},
-     'renameOutput':True,'outputKey':o} for o in owners]},'options':{}}}
+CRM_AGENDA='https://sales.app.runonflux.io/vs/agenda/eventos'
 nodes=[
  {'id':U(),'name':'Botão do CRM','type':'n8n-nodes-base.webhook','typeVersion':2,'position':[0,0],'webhookId':U(),
   'parameters':{'httpMethod':'POST','path':path,'responseMode':'lastNode','options':{}}},
@@ -100,12 +98,9 @@ nodes=[
  http('CRM: negócio','GET',"={{ '"+B+"/opportunities/' + $json.dealId }}",[400,0]),
  http('CRM: contato','GET',"={{ '"+B+"/people/' + (($json.data||{}).opportunity||{}).pointOfContactId }}",[600,0]),
  code('Monta evento',BUILD_EVENT,[800,0]),
- switch,
+ http('CRM: cria evento no Google','POST',CRM_AGENDA,[1000,0],'={{ JSON.stringify($json.crmEvent) }}',cred=None,auth=None,
+      extra={'sendHeaders':True,'headerParameters':{'parameters':[{'name':'x-vs-key','value':agenda_key}]}}),
 ]
-for i,o in enumerate(owners):
-    t,cid,cname=SELLERS[o]['cred']
-    nodes.append(http('Google: '+cname,'POST',GCAL,[1200,-150+150*i],'={{ JSON.stringify($json.event) }}',
-                      {t:{'id':cid,'name':cname}},'predefinedCredentialType',{'nodeCredentialType':t}))
 nodes+=[
  code('Monta reunião',BUILD_MEETING,[1400,0]),
  http('CRM: cria reunião','POST',B+'/reunioes',[1600,0],"={{ JSON.stringify($json.meeting) }}"),
@@ -118,9 +113,7 @@ for n in nodes:
     if n['name']=='CRM: contato': n['onError']='continueRegularOutput'
 c=lambda a,b,i=0:(a,i,b)
 links=[c('Botão do CRM','Dados do formulário'),c('Dados do formulário','CRM: negócio'),c('CRM: negócio','CRM: contato'),
-       c('CRM: contato','Monta evento'),c('Monta evento','Agenda do responsável')]
-links+=[c('Agenda do responsável','Google: '+SELLERS[o]['cred'][2],i) for i,o in enumerate(owners)]
-links+=[c('Google: '+SELLERS[o]['cred'][2],'Monta reunião') for o in owners]
+       c('CRM: contato','Monta evento'),c('Monta evento','CRM: cria evento no Google'),c('CRM: cria evento no Google','Monta reunião')]
 links+=[c('Monta reunião','CRM: cria reunião'),c('CRM: cria reunião','Avança negócio?'),c('Avança negócio?','CRM: negócio → Apresentação'),
         c('Avança negócio?','Resposta',1),c('CRM: negócio → Apresentação','Resposta')]
 conn={}

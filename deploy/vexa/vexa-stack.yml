@@ -53,7 +53,7 @@ services:
         limits: { cpus: "2", memory: 3G }
 
   vexa:
-    image: vexaai/vexa-lite:${VEXA_IMAGE_TAG:-v0.12.29}
+    image: vexaai/vexa-lite:${VEXA_IMAGE_TAG:-v0.13.4-rc.2}
     environment:
       DB_HOST: pg
       DB_PORT: "5432"

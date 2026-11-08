@@ -38,7 +38,9 @@ const bad = !/^\d{4}-\d{2}-\d{2}$/.test(day) ? 'Escolha a data da reunião.' : (
 const hh = m ? pad(m[1]) : '00', mm = m ? pad(m[2] || 0) : '00';
 // São Paulo has no daylight saving since 2019: fixed -03:00
 const start = bad ? null : new Date(`${day}T${hh}:${mm}:00-03:00`).toISOString();
+const formEmail = String(b.email || '').trim().toLowerCase();
 return [{ json: { dealId: b.dealId, agenda: String(b.agenda || ''), titulo: String(b.titulo || '').trim(), obs: String(b.observacoes || '').trim(),
+  formEmail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formEmail) ? formEmail : '',
   day, hhmm: `${hh}:${mm}`, start, bad } }];
 '''.replace('%KEY%',key)
 
@@ -52,24 +54,33 @@ const ok = k => SELLERS[k] && SELLERS[k].calUser;
 const wanted = d.agenda || deal.responsavel || '%DEFAULT%';
 const owner = ok(wanted) ? wanted : '%DEFAULT%';
 const aviso = owner !== wanted && SELLERS[wanted] ? `A agenda de ${SELLERS[wanted].name} ainda não está no Cal.com; usei a de ${SELLERS[owner].name}.` : '';
-const email = person && person.emails ? (person.emails.primaryEmail || '') : '';
+const contactEmail = person && person.emails ? (person.emails.primaryEmail || '') : '';
+// e-mail typed in the form wins (deal without contact, or contact without e-mail)
+const email = d.formEmail || contactEmail;
 const nome = person ? [person.name && person.name.firstName, person.name && person.name.lastName].filter(Boolean).join(' ').replace(/\s*-\s*\[BC\]\s*$/,'') : '';
 const base = (deal.name || 'Reunião').replace(/\s*-\s*\[BC\]\s*$/,'');
 // title: "Binary XZ | …"; the form starts with "Binary XZ | " and an untouched default gets the contact name
-const t = d.titulo.replace(/\s+/g,' ').trim();
+const t = d.titulo.replace(/\s+/g,' ').trim().replace(/^binary\s*xz\s*\|\s*/i, 'Binary XZ | ').trim();
 const titulo = (!t || /^binary xz\s*\|?$/i.test(t)) ? `Binary XZ | ${nome || base}` : (/^binary xz/i.test(t) ? t : `Binary XZ | ${t}`);
-const erro = d.bad || (!email ? 'O contato deste negócio não tem e-mail: cadastre o e-mail para o convite ser enviado.' : '');
+const erro = d.bad || (!email ? 'Falta o e-mail do cliente: preencha "E-mail do cliente" no formulário (o negócio não tem contato com e-mail).' : '');
+// contact to fix in the CRM: create one for a deal without contact, or fill the e-mail of a contact without it
+const contato = !d.formEmail ? null : (!person ? 'criar' : (!contactEmail ? 'email' : null));
 return [{ json: { erro, aviso, owner, user: SELLERS[owner].calUser, slug: SELLERS[owner].slug, sellerName: SELLERS[owner].name,
-  email, nome, titulo, deal: { id: deal.id, name: deal.name }, personId: person ? person.id : null } }];
+  email, nome: nome || base, titulo, contato, deal: { id: deal.id, name: deal.name }, personId: person ? person.id : null } }];
 '''.replace('%SELLERS%',json.dumps(SELLERS)).replace('%DEFAULT%',DEFAULT)
 
 CHECK=r'''
 const p = $('Prepara').first().json;
 const d = $('Dados do formulário').first().json;
-const slots = ((($json.data || {})[d.day]) || []).map(s => s.start);
-const free = slots.map(s => new Date(new Date(s).getTime() - 3 * 3600e3).toISOString().slice(11,16));
+const all = $json.data || {};
+const hm = s => new Date(new Date(s).getTime() - 3 * 3600e3).toISOString().slice(11,16);
+const slots = (all[d.day] || []).map(s => s.start);
+const free = slots.map(hm);
+// next days with free times (shown when the chosen day is full)
+const next = Object.keys(all).filter(k => k > d.day && (all[k] || []).length).sort().slice(0, 3)
+  .map(k => `${k.slice(8,10)}/${k.slice(5,7)}: ${all[k].map(x => hm(x.start)).join(', ')}`);
 const disponivel = !p.erro && slots.some(s => new Date(s).getTime() === new Date(d.start).getTime());
-return [{ json: { disponivel, free } }];
+return [{ json: { disponivel, free, next } }];
 '''
 
 BOOKING=r'''
@@ -81,6 +92,14 @@ const booking = { start: d.start, username: p.user, eventTypeSlug: p.slug,
 if (d.obs) booking.bookingFieldsResponses = { notes: d.obs };
 return [{ json: { booking } }];
 '''
+
+CONTACT=r'''
+const p = $('Prepara').first().json;
+const parts = (p.nome || '').split(' ');
+if (p.contato === 'criar') return [{ json: { method: 'POST', url: '%B%/people',
+  body: { name: { firstName: parts[0] || p.email, lastName: parts.slice(1).join(' ') }, emails: { primaryEmail: p.email } } } }];
+return [{ json: { method: 'PATCH', url: '%B%/people/' + p.personId, body: { emails: { primaryEmail: p.email } } } }];
+'''.replace('%B%',B)
 
 MESSAGE=r'''
 const p = $('Prepara').first().json;
@@ -107,7 +126,8 @@ const p = $('Prepara').first().json;
 const d = $('Dados do formulário').first().json;
 const c = $('Confere horário').first().json;
 const dia = d.day ? `${d.day.slice(8,10)}/${d.day.slice(5,7)}` : '';
-const livres = c.free.length ? `Horários livres de ${p.sellerName} em ${dia}: ${c.free.join(', ')}.` : `${p.sellerName} não tem horários livres em ${dia}.`;
+const livres = c.free.length ? `Horários livres de ${p.sellerName} em ${dia}: ${c.free.join(', ')}.`
+  : `${p.sellerName} não tem horários livres em ${dia}.` + (c.next.length ? ` Próximos horários livres: ${c.next.join(' · ')}.` : '');
 const mensagem = p.erro || `⚠️ ${d.hhmm} não está livre na agenda. ${livres} Clique em Agendar reunião de novo e escolha um desses horários.`;
 return [{ json: { ok: false, mensagem } }];
 '''
@@ -128,7 +148,7 @@ def iff(name,expr,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.if',
 def respond(name,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.respondToWebhook','typeVersion':1.1,'position':pos,
     'parameters':{'respondWith':'json','responseBody':'={{ JSON.stringify({ok:$json.ok, mensagem:$json.mensagem, meet:$json.meet || null}) }}','options':{}}}
 SLOTS=("={{ 'https://api.cal.com/v2/slots?username=' + $json.user + '&eventTypeSlug=' + $json.slug + '&start=' + $('Dados do formulário').first().json.day"
-       " + '&end=' + $('Dados do formulário').first().json.day + '&timeZone=America/Sao_Paulo' }}")
+       " + '&end=' + new Date(new Date($('Dados do formulário').first().json.day + 'T12:00:00Z').getTime() + 14 * 864e5).toISOString().slice(0,10) + '&timeZone=America/Sao_Paulo' }}")
 nodes=[
  {'id':U(),'name':'Botão do CRM','type':'n8n-nodes-base.webhook','typeVersion':2,'position':[0,0],'webhookId':U(),
   'parameters':{'httpMethod':'POST','path':path,'responseMode':'responseNode','options':{}}},
@@ -148,6 +168,12 @@ nodes=[
  http('CRM: nota do convite','POST',B+'/notes',[2600,0],'={{ JSON.stringify($json.nota) }}',onerror='continueRegularOutput'),
  http('CRM: liga nota ao negócio','POST',B+'/noteTargets',[2800,0],
       "={{ JSON.stringify({noteId: (($json.data||{}).createNote||{}).id, targetOpportunityId: $('Prepara').first().json.deal.id}) }}",onerror='continueRegularOutput'),
+ {'id':U(),'name':'Ajusta contato?','type':'n8n-nodes-base.if','typeVersion':2,'position':[1800,-260],'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},
+   'combinator':'and','conditions':[{'id':U(),'leftValue':"={{ $('Prepara').first().json.contato }}",'rightValue':'','operator':{'type':'string','operation':'notEmpty','singleValue':True}}]},'options':{}}},
+ code('Monta contato',CONTACT,[2000,-260]),
+ http('CRM: contato (cria/atualiza)','={{ $json.method }}','={{ $json.url }}',[2200,-260],'={{ JSON.stringify($json.body) }}',onerror='continueRegularOutput'),
+ http('CRM: liga contato ao negócio','PATCH',"={{ '"+B+"/opportunities/' + $('Prepara').first().json.deal.id }}",[2400,-260],
+      "={{ JSON.stringify({pointOfContactId: ((($json.data||{}).createPerson)||{}).id}) }}",onerror='continueRegularOutput'),
  code('Horário ocupado',BUSY,[1600,150]),
  respond('Responde ocupado',[1800,150]),
 ]
@@ -155,7 +181,8 @@ c=lambda a,b,i=0:(a,i,b)
 links=[c('Botão do CRM','Dados do formulário'),c('Dados do formulário','CRM: negócio'),c('CRM: negócio','CRM: contato'),c('CRM: contato','Prepara'),
        c('Prepara','Cal.com: horários livres'),c('Cal.com: horários livres','Confere horário'),c('Confere horário','Horário livre?'),
        c('Horário livre?','Monta agendamento',0),c('Horário livre?','Horário ocupado',1),
-       c('Monta agendamento','Cal.com: agenda'),c('Cal.com: agenda','Espera o Meet'),c('Espera o Meet','CRM: reunião criada'),c('CRM: reunião criada','Mensagem'),
+       c('Monta agendamento','Cal.com: agenda'),c('Cal.com: agenda','Ajusta contato?'),c('Ajusta contato?','Monta contato'),c('Monta contato','CRM: contato (cria/atualiza)'),
+       c('CRM: contato (cria/atualiza)','CRM: liga contato ao negócio'),c('Cal.com: agenda','Espera o Meet'),c('Espera o Meet','CRM: reunião criada'),c('CRM: reunião criada','Mensagem'),
        c('Mensagem','Responde ao CRM'),c('Mensagem','CRM: nota do convite'),c('CRM: nota do convite','CRM: liga nota ao negócio'),
        c('Horário ocupado','Responde ocupado')]
 conn={}

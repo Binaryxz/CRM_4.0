@@ -30,13 +30,14 @@ form={'id':form_id,'name':'Agendar reunião','type':'FORM','settings':{'input':[
     F('data','Data','DATE','Dia da reunião'),
     F('horario','Horário (Brasília)','SELECT','Escolha o horário',None,HORA_FIELD),
     F('titulo','Título','TEXT','Binary XZ | assunto','Binary XZ | '),
+    F('email','E-mail do cliente (se o negócio não tiver contato com e-mail)','TEXT','cliente@empresa.com'),
     F('observacoes','Observações (vão no convite)','TEXT','Pauta, links… (opcional)'),
   ],'outputSchema':{},'errorHandlingOptions':ERR}}
 ref=lambda f:'{{%s.%s}}'%(form_id,f)
 http={'id':http_id,'name':'Criar evento no Google e reunião no CRM','type':'HTTP_REQUEST','settings':{'input':{
     'url':url,'method':'POST','headers':{'Content-Type':'application/json','x-vs-key':key},
     'body':{'dealId':'{{trigger.id}}','agenda':ref('agenda'),'data':ref('data'),'horario':ref('horario'),
-            'titulo':ref('titulo'),'observacoes':ref('observacoes')}},
+            'titulo':ref('titulo'),'email':ref('email'),'observacoes':ref('observacoes')}},
   'outputSchema':{},'errorHandlingOptions':ERR}}
 done={'id':done_id,'name':'Mensagem para o cliente','type':'FORM','settings':{'input':[
     F('mensagem','Copie e envie ao cliente no chat','TEXT','','{{%s.mensagem}}'%http_id),

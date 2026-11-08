@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react';
 import { CoreObjectNameSingular } from 'twenty-shared/types';
-import { isDefined, isNonEmptyString } from 'twenty-shared/utils';
+import { isDefined } from 'twenty-shared/utils';
 import { IconCalendarEvent } from 'twenty-ui/display';
 import { Button } from 'twenty-ui/input';
 import { themeCssVariables } from 'twenty-ui/theme-constants';
@@ -59,7 +59,7 @@ export const ScheduleMeetingButtons = () => {
       url: link?.url ?? '',
       label: link?.label ?? '',
     })),
-  ].filter((link) => isNonEmptyString(link.url));
+  ].filter((link) => link.url.trim() !== '');
 
   if (links.length === 0) {
     return null;

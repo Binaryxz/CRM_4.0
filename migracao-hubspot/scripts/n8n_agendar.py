@@ -19,7 +19,7 @@ B='https://sales.app.runonflux.io/rest'
 path,key=sys.argv[1],sys.argv[2]
 # CRM "Responsável" option -> seller e-mail, Cal.com username and event type slug
 SELLERS={
- 'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'calUser':'CAL_USER_GABRIEL', 'slug':'reuniao'},
+ 'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'calUser':'gabriel-oliveira-santos-enmyg1', 'slug':'reuniao-binary-xz'},
  'ALINE_CRISTINA_VIEIRA': {'email':'aline.viera@binaryxz.com',  'calUser':'CAL_USER_ALINE',   'slug':'reuniao'},
 }
 DEFAULT='GABRIEL_SANTOS'  # deals with no owner (or an owner without a calendar) go to this calendar
@@ -48,7 +48,8 @@ const d = $('Dados do formulário').first().json;
 const deal = ($('CRM: negócio').first().json.data || {}).opportunity || {};
 const person = ($json.data || {}).person || null;
 const SELLERS = %SELLERS%;
-const owner = SELLERS[deal.responsavel] ? deal.responsavel : '%DEFAULT%';
+// sellers without a Cal.com account yet fall back to the default calendar
+const owner = SELLERS[deal.responsavel] && !/^CAL_USER_/.test(SELLERS[deal.responsavel].calUser) ? deal.responsavel : '%DEFAULT%';
 const email = person && person.emails ? (person.emails.primaryEmail || '') : '';
 const contato = person ? [person.name && person.name.firstName, person.name && person.name.lastName].filter(Boolean).join(' ') : '';
 const summary = d.titulo || ('Binary XZ | ' + (deal.name || 'Reunião').replace(/\s*-\s*\[BC\]\s*$/,''));
@@ -59,7 +60,8 @@ const event = { summary, description,
   conferenceData: { createRequest: { requestId: $execution.id + '-' + Date.now(), conferenceSolutionKey: { type: 'hangoutsMeet' } } },
   reminders: { useDefault: true } };
 if (!email) throw new Error('O contato do negócio não tem e-mail: o Cal.com precisa de um e-mail para enviar o convite.');
-const booking = { start: d.start, lengthInMinutes: d.dur, username: SELLERS[owner].calUser, eventTypeSlug: SELLERS[owner].slug,
+// the form's duration is used only when the event type offers several durations (SELLERS[...].durations)
+const booking = { start: d.start, ...(SELLERS[owner].durations ? { lengthInMinutes: d.dur } : {}), username: SELLERS[owner].calUser, eventTypeSlug: SELLERS[owner].slug,
   attendee: { name: contato || email, email, timeZone: 'America/Sao_Paulo', language: 'pt' },
   bookingFieldsResponses: { notes: description }, metadata: { dealId: String(deal.id), origem: 'crm-botao' } };
 return [{ json: { owner, ownerEmail: SELLERS[owner].email, booking, deal, person, email, summary } }];

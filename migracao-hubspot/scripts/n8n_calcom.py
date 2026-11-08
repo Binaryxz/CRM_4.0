@@ -9,6 +9,7 @@ U=lambda:str(uuid.uuid4())
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 B='https://sales.app.runonflux.io/rest'
 path=sys.argv[1]
+COPILOTO_TOKEN=sys.argv[2] if len(sys.argv)>2 else ''  # copiloto API_TOKEN: send Felipe right away
 PARSE=r'''
 const b = $json.body || {};
 const p = b.payload || {};
@@ -57,6 +58,10 @@ nodes=[
  code('Monta reunião',BUILD,[1200,-100]),
  http('CRM: cria reunião','POST',B+'/reunioes',[1400,-100],"={{ JSON.stringify($json.meeting) }}"),
  iff('Avança negócio?',"={{ $('Monta reunião').first().json.advance === true }}",[1600,-100]),
+ {'id':U(),'name':'Felipe: entra na reunião','type':'n8n-nodes-base.httpRequest','typeVersion':4.2,'position':[1600,100],'onError':'continueRegularOutput',
+  'parameters':{'method':'POST','url':'http://vexa_copiloto:3000/copiloto/api/agendar','options':{'timeout':30000},'sendHeaders':True,
+    'headerParameters':{'parameters':[{'name':'x-vs-key','value':COPILOTO_TOKEN}]},'sendBody':True,'specifyBody':'json',
+    'jsonBody':"={{ JSON.stringify({meetingUrl:$('Dados do agendamento').first().json.meet, scheduledAt:$('Dados do agendamento').first().json.start, title:$('Dados do agendamento').first().json.title}) }}"}},
  http('CRM: negócio → Apresentação','PATCH',"={{ '"+B+"/opportunities/' + $('Monta reunião').first().json.deal }}",[1800,-200],"={{ JSON.stringify({stage:'APRESENTACAO'}) }}"),
  iff('É cancelamento?',"={{ $('Dados do agendamento').first().json.event === 'BOOKING_CANCELLED' }}",[600,150]),
  http('CRM: acha reunião','GET',"={{ '"+B+"/reunioes?limit=1&filter=' + encodeURIComponent('notasInternas[like]:\"%' + $('Dados do agendamento').first().json.uid + '%\"') }}",[800,150]),
@@ -65,7 +70,7 @@ nodes=[
 c=lambda a,b,i=0:(a,i,b)
 links=[c('Cal.com','Dados do agendamento'),c('Dados do agendamento','É agendamento novo?'),c('É agendamento novo?','CRM: contato por e-mail'),c('É agendamento novo?','É cancelamento?',1),
        c('CRM: contato por e-mail','CRM: contato por telefone'),c('CRM: contato por telefone','CRM: negócio aberto'),c('CRM: negócio aberto','Monta reunião'),
-       c('Monta reunião','CRM: cria reunião'),c('CRM: cria reunião','Avança negócio?'),c('Avança negócio?','CRM: negócio → Apresentação'),
+       c('Monta reunião','CRM: cria reunião'),c('CRM: cria reunião','Avança negócio?'),c('CRM: cria reunião','Felipe: entra na reunião'),c('Avança negócio?','CRM: negócio → Apresentação'),
        c('É cancelamento?','CRM: acha reunião'),c('CRM: acha reunião','CRM: marca cancelada')]
 conn={}
 for a,i,b in links:

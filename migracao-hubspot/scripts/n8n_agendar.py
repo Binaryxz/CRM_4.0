@@ -4,20 +4,23 @@
 # records a Reunião in the CRM linked to deal/contact/company, and moves deals still before
 # "Apresentação" to it (that stage's CRM workflow creates the follow-up tasks, as in HubSpot).
 #
-# Google: no credential in n8n. Each seller connects their Google account in the CRM itself
-# (Settings → Accounts → Connect Google); the CRM endpoint POST /vs/agenda/eventos (module vs-agenda,
-# guarded by VS_AGENDA_KEY) creates the event on the owner's calendar with that connection.
+# Google, without Google Cloud: Cal.com (cloud) is the gateway. Each seller signs in to cal.com with
+# their Google account and connects Google Calendar + Google Meet (Cal.com's own verified app), and
+# creates one event type (slug in SELLERS, e.g. "reuniao", durations 30/45/60). This flow books it through
+# Cal.com's public booking API (POST /v2/bookings, by username + slug — no API key); Cal.com creates the
+# Google event with Meet and e-mails the contact, then its webhook hits "[Vendas Soberana] Agendamento
+# Cal.com → CRM", which records the Reunião on the deal (metadata.dealId) and moves it to Apresentação.
 #
-# usage: n8n_agendar.py <webhook path> <x-vs-key> <VS_AGENDA_KEY> > flow.json
+# usage: n8n_agendar.py <webhook path> <x-vs-key> > flow.json
 import json,uuid,sys
 U=lambda:str(uuid.uuid4())
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 B='https://sales.app.runonflux.io/rest'
-path,key,agenda_key=sys.argv[1],sys.argv[2],sys.argv[3]
-# CRM "Responsável" option -> seller e-mail (must be the Google account the seller connected in the CRM)
+path,key=sys.argv[1],sys.argv[2]
+# CRM "Responsável" option -> seller e-mail, Cal.com username and event type slug
 SELLERS={
- 'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'cred':('googleCalendarOAuth2Api','GOOGLE_GABRIEL','Google Agenda - Gabriel')},
- 'ALINE_CRISTINA_VIEIRA': {'email':'aline.viera@binaryxz.com',  'cred':('googleCalendarOAuth2Api','GOOGLE_ALINE','Google Agenda - Aline')},
+ 'GABRIEL_SANTOS':        {'email':'gsantos@binaryxz.com',      'calUser':'CAL_USER_GABRIEL', 'slug':'reuniao'},
+ 'ALINE_CRISTINA_VIEIRA': {'email':'aline.viera@binaryxz.com',  'calUser':'CAL_USER_ALINE',   'slug':'reuniao'},
 }
 DEFAULT='GABRIEL_SANTOS'  # deals with no owner (or an owner without a calendar) go to this calendar
 
@@ -55,9 +58,12 @@ const event = { summary, description,
   attendees: email ? [{ email }] : [],
   conferenceData: { createRequest: { requestId: $execution.id + '-' + Date.now(), conferenceSolutionKey: { type: 'hangoutsMeet' } } },
   reminders: { useDefault: true } };
-const crmEvent = { ownerEmail: SELLERS[owner].email, summary, description, start: d.start, end: d.end, timeZone: 'America/Sao_Paulo', attendees: email ? [email] : [] };
-return [{ json: { owner, ownerEmail: SELLERS[owner].email, event, crmEvent, deal, person, email, summary } }];
-'''.replace('%SELLERS%',json.dumps({k:{'email':v['email']} for k,v in SELLERS.items()})).replace('%DEFAULT%',DEFAULT)
+if (!email) throw new Error('O contato do negócio não tem e-mail: o Cal.com precisa de um e-mail para enviar o convite.');
+const booking = { start: d.start, lengthInMinutes: d.dur, username: SELLERS[owner].calUser, eventTypeSlug: SELLERS[owner].slug,
+  attendee: { name: contato || email, email, timeZone: 'America/Sao_Paulo', language: 'pt' },
+  bookingFieldsResponses: { notes: description }, metadata: { dealId: String(deal.id), origem: 'crm-botao' } };
+return [{ json: { owner, ownerEmail: SELLERS[owner].email, booking, deal, person, email, summary } }];
+'''.replace('%SELLERS%',json.dumps(SELLERS)).replace('%DEFAULT%',DEFAULT)
 
 BUILD_MEETING=r'''
 const b = $('Monta evento').first().json;
@@ -90,32 +96,22 @@ def code(name,js,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.code'
 def iff(name,expr,pos): return {'id':U(),'name':name,'type':'n8n-nodes-base.if','typeVersion':2,'position':pos,'parameters':{'conditions':{'options':{'caseSensitive':True,'leftValue':'','typeValidation':'loose','version':2},
     'combinator':'and','conditions':[{'id':U(),'leftValue':expr,'rightValue':'','operator':{'type':'boolean','operation':'true','singleValue':True}}]},'options':{}}}
 
-CRM_AGENDA='https://sales.app.runonflux.io/vs/agenda/eventos'
 nodes=[
  {'id':U(),'name':'Botão do CRM','type':'n8n-nodes-base.webhook','typeVersion':2,'position':[0,0],'webhookId':U(),
   'parameters':{'httpMethod':'POST','path':path,'responseMode':'lastNode','options':{}}},
  code('Dados do formulário',PARSE,[200,0]),
  http('CRM: negócio','GET',"={{ '"+B+"/opportunities/' + $json.dealId }}",[400,0]),
  http('CRM: contato','GET',"={{ '"+B+"/people/' + (($json.data||{}).opportunity||{}).pointOfContactId }}",[600,0]),
- code('Monta evento',BUILD_EVENT,[800,0]),
- http('CRM: cria evento no Google','POST',CRM_AGENDA,[1000,0],'={{ JSON.stringify($json.crmEvent) }}',cred=None,auth=None,
-      extra={'sendHeaders':True,'headerParameters':{'parameters':[{'name':'x-vs-key','value':agenda_key}]}}),
+ code('Monta agendamento',BUILD_EVENT,[800,0]),
+ http('Cal.com: agenda','POST','https://api.cal.com/v2/bookings',[1000,0],'={{ JSON.stringify($json.booking) }}',cred=None,auth=None,
+      extra={'sendHeaders':True,'headerParameters':{'parameters':[{'name':'cal-api-version','value':'2024-08-13'}]}}),
+ code('Resposta',"const b=($json.data||$json); return [{json:{ok:true, bookingUid:b.uid||null, meet:b.meetingUrl||b.location||null}}];",[1200,0]),
 ]
-nodes+=[
- code('Monta reunião',BUILD_MEETING,[1400,0]),
- http('CRM: cria reunião','POST',B+'/reunioes',[1600,0],"={{ JSON.stringify($json.meeting) }}"),
- iff('Avança negócio?',"={{ $('Monta reunião').first().json.advance === true }}",[1800,0]),
- http('CRM: negócio → Apresentação','PATCH',"={{ '"+B+"/opportunities/' + $('Monta evento').first().json.deal.id }}",[2000,-100],"={{ JSON.stringify({stage:'APRESENTACAO'}) }}"),
- code('Resposta',"const r=$('Monta reunião').first().json; return [{json:{ok:true, meet:r.meet, eventId:r.eventId}}];",[2200,0]),
-]
-# the CRM: contato node must not stop the flow when the deal has no contact
 for n in nodes:
     if n['name']=='CRM: contato': n['onError']='continueRegularOutput'
 c=lambda a,b,i=0:(a,i,b)
 links=[c('Botão do CRM','Dados do formulário'),c('Dados do formulário','CRM: negócio'),c('CRM: negócio','CRM: contato'),
-       c('CRM: contato','Monta evento'),c('Monta evento','CRM: cria evento no Google'),c('CRM: cria evento no Google','Monta reunião')]
-links+=[c('Monta reunião','CRM: cria reunião'),c('CRM: cria reunião','Avança negócio?'),c('Avança negócio?','CRM: negócio → Apresentação'),
-        c('Avança negócio?','Resposta',1),c('CRM: negócio → Apresentação','Resposta')]
+       c('CRM: contato','Monta agendamento'),c('Monta agendamento','Cal.com: agenda'),c('Cal.com: agenda','Resposta')]
 conn={}
 for a,i,b in links:
     m=conn.setdefault(a,{'main':[]})['main']

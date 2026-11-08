@@ -36,6 +36,9 @@ const MAX_BOT_MS = +env('MAX_BOT_MS', 4 * 3600e3);
 const CRM_URL = env('CRM_URL', 'https://sales.app.runonflux.io').replace(/\/$/, '');
 const CRM_KEY = env('CRM_API_KEY', '');
 const PUBLIC_URL = env('PUBLIC_URL', 'https://chat.binaryxz.com').replace(/\/$/, '');
+// documentation sites searched on every question (llms-full.txt, Mintlify/GitBook style); comma-separated
+const DOCS_URLS = env('DOCS_URLS', 'https://docs.binaryxz.com/llms-full.txt').split(',').map(x => x.trim()).filter(Boolean);
+const DOCS_TOP = +env('DOCS_TOP', 4);
 // n8n side: API_TOKEN guards /api/agendar (n8n -> Vexa plan with auto-join); END_WEBHOOK receives the
 // transcript when a meeting ends (n8n writes summary and transcript to the CRM Reunião)
 const API_TOKEN = env('API_TOKEN', '');
@@ -83,6 +86,49 @@ async function loadKb() {
   log('base de conhecimento:', kb.source, kb.files.length, 'itens,', kb.text.length, 'caracteres');
 }
 
+// ---- documentation search: pages from llms-full.txt, ranked by word overlap with the question ----
+let docs = [];
+const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const STOP = new Set('a o as os de da do das dos e em no na nos nas um uma para por com que qual quais como se ou ao the of and to in for is on with what how are your you vocês voces voce você sobre tem ter faz fazem'.split(' '));
+const words = t => norm(t).match(/[a-z0-9]{3,}/g)?.filter(w => !STOP.has(w)) || [];
+async function loadDocs() {
+  const pages = [];
+  for (const start of DOCS_URLS) {
+    // llms.txt (same folder) maps each page title to its URL
+    const links = {};
+    try {
+      const idx = await (await fetch(start.replace(/llms-full\.txt$/, 'llms.txt'), { signal: AbortSignal.timeout(30000) })).text();
+      for (const mm of idx.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)) links[norm(mm[1]).replace(/\s+/g, ' ').trim()] = mm[2].replace(/\.md$/, '');
+    } catch { /* titles keep the site URL */ }
+    let url = start;
+    for (let part = 0; url && part < 10; part++) {
+      try {
+        const r = await fetch(url, { signal: AbortSignal.timeout(60000) });
+        if (!r.ok) throw new Error(String(r.status));
+        const text = await r.text();
+        const next = (text.match(/Next part:\s*(\S+)/) || [])[1];
+        const origin = new URL(start).origin;
+        // each page starts with "# Title"; "Source: <url>" lines point to the page when present
+        for (const chunk of text.split(/\n(?=# )/)) {
+          const title = (chunk.match(/^# (.+)/) || [])[1];
+          if (!title) continue;
+          const src = links[norm(title).replace(/\s+/g, ' ').trim()] || (chunk.match(/Source:\s*(https?:\S+)/) || [])[1] || origin;
+          const body = chunk.slice(0, 12000);
+          pages.push({ title: title.trim(), url: src, body, terms: new Set(words(title + ' ' + body)) , titleTerms: new Set(words(title)) });
+        }
+        url = next && next !== url ? next : null;
+      } catch (e) { log('docs indisponível', url, e.message); url = null; }
+    }
+  }
+  if (pages.length) { docs = pages; log('documentação:', pages.length, 'páginas'); }
+}
+function searchDocs(question) {
+  const q = [...new Set(words(question))];
+  if (!q.length || !docs.length) return [];
+  return docs.map(p => ({ p, score: q.reduce((s, w) => s + (p.titleTerms.has(w) ? 3 : 0) + (p.terms.has(w) ? 1 : 0), 0) }))
+    .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, DOCS_TOP).map(x => x.p);
+}
+
 async function vexa(method, p, body) {
   const r = await fetch(VEXA + p, { method, headers: { 'X-API-Key': VEXA_KEY, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000) });
@@ -112,7 +158,9 @@ async function ask(m, question, origin, who) {
   const norm = question.toLowerCase().replace(/[^a-z0-9à-ú ]/g, '').trim();
   if (m.qa.some(q => q.norm === norm && Date.now() - Date.parse(q.at) < 60000)) return;
   const recent = m.segments.slice(-30).map(s => `${s.speaker || '?'}: ${s.text}`).join('\n');
-  const item = { at: new Date().toISOString(), origin, who, question, norm, answer: null, inBase: null, posted: null };
+  const found = searchDocs(question + ' ' + m.segments.slice(-3).map(s => s.text).join(' '));
+  const docsText = found.map(p => `## ${p.title}\nLink: ${p.url}\n${p.body}`).join('\n\n');
+  const item = { at: new Date().toISOString(), origin, who, question, norm, answer: null, inBase: null, posted: null, docs: [] };
   m.qa.push(item); if (m.qa.length > 100) m.qa.shift();
   log(m.key, 'pergunta', origin, who, question);
   try {
@@ -121,9 +169,10 @@ async function ask(m, question, origin, who) {
         { role: 'system', content: `Você é ${BOT_NAME}, assistente técnico da Binary XZ numa reunião de vendas. Responda no mesmo idioma da pergunta (português, inglês ou espanhol), ` +
           'de forma direta e curta (no máximo 600 caracteres), usando SOMENTE as informações da BASE DE CONHECIMENTO. ' +
           'Se a resposta não estiver na base, não invente: diga que o time vai confirmar e retornar. Nunca cite preços ou prazos que não estejam na base. ' +
+          'Além da base, use a DOCUMENTAÇÃO encontrada (docs.binaryxz.com); quando a resposta vier de lá, inclua o link da página no fim. ' +
           'Responda em JSON: {"resposta": "...", "na_base": true|false}' +
           (kb.instructions ? '\n\nINSTRUÇÕES DA EQUIPE (siga sempre, sem contrariar as regras acima):\n' + kb.instructions : '') },
-        { role: 'user', content: `BASE DE CONHECIMENTO:\n${kb.text || '(vazia)'}\n\nTRECHO RECENTE DA REUNIÃO:\n${recent}\n\nPERGUNTA (${origin === 'chat' ? 'chat' : 'falada'} por ${who || 'participante'}): ${question}` },
+        { role: 'user', content: `BASE DE CONHECIMENTO:\n${kb.text || '(vazia)'}\n\nDOCUMENTAÇÃO ENCONTRADA (docs.binaryxz.com):\n${docsText || '(nada encontrado)'}\n\nTRECHO RECENTE DA REUNIÃO:\n${recent}\n\nPERGUNTA (${origin === 'chat' ? 'chat' : 'falada'} por ${who || 'participante'}): ${question}` },
       ] }) });
     const j = await r.json();
     const out = JSON.parse(j.content || '{}');
@@ -313,4 +362,5 @@ http.createServer((req, res) => {
 for (const k of ['VEXA_API_KEY', 'IA_URL', 'IA_KEY']) if (!env(k, '')) log('AVISO: falta a variável', k);
 try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch {}
 loadKb(); setInterval(loadKb, 5 * 60e3);
+loadDocs(); setInterval(loadDocs, 6 * 3600e3);
 setInterval(tick, POLL_MS); tick();

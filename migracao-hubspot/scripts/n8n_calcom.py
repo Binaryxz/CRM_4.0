@@ -22,7 +22,9 @@ const OWNERS = { 'aline.viera@binaryxz.com':'ALINE_CRISTINA_VIEIRA', 'aline.viei
 const meet = (p.metadata && p.metadata.videoCallUrl) || (p.videoCallData && p.videoCallData.url) || (typeof p.location === 'string' && p.location.startsWith('http') ? p.location : '');
 return [{ json: { event: ev, uid: p.uid || p.bookingId || '', title: p.title || 'Reunião', start: p.startTime, end: p.endTime,
   email: (att.email || '').toLowerCase(), name: att.name || '', phone9: phone.slice(-9), owner: OWNERS[org] || null, organizer: org, meet,
-  notes: [p.description, p.additionalNotes].filter(Boolean).join('\n') } }];
+  notes: [p.description, p.additionalNotes].filter(Boolean).join('\n'),
+  // bookings made from the CRM button carry the deal id
+  dealId: ((p.metadata || {}).dealId) || '' } }];
 '''
 BUILD=r'''
 const d = $('Dados do agendamento').first().json;
@@ -51,7 +53,7 @@ nodes=[
  iff('É agendamento novo?',"={{ $json.event === 'BOOKING_CREATED' }}",[400,0]),
  http('CRM: contato por e-mail','GET',F("'emails.primaryEmail[eq]:\"' + ($json.email || 'nenhum@x') + '\"'"),[600,-100]),
  http('CRM: contato por telefone','GET',F("'phones.primaryPhoneNumber[like]:\"%' + ($('Dados do agendamento').first().json.phone9 || 'nenhum') + '\"'"),[800,-100]),
- http('CRM: negócio aberto','GET',"={{ '"+B+"/opportunities?limit=1&order_by=updatedAt[DescNullsLast]&filter=' + encodeURIComponent('pointOfContactId[eq]:\"' + ((((($('CRM: contato por e-mail').first().json.data||{}).people)||[])[0] || ((($('CRM: contato por telefone').first().json.data||{}).people)||[])[0] || {id:'00000000-0000-0000-0000-000000000000'}).id) + '\",pipeline[eq]:PIPELINE_DE_VENDAS,stage[neq]:NEGOCIO_PERDIDO,stage[neq]:NEGOCIO_FECHADO') }}",[1000,-100]),
+ http('CRM: negócio aberto','GET',"={{ '"+B+"/opportunities?limit=1&order_by=updatedAt[DescNullsLast]&filter=' + encodeURIComponent($('Dados do agendamento').first().json.dealId ? 'id[eq]:' + $('Dados do agendamento').first().json.dealId : 'pointOfContactId[eq]:\"' + ((((($('CRM: contato por e-mail').first().json.data||{}).people)||[])[0] || ((($('CRM: contato por telefone').first().json.data||{}).people)||[])[0] || {id:'00000000-0000-0000-0000-000000000000'}).id) + '\",pipeline[eq]:PIPELINE_DE_VENDAS,stage[neq]:NEGOCIO_PERDIDO,stage[neq]:NEGOCIO_FECHADO') }}",[1000,-100]),
  code('Monta reunião',BUILD,[1200,-100]),
  http('CRM: cria reunião','POST',B+'/reunioes',[1400,-100],"={{ JSON.stringify($json.meeting) }}"),
  iff('Avança negócio?',"={{ $('Monta reunião').first().json.advance === true }}",[1600,-100]),

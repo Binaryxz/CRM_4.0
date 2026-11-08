@@ -60,4 +60,8 @@ for name,label,typ,desc,icon in [
     ('posicao','Posição','NUMBER','Posição do código na semana','IconTrophy'),
     ('atualizadoEm','Atualizado em','DATE_TIME','Última atualização pela rotina','IconRefresh')]:
     add(r,name,label,typ,desc,icon)
+# marks kept up to date by the routine, used by the dashboard charts (the CRM's own "this week" starts on Monday)
+for name,label,desc in [('semanaAtual','Semana atual','Semana de terça a terça em andamento'),
+                        ('semanaPassada','Semana passada','Última semana completa (terça a terça)')]:
+    add(r,name,label,'BOOLEAN',desc,'IconCalendarCheck',{'defaultValue':False})
 print('ok')

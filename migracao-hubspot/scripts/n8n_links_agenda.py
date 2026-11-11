@@ -13,6 +13,7 @@ S='workspace_3opw4hkf9s48qnyr2iw2ib9wa'
 # CRM "Responsável" option -> Cal.com user and event type; add a seller here once their Cal.com is set up
 SELLERS=[
  {'key':'GABRIEL_SANTOS','label':'Agenda Gabriel','user':'gabriel-oliveira-santos-enmyg1','slug':'reuniao-binary-xz'},
+ {'key':'ALINE_CRISTINA_VIEIRA','label':'Agenda Aline','user':'aline-cristina-vieira-mdimii','slug':'30min'},
 ]
 CLOSED=['NEGOCIO_PERDIDO','NEGOCIO_FECHADO','CONTRATO','CONTRATO_ENVIADO','ACCOUNT_MANAGEMENT','RELACIONAMENTO','MQL_INATIVO','TARGET_OUTBOUND']
 SELECT=f'''SELECT o.id, o.responsavel::text AS resp, o."agendarReuniaoPrimaryLinkUrl" AS link,

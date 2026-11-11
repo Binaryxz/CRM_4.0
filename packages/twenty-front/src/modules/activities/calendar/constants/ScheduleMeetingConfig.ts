@@ -12,8 +12,8 @@ export const SCHEDULE_MEETING_SELLERS: Record<
   },
   ALINE_CRISTINA_VIEIRA: {
     name: 'Aline',
-    calUser: null,
-    slug: 'reuniao-binary-xz',
+    calUser: 'aline-cristina-vieira-mdimii',
+    slug: '30min',
   },
 };
 

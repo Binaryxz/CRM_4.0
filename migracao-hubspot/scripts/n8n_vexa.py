@@ -57,8 +57,28 @@ return rows.filter(r => !/Vexa: agendado/.test(r.notasInternas || '') && /^https
      http('CRM: marca Vexa agendado','PATCH',"={{ '"+B+"/reunioes/' + $('Ainda sem bot').item.json.id }}",[800,0],
           "={{ JSON.stringify({notasInternas: ($('Ainda sem bot').item.json.notas ? $('Ainda sem bot').item.json.notas + '\\n' : '') + 'Vexa: agendado ' + new Date().toISOString()}) }}"),
     ]
+    # every Google Calendar event of the accounts connected in the CRM (Configurações > Contas), so the bot also
+    # joins meetings booked outside the CRM; the copiloto keys by Meet code, so an event that is also a Reunião
+    # is sent once
+    CAL=r'''
+const rows = (($json.data || {}).calendarEvents) || [];
+const link = e => [((e.conferenceLink || {}).primaryLinkUrl) || '', e.location || '', e.description || '']
+  .map(x => (String(x).match(/https:\/\/meet\.google\.com\/[a-z0-9-]+/i) || [])[0]).find(Boolean);
+return rows.filter(e => !e.isCanceled && link(e))
+  .map(e => ({ json: { meetingUrl: link(e), scheduledAt: e.startsAt, title: e.title || 'Reunião (agenda)' } }));
+'''
+    cal_url=("={{ '"+B+"/calendarEvents?limit=100&filter=' + encodeURIComponent('startsAt[gte]:\"' + "+since+" + '\",startsAt[lte]:\"' + "+until+" + '\"') }}")
+    nodes+=[
+     http('CRM: eventos da agenda Google','GET',cal_url,[200,200]),
+     code('Eventos com Meet',CAL,[400,200]),
+     http('Copiloto: agenda o bot (agenda Google)','POST',COPILOTO,[600,200],
+          "={{ JSON.stringify({meetingUrl:$json.meetingUrl, scheduledAt:$json.scheduledAt, title:$json.title}) }}",cred=None,
+          extra={'sendHeaders':True,'headerParameters':{'parameters':[{'name':'x-vs-key','value':token}]}}),
+    ]
     links=[c('A cada 5 min','CRM: reuniões que vão começar'),c('CRM: reuniões que vão começar','Ainda sem bot'),
-           c('Ainda sem bot','Copiloto: agenda o bot'),c('Copiloto: agenda o bot','CRM: marca Vexa agendado')]
+           c('Ainda sem bot','Copiloto: agenda o bot'),c('Copiloto: agenda o bot','CRM: marca Vexa agendado'),
+           c('A cada 5 min','CRM: eventos da agenda Google'),c('CRM: eventos da agenda Google','Eventos com Meet'),
+           c('Eventos com Meet','Copiloto: agenda o bot (agenda Google)')]
     return {'name':'[Vendas Soberana] Bot da call: agenda o Vexa nas reuniões','nodes':nodes,'connections':connect(links),
             'settings':{'executionOrder':'v1','timezone':'America/Sao_Paulo'}}
 
@@ -85,7 +105,7 @@ const d = $('Dados da call').first().json;
 const r = ((($json.data || {}).reunioes) || [])[0] || null;
 const text = d.transcript.length > 180000 ? d.transcript.slice(0, 180000) + '\n[transcrição cortada]' : d.transcript;
 return [{ json: { reuniao: r, body: { model: 'deepseek-chat', temperature: 0.2, response_format: { type: 'json_object' }, messages: [
-  { role: 'system', content: 'Você resume reuniões de vendas da Binary XZ (desenvolvimento de software). A transcrição pode estar em português, inglês ou espanhol; escreva o resumo sempre em português do Brasil, objetivo. ' +
+  { role: 'system', content: 'Você resume reuniões de vendas da Binary XZ (desenvolvimento de software). A transcrição pode estar em qualquer idioma; escreva o resumo sempre em português do Brasil, objetivo. ' +
     'Use só o que foi dito na transcrição; não invente valores, prazos ou nomes. Responda em JSON: ' +
     '{"resumo": "3 a 6 frases", "necessidades": ["..."], "objecoes": ["..."], "proximos_passos": ["quem faz o quê e quando"], ' +
     '"valores_citados": ["..."], "temperatura": "quente|morno|frio", "motivo_temperatura": "1 frase"}' },
@@ -101,7 +121,7 @@ const resumoMd = `## Resumo da call (IA)\n${ia.resumo || ''}\n` + list('Necessid
   list('Próximos passos', ia.proximos_passos) + list('Valores citados', ia.valores_citados) +
   (ia.temperatura ? `\n**Temperatura:** ${ia.temperatura}${ia.motivo_temperatura ? ' — ' + ia.motivo_temperatura : ''}\n` : '');
 const old = r && r.descricao && r.descricao.markdown ? r.descricao.markdown + '\n\n' : '';
-const LANG = { pt: 'português', en: 'inglês', es: 'espanhol' };
+const LANG = { pt: 'português', en: 'inglês', es: 'espanhol', fr: 'francês', de: 'alemão', it: 'italiano', zh: 'chinês', ja: 'japonês' };
 const nota = `# Transcrição da call\n${d.meetingUrl}\n` + (d.language ? `Idioma: ${LANG[d.language] || d.language}\n` : '') +
   (d.recordingUrl ? `Gravação: ${d.recordingUrl}\n` : '') + '\n' + (d.qa ? `## Perguntas respondidas pelo bot\n${d.qa}\n\n` : '') + `## Transcrição\n${d.transcript || '(vazia)'}`;
 return [{ json: { reuniaoId: r ? r.id : null, negocioId: r ? r.negocioId : null, pessoaId: r ? r.pessoaId : null, title: 'Transcrição — ' + (r ? r.name : d.nativeId),

@@ -65,9 +65,7 @@ services:
       # the bot appends /v1/audio/transcriptions; faster-whisper-server needs no token, any value works
       TRANSCRIPTION_SERVICE_URL: http://whisper:8000
       TRANSCRIPTION_SERVICE_TOKEN: local
-      # language detected per window among pt/en/es (copiloto sends the same list on every bot)
-      DEFAULT_TRANSCRIPTION_LANGUAGE: pt
-      DEFAULT_TRANSCRIPTION_ALLOWED_LANGUAGES: pt,en,es
+      # no fixed language: Whisper detects any language in the call (the copiloto sends none either)
       RECORDING_ENABLED: "true"
       MINIO_ENDPOINT: storage:9000
       MINIO_ACCESS_KEY: ${VEXA_STORAGE_KEY}
@@ -102,14 +100,14 @@ services:
       CRM_URL: https://sales.app.runonflux.io
       CRM_API_KEY: ${CRM_API_KEY}
       BOT_NAME: ${BOT_NAME:-Felipe}
-      LANGUAGES: pt,en,es
+      LANGUAGES: auto
       PUBLIC_URL: https://chat.binaryxz.com
       KB_DIR: /kb
       DATA_DIR: /data
       BASE_PATH: /copiloto
       PORT: "3000"
     configs:
-      - source: copiloto_index_v2
+      - source: copiloto_index_v3
         target: /app/index.js
       - source: copiloto_kb_v1
         target: /kb/base.md
@@ -128,7 +126,7 @@ services:
         - traefik.http.services.copiloto.loadbalancer.server.port=3000
 
 configs:
-  copiloto_index_v2:
+  copiloto_index_v3:
     external: true
   copiloto_kb_v1:
     external: true

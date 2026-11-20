@@ -27,8 +27,9 @@ const BOT_NAME = env('BOT_NAME', 'Felipe');
 const SPOKEN = env('SPOKEN_TRIGGER', 'false') === 'true';
 const WAKE = new RegExp(env('WAKE_REGEX', '\\b(felipe|binary)\\b[\\s,:.!?-]*(.*)'), 'i');
 const CHAT_WAKE = new RegExp(env('CHAT_WAKE_REGEX', '^\\s*@?(felipe|binary|bot)\\b[\\s,:.!?-]*(.+)$'), 'is');
-// transcription language: detected per window among these codes, first one is the fallback
-const LANGS = env('LANGUAGES', 'pt,en,es').split(',').map(x => x.trim()).filter(Boolean);
+// transcription language: "auto" (default) lets Whisper detect any language; a list like "pt,en,es"
+// restricts detection to those codes (first one is the fallback)
+const LANGS = env('LANGUAGES', 'auto').split(',').map(x => x.trim()).filter(x => x && x !== 'auto');
 const LEAVE_ALONE_MS = +env('LEAVE_ALONE_MS', 300000);      // leave 5 min after everyone else left
 const NO_ONE_JOINED_MS = +env('NO_ONE_JOINED_MS', 900000);  // leave if nobody shows up in 15 min
 const MAX_BOT_MS = +env('MAX_BOT_MS', 4 * 3600e3);
@@ -166,7 +167,7 @@ async function ask(m, question, origin, who) {
   try {
     const r = await fetch(IA_URL, { method: 'POST', headers: { 'x-vs-key': IA_KEY, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(90000), body: JSON.stringify({ messages: [
-        { role: 'system', content: `Você é ${BOT_NAME}, assistente técnico da Binary XZ numa reunião de vendas. Responda no mesmo idioma da pergunta (português, inglês ou espanhol), ` +
+        { role: 'system', content: `Você é ${BOT_NAME}, assistente técnico da Binary XZ numa reunião de vendas. Responda sempre no mesmo idioma em que a pergunta foi feita, seja qual for (português, inglês, espanhol, francês, alemão, italiano, chinês etc.), traduzindo o conteúdo da base quando preciso, ` +
           'de forma direta e curta (no máximo 600 caracteres), usando SOMENTE as informações da BASE DE CONHECIMENTO. ' +
           'Se a resposta não estiver na base, não invente: diga que o time vai confirmar e retornar. Nunca cite preços ou prazos que não estejam na base. ' +
           'Além da base, use a DOCUMENTAÇÃO encontrada (docs.binaryxz.com); quando a resposta vier de lá, inclua o link da página no fim. ' +
@@ -276,7 +277,7 @@ async function sendBots() {
     if (a.sent || now < a.at - 90000 || now > a.at + 15 * 60000) continue;
     try {
       await vexa('POST', '/bots', { platform: 'google_meet', native_meeting_id: a.id, bot_name: BOT_NAME,
-        language: LANGS[0], allowed_languages: LANGS, recording_enabled: true, transcribe_enabled: true,
+        ...(LANGS.length ? { language: LANGS[0], allowed_languages: LANGS } : {}), recording_enabled: true, transcribe_enabled: true,
         automatic_leave: { max_time_left_alone: LEAVE_ALONE_MS, no_one_joined_timeout: NO_ONE_JOINED_MS, max_bot_time: MAX_BOT_MS } });
       a.sent = true; saveAgenda(); log('bot enviado', a.id, a.title);
     } catch (e) {

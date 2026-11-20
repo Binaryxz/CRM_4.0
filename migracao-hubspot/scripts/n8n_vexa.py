@@ -8,7 +8,7 @@
 #          (and the questions the bot answered) as a Note linked to the Reunião, the deal and the contact.
 # usage: n8n_vexa.py agenda <copiloto api token> > agenda.json
 #        n8n_vexa.py resumo <webhook path> <x-vs-key> > resumo.json
-import json,uuid,sys
+import json,os,uuid,sys
 U=lambda:str(uuid.uuid4())
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 DEEPSEEK={'deepSeekApi':{'id':'GbWJw5k4022zpqkv','name':'DeepSeek account'}}
@@ -75,10 +75,32 @@ return rows.filter(e => !e.isCanceled && link(e))
           "={{ JSON.stringify({meetingUrl:$json.meetingUrl, scheduledAt:$json.scheduledAt, title:$json.title}) }}",cred=None,
           extra={'sendHeaders':True,'headerParameters':{'parameters':[{'name':'x-vs-key','value':token}]}}),
     ]
+    # secret iCal address of each Google Calendar listed in the CRM object "Agendas do Felipe" (no Google Cloud app):
+    # every event with a Meet link starting in the next 40 min, recurring ones included
+    ICS=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ical_meet.js')).read().replace('if (typeof module','// if (typeof module')
+    ICS+=r'''
+const seen = new Set(), out = [];
+for (const item of $input.all()) for (const e of parseIcs(item.json.data, Date.now())) {
+  if (seen.has(e.meetingUrl + e.scheduledAt)) continue; seen.add(e.meetingUrl + e.scheduledAt); out.push({ json: e });
+}
+return out;
+'''
+    nodes+=[
+     http('CRM: agendas do Felipe','GET',B+"/agendasFelipe?limit=50&filter=ativo%5Beq%5D%3Atrue",[200,400]),
+     code('Uma por agenda',r"return ((($json.data || {}).agendasFelipe) || []).filter(a => /^https:\/\//.test(a.linkIcal || '')).map(a => ({ json: { url: a.linkIcal.trim(), dono: a.name } }));",[400,400]),
+     http('Google Agenda (iCal)','GET','={{ $json.url }}',[600,400],cred=None,extra={'options':{'timeout':60000,'response':{'response':{'responseFormat':'text'}}}}),
+     code('Eventos do iCal com Meet',ICS,[800,400]),
+     http('Copiloto: agenda o bot (iCal)','POST',COPILOTO,[1000,400],
+          "={{ JSON.stringify({meetingUrl:$json.meetingUrl, scheduledAt:$json.scheduledAt, title:$json.title}) }}",cred=None,
+          extra={'sendHeaders':True,'headerParameters':{'parameters':[{'name':'x-vs-key','value':token}]}}),
+    ]
+    nodes[-3]['onError']='continueRegularOutput'
     links=[c('A cada 5 min','CRM: reuniões que vão começar'),c('CRM: reuniões que vão começar','Ainda sem bot'),
            c('Ainda sem bot','Copiloto: agenda o bot'),c('Copiloto: agenda o bot','CRM: marca Vexa agendado'),
            c('A cada 5 min','CRM: eventos da agenda Google'),c('CRM: eventos da agenda Google','Eventos com Meet'),
-           c('Eventos com Meet','Copiloto: agenda o bot (agenda Google)')]
+           c('Eventos com Meet','Copiloto: agenda o bot (agenda Google)'),
+           c('A cada 5 min','CRM: agendas do Felipe'),c('CRM: agendas do Felipe','Uma por agenda'),c('Uma por agenda','Google Agenda (iCal)'),
+           c('Google Agenda (iCal)','Eventos do iCal com Meet'),c('Eventos do iCal com Meet','Copiloto: agenda o bot (iCal)')]
     return {'name':'[Vendas Soberana] Bot da call: agenda o Vexa nas reuniões','nodes':nodes,'connections':connect(links),
             'settings':{'executionOrder':'v1','timezone':'America/Sao_Paulo'}}
 

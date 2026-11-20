@@ -33,6 +33,11 @@ const LANGS = env('LANGUAGES', 'auto').split(',').map(x => x.trim()).filter(x =>
 const LEAVE_ALONE_MS = +env('LEAVE_ALONE_MS', 300000);      // leave 5 min after everyone else left
 const NO_ONE_JOINED_MS = +env('NO_ONE_JOINED_MS', 900000);  // leave if nobody shows up in 15 min
 const MAX_BOT_MS = +env('MAX_BOT_MS', 4 * 3600e3);
+const RETRIES = +env('BOT_RETRIES', 4);                         // re-send the bot if it leaves without hearing anything
+const RETRY_WINDOW_MS = +env('BOT_RETRY_WINDOW_MS', 25 * 60000); // ... while the meeting may still be starting
+const RETRY_DELAY_MS = +env('BOT_RETRY_DELAY_MS', 60000);        // wait between attempts
+// Whisper used directly when Vexa's live transcript comes back empty (transcribes the recording)
+const WHISPER = env('WHISPER_URL', 'http://whisper:8000');
 // CRM knowledge base (object "Base de conhecimento", only Ativo = sim)
 const CRM_URL = env('CRM_URL', 'https://sales.app.runonflux.io').replace(/\/$/, '');
 const CRM_KEY = env('CRM_API_KEY', '');
@@ -226,18 +231,40 @@ async function onChat(m, msg) {
 
 // meeting ended: send the full transcript and the Q&A to n8n (retries for a few minutes, the
 // transcript may still be finalizing right after the bot leaves)
+// Vexa's live transcript can come back empty (transcriber down or slow); then the recording is sent to Whisper
+async function transcribeRecording(recId, mediaId) {
+  const audio = await fetch(`${VEXA}/recordings/${recId}/media/${mediaId}/raw?type=audio`, { headers: { 'X-API-Key': VEXA_KEY },
+    signal: AbortSignal.timeout(120000) });
+  if (!audio.ok) throw new Error('gravação ' + audio.status);
+  const form = new FormData();
+  form.append('file', new Blob([await audio.arrayBuffer()], { type: 'audio/webm' }), 'reuniao.webm');
+  form.append('response_format', 'verbose_json');
+  if (LANGS.length === 1) form.append('language', LANGS[0]);
+  const r = await fetch(`${WHISPER}/v1/audio/transcriptions`, { method: 'POST', body: form, signal: AbortSignal.timeout(3 * 3600e3) });
+  const txt = await r.text();
+  if (!r.ok) throw new Error(`whisper ${r.status} ${txt.slice(0, 200)}`);
+  const j = JSON.parse(txt);
+  return (j.segments || []).map(x => ({ speaker: 'Participante', text: String(x.text || '').trim(), start: x.start, end: x.end, language: j.language }))
+    .filter(x => x.text);
+}
+
 async function finish(m, attempt = 0) {
   if (!END_WEBHOOK) return;
   try {
     await new Promise(r => setTimeout(r, attempt ? 60000 : 20000));
     const t = await vexa('GET', `/transcripts/${m.platform}/${m.nativeId}`);
-    const segs = (t.segments || []).filter(s => s.completed !== false && s.source !== 'chat')
+    let segs = (t.segments || []).filter(s => s.completed !== false && s.source !== 'chat')
       .map(s => ({ speaker: s.speaker, text: s.text, start: s.start, end: s.end }));
     const chat = (t.segments || []).filter(s => s.source === 'chat').map(s => ({ speaker: s.speaker, text: s.text }));
-    const langs = {}; for (const s of t.segments || []) if (s.language) langs[s.language] = (langs[s.language] || 0) + 1;
-    const language = Object.entries(langs).sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || null;
     const rec = (((t.data || {}).recordings) || [])[0] || null;
     const media = rec && (rec.media_files || []).find(f => f.type === 'audio');
+    if (!segs.length && !media && attempt < 2) throw new Error('gravação ainda não disponível');
+    if (!segs.length && rec && media) {
+      try { segs = await transcribeRecording(rec.id, media.id); log(m.key, 'transcrição pela gravação:', segs.length, 'trechos'); }
+      catch (e) { log(m.key, 'erro ao transcrever a gravação', e.message); }
+    }
+    const langs = {}; for (const s of [...(t.segments || []), ...segs]) if (s.language) langs[s.language] = (langs[s.language] || 0) + 1;
+    const language = Object.entries(langs).sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || null;
     const recordingUrl = rec && media ? `${PUBLIC_URL}${BASE}/gravacao/${rec.id}/${media.id}?t=${PAGE_TOKEN}` : null;
     const r = await fetch(END_WEBHOOK, { method: 'POST', signal: AbortSignal.timeout(60000),
       headers: { 'Content-Type': 'application/json', 'x-vs-key': END_KEY },
@@ -274,12 +301,13 @@ async function sendBots() {
   const now = Date.now();
   for (const a of Object.values(agenda)) {
     if (now > a.at + 6 * 3600e3) { delete agenda[a.id]; saveAgenda(); continue; }
-    if (a.sent || now < a.at - 90000 || now > a.at + 15 * 60000) continue;
+    if (a.sent || now < a.at - 90000 || now > a.at + RETRY_WINDOW_MS) continue;
+    if (a.tries && a.lastTry && now - a.lastTry < RETRY_DELAY_MS) continue;
     try {
       await vexa('POST', '/bots', { platform: 'google_meet', native_meeting_id: a.id, bot_name: BOT_NAME,
         ...(LANGS.length ? { language: LANGS[0], allowed_languages: LANGS } : {}), recording_enabled: true, transcribe_enabled: true,
         automatic_leave: { max_time_left_alone: LEAVE_ALONE_MS, no_one_joined_timeout: NO_ONE_JOINED_MS, max_bot_time: MAX_BOT_MS } });
-      a.sent = true; saveAgenda(); log('bot enviado', a.id, a.title);
+      a.sent = true; a.lastTry = now; saveAgenda(); log('bot enviado', a.id, a.title, a.tries ? `(tentativa ${a.tries + 1})` : '');
     } catch (e) {
       if (/ 409 /.test(e.message)) { a.sent = true; saveAgenda(); log('bot já estava na reunião', a.id); }
       else log('erro ao enviar bot', a.id, e.message);
@@ -294,7 +322,17 @@ async function tick() {
     await sendBots();
     const live = running(await vexa('GET', '/bots/status'));
     const keys = new Set(live.map(b => b.platform + '/' + b.nativeId));
-    for (const m of meetings.values()) if (!keys.has(m.key) && m.active) { m.active = false; m.endedAt = Date.now(); finish(m); }
+    for (const m of meetings.values()) if (!keys.has(m.key) && m.active) {
+      m.active = false; m.endedAt = Date.now();
+      // left in the first minutes with nothing heard or asked (not admitted from the lobby, or nobody there yet):
+      // send it again, up to RETRIES times while the meeting can still be starting
+      const a = agenda[m.nativeId];
+      if (a && !m.segments.length && !m.qa.length && Date.now() < a.at + RETRY_WINDOW_MS && (a.tries || 0) < RETRIES) {
+        a.sent = false; a.tries = (a.tries || 0) + 1; saveAgenda(); log(m.key, 'bot saiu sem ouvir nada; reenviando', a.tries);
+        continue;
+      }
+      finish(m);
+    }
     for (const b of live) {
       const m = stateFor(b.platform, b.nativeId); m.active = true;
       await pollMeeting(m).catch(e => log(m.key, 'erro', e.message));

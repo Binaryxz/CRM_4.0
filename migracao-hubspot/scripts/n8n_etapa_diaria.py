@@ -9,7 +9,7 @@ import json,uuid,sys,secrets,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from etapa_v3 import SYSTEM
 U=lambda:str(uuid.uuid4())
-INBOXES=[59,58,106,107,66,108,109,101]  # conta 2: new, newsales, NewSales-desativada, NewSales3, NovoSales, Instagram;
+INBOXES=[58,106,107,66,108,109,101]  # caixa new (59) fora: o Gabriel conduz pessoalmente. conta 2: newsales, NewSales-desativada, NewSales3, NovoSales, Instagram;
 # conta 3: Technology; conta 8: Sales (Irlanda). Inbox ids are unique across Chatwoot accounts.
 CRM={'httpHeaderAuth':{'id':'2MVt5hxyupiHB41N','name':'Vendas Soberana API'}}
 PG={'postgres':{'id':'jQ9VGM9AERXCIV5p','name':'Postgres account'}}

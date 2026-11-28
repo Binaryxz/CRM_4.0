@@ -1,0 +1,3 @@
+{"op": "merge", "obj": "Companies", "keep": "d5540adc-07c4-494b-b2ad-08f4b9220f2e", "removed": ["fe84cba4-9e6c-41b4-b2bb-4932bbaf7479"], "ok": true, "err": null}
+{"op": "merge", "obj": "Opportunities", "keep": "d8fd19d9-938d-40e4-91ab-f4cfc29eec5a", "removed": ["950c9445-4f97-4f4c-987f-74b566ea0a0d"], "ok": false, "err": [{"message": "Merge is only available for objects with duplicate criteria. Object 'opportunity' does not have duplicate criteria defined.", "extensions": {"subCode": "INVALID_QUERY_INPUT", "userFriendlyMessage": "This type of record cannot be merged.", "code": "BAD_USER_INPUT"}}]}
+{"op": "merge", "obj": "People", "keep": "fdcd2c19-27db-46ff-8043-eb52e00672d2", "removed": ["769c26dc-4ad5-4563-b7a7-b7f52943cea3"], "ok": true, "err": null}

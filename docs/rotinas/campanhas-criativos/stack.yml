@@ -1,0 +1,49 @@
+# Rotinas 2 e 3 — campanhas (qualificado/venda pela etapa do CRM) e criativos no modelo dos nossos anúncios,
+# toda semana (DIA_CAMPANHAS, 1 = segunda) às HORARIO_CAMPANHAS, por e-mail. Atualiza no CRM a campanha, o
+# anúncio, os qualificados e as vendas de cada código. Concorrentes (Apify) no 1º ciclo de cada mês.
+# Instalado por ../instalar.sh (variáveis de ../rotinas.env). Código: config ${CODIGO_CAMPANHAS}.
+version: "3.8"
+services:
+  rotina:
+    image: python:3.13-slim
+    command: ["sh", "-c", "rm -rf /app && mkdir -p /app && cd /app && base64 -d /codigo.b64 | tar xz && pip install -q --no-cache-dir --root-user-action=ignore . && mkdir -p /data/dados && cp -n data/competitors.csv /data/dados/ && exec ads-audit agenda"]
+    environment:
+      PYTHONUNBUFFERED: "1"
+      DATA_DIR: /data/dados
+      REPORTS_DIR: /data/relatorios
+      DIAS: ${DIAS_CAMPANHAS:-180}
+      TIMEZONE: ${TIMEZONE:-America/Sao_Paulo}
+      ROTINA_DIA: ${DIA_CAMPANHAS:-1}
+      ROTINA_HORARIO: ${HORARIO_CAMPANHAS:-08:00}
+      CHATWOOT_URL: ${CHATWOOT_URL}
+      CHATWOOT_ACCOUNT_ID: ${CHATWOOT_ACCOUNT_ID}
+      CHATWOOT_API_TOKEN: ${CHATWOOT_API_TOKEN}
+      TWENTY_URL: ${TWENTY_URL}
+      TWENTY_API_KEY: ${TWENTY_API_KEY}
+      META_ACCESS_TOKEN: ${META_ACCESS_TOKEN}
+      META_AD_ACCOUNT_ID: ${META_AD_ACCOUNT_ID}
+      APIFY_TOKEN: ${APIFY_TOKEN}
+      IA_URL: ${IA_URL}
+      IA_KEY: ${IA_KEY}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      EMAIL_FROM: ${EMAIL_FROM}
+      EMAIL_TO: ${EMAIL_CAMPANHAS}
+    configs:
+      - source: codigo
+        target: /codigo.b64
+    volumes:
+      - dados:/data
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 30s
+volumes:
+  dados:
+configs:
+  codigo:
+    external: true
+    name: ${CODIGO_CAMPANHAS}

@@ -1,0 +1,48 @@
+# Rotina 1 — clientes sem resposta (todas as caixas: Chatwoot + Wati), todo dia às HORARIO_SEM_RESPOSTA.
+# PDF com resposta sugerida pela IA por e-mail; depois atualiza no CRM "Códigos de anúncio" e "Ranking semanal".
+# Instalado por ../instalar.sh (variáveis de ../rotinas.env). Código: config ${CODIGO_SEM_RESPOSTA}.
+version: "3.8"
+services:
+  rotina:
+    image: python:3.13-slim
+    command: ["sh", "-c", "rm -rf /app && mkdir -p /app && cd /app && base64 -d /codigo.b64 | tar xz && pip install -q --no-cache-dir --root-user-action=ignore . && exec agent-monitor agenda"]
+    environment:
+      PYTHONUNBUFFERED: "1"
+      DATABASE_PATH: /data/agent_monitor.db
+      REPORTS_DIR: /data/reports
+      TIMEZONE: ${TIMEZONE:-America/Sao_Paulo}
+      ROTINA_HORARIO: ${HORARIO_SEM_RESPOSTA:-19:00}
+      WATI_API_URL: ${WATI_API_URL}
+      WATI_API_TOKEN: ${WATI_API_TOKEN}
+      CHATWOOT_URL: ${CHATWOOT_URL}
+      CHATWOOT_ACCOUNT_ID: ${CHATWOOT_ACCOUNT_ID}
+      CHATWOOT_API_TOKEN: ${CHATWOOT_API_TOKEN}
+      CHATWOOT_GROUPS: ${CHATWOOT_GROUPS}
+      IA_URL: ${IA_URL}
+      IA_KEY: ${IA_KEY}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      EMAIL_FROM: ${EMAIL_FROM}
+      EMAIL_TO: ${EMAIL_SEM_RESPOSTA}
+      TESTE_EMAIL_TO: ${EMAIL_TESTE}
+      TWENTY_URL: ${TWENTY_URL}
+      TWENTY_API_KEY: ${TWENTY_API_KEY}
+      RANKING_DIAS: ${RANKING_DIAS:-180}
+    configs:
+      - source: codigo
+        target: /codigo.b64
+    volumes:
+      - dados:/data
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 30s
+volumes:
+  dados:
+configs:
+  codigo:
+    external: true
+    name: ${CODIGO_SEM_RESPOSTA}

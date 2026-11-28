@@ -1,5 +1,5 @@
 import json,urllib.request,time
-U=open('/tmp/claude-0/-home-user/b77dcec1-6e84-532d-bedd-0890414df448/scratchpad/vs/.neon_url').read().strip()
+U=open('/tmp/claude-0/-home-user/7f254408-2553-5e0f-ad78-af4275bee129/scratchpad/vs/.neon_url').read().strip()
 H="https://ep-curly-sun-b4rks4p5.c-6.us-east-2.aws.neon.tech/sql"
 def sql(q,params=None):
     for i in range(5):
